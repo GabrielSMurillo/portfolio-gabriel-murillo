@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Removed unused animation classes for performance optimization */
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* Accessibility: Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Simplified animations for better performance */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Performance-optimized hover states */
+.cta-button-enhanced {
+  transition: all 0.2s ease;
+}
+
+.cta-button-enhanced:hover {
+  transform: translateY(-2px);
+}
+
+/* Performance-focused animation utilities */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.smooth-transition {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Wave animation replacement for Framer Motion */
+@keyframes wave-expand {
+  0% {
+    transform: scale(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(2);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.animate-wave-expand {
+  animation: wave-expand 1.5s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Bioluminescent Pulse Animation for Contact Me Button */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0px rgba(16, 185, 129, 0.25);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.97;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+    transform: scale(1.015);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+  will-change: transform, box-shadow, opacity;
+}
+
+/* Mobile performance optimizations */
+@media (max-width: 768px) {
+  /* Slower animations on mobile to reduce CPU usage */
+  .animate-pulse-cta,
+  .animate-glow-pulse,
+  .animate-border-pulse,
+  .animate-pulse-subtle,
+  .animate-pulse-glow {
+    animation-duration: 4s;
+  }
+
+  /* Reduce effect complexity on mobile */
+  .cta-button-enhanced:hover::before {
+    width: 150px;
+    height: 150px;
+  }
+
+  /* Disable heavy hover animations on touch devices */
+  .contact-button-hover:hover,
+  .blue-button-hover:hover {
+    animation: none;
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+    transform: none;
+  }
+
+  /* Simplify box-shadows on mobile */
+  .contact-button-hover,
+  .blue-button-hover {
+    will-change: auto;
+  }
+
+  /* Optimize transitions for touch */
+  .gpu-accelerated {
+    transform: translateZ(0);
+  }
+
+  /* Disable hover effects on touch devices */
+  @media (hover: none) {
+    .contact-button-hover,
+    .blue-button-hover,
+    .animate-pulse-glow {
+      animation: none !important;
+    }
+
+    .cta-button-enhanced:hover::before {
+      display: none;
+    }
+  }
+}

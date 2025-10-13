@@ -1,0 +1,162 @@
+import React from 'react'
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './global.css'
+
+const inter = Inter({ subsets: ['latin'] })
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Gabriel Murillo | Data Scientist & ML Engineer',
+    template: '%s | Gabriel Murillo'
+  },
+  description: 'Biomedical Engineer turned Data Scientist specializing in healthcare analytics, predictive modeling, and AI solutions. 6+ years of experience transforming healthcare data into actionable insights. Available for remote work globally.',
+  keywords: [
+    'Data Scientist',
+    'Machine Learning Engineer',
+    'Healthcare Analytics',
+    'Python Developer',
+    'AI Solutions',
+    'Predictive Modeling',
+    'Data Analysis',
+    'Deep Learning',
+    'Gabriel Murillo',
+    'Biomedical Engineering',
+    'Healthcare AI',
+    'TensorFlow',
+    'PyTorch',
+    'SQL',
+    'Data Engineering',
+    'Business Intelligence',
+    'Statistical Analysis',
+    'Cloud Computing',
+    'Remote Data Scientist',
+    'LATAM Tech'
+  ],
+  authors: [{ name: 'Gabriel Santiago Murillo Barragán' }],
+  creator: 'Gabriel Murillo',
+  publisher: 'Gabriel Murillo',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: siteUrl,
+    siteName: 'Gabriel Murillo Portfolio',
+    title: 'Gabriel Murillo | Data Scientist & ML Engineer',
+    description: 'Biomedical Engineer turned Data Scientist specializing in healthcare analytics, predictive modeling, and AI solutions. 6+ years of experience.',
+    images: [
+      {
+        url: `${siteUrl}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        alt: 'Gabriel Murillo - Data Scientist Portfolio',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Gabriel Murillo | Data Scientist & ML Engineer',
+    description: 'Biomedical Engineer turned Data Scientist specializing in healthcare analytics and AI solutions.',
+    images: [`${siteUrl}/og-image.jpg`],
+    creator: '@gabrielmurillo',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
+  manifest: '/site.webmanifest',
+  alternates: {
+    canonical: siteUrl,
+  },
+};
+
+// JSON-LD Structured Data for rich search results
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Gabriel Santiago Murillo Barragán',
+  jobTitle: 'Data Scientist & Machine Learning Engineer',
+  description: 'Biomedical Engineer turned Data Scientist specializing in healthcare analytics, predictive modeling, and AI solutions.',
+  url: siteUrl,
+  image: `${siteUrl}/profile.jpg`,
+  sameAs: [
+    'https://github.com/gabrielmurillo',
+    'https://linkedin.com/in/gabrielmurillo',
+    'https://twitter.com/gabrielmurillo',
+  ],
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Independent Data Scientist',
+  },
+  alumniOf: {
+    '@type': 'Organization',
+    name: 'Your University Name', // TODO: Replace with actual university
+  },
+  knowsAbout: [
+    'Data Science',
+    'Machine Learning',
+    'Healthcare Analytics',
+    'Python Programming',
+    'Deep Learning',
+    'Artificial Intelligence',
+    'Statistical Analysis',
+    'Data Engineering',
+    'Biomedical Engineering',
+    'Predictive Modeling',
+    'Business Intelligence',
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'CO',
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* JSON-LD Structured Data for SEO */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {/* Preconnect to external domains for performance */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
+      <body className={inter.className}>
+        <div className="min-h-screen bg-background font-sans antialiased">
+          {children}
+        </div>
+      </body>
+    </html>
+  )
+}
