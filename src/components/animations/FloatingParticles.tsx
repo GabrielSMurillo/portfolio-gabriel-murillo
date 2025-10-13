@@ -1,13 +1,16 @@
-﻿'use client';
+'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface Particle {
+  id: number;
   x: number;
   y: number;
-  vx: number;
-  vy: number;
-  radius: number;
+  size: number;
+  speedX: number;
+  speedY: number;
+  opacity: number;
+  color: string;
 }
 
 interface FloatingParticlesProps {
@@ -16,115 +19,160 @@ interface FloatingParticlesProps {
 
 const FloatingParticles: React.FC<FloatingParticlesProps> = ({ className = '' }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [particles, setParticles] = useState<Particle[]>([]);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const animationRef = useRef<number | undefined>(undefined);
-  const particlesRef = useRef<Particle[]>([]);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Generate particles
+  useEffect(() => {
+    if (!mounted) return;
+
+    const generateParticles = () => {
+      const newParticles: Particle[] = [];
+      const colors = ['#3B82F6', '#06B6D4', '#10B981', '#8B5CF6', '#F59E0B'];
+
+      for (let i = 0; i < 30; i++) {
+        newParticles.push({
+          id: i,
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          size: Math.random() * 4 + 1,
+          speedX: (Math.random() - 0.5) * 0.5,
+          speedY: (Math.random() - 0.5) * 0.5,
+          opacity: Math.random() * 0.5 + 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      setParticles(newParticles);
+    };
+
+    generateParticles();
+    window.addEventListener('resize', generateParticles);
+
+    return () => window.removeEventListener('resize', generateParticles);
+  }, [mounted]);
+
+  // Track mouse position
+  useEffect(() => {
+    if (!mounted) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+
+    // Touch support for mobile
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        setMousePosition({
+          x: e.touches[0].clientX,
+          y: e.touches[0].clientY
+        });
+      }
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('touchmove', handleTouchMove);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchmove', handleTouchMove);
+    };
+  }, [mounted]);
+
+  // Animation loop
+  useEffect(() => {
+    if (!mounted) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
 
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    const particleCount = 50;
-    const particles: Particle[] = [];
-
-    // Initialize particles
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 1,
-        vy: (Math.random() - 0.5) * 1,
-        radius: Math.random() * 3 + 1,
-      });
-    }
-
-    particlesRef.current = particles;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       particles.forEach((particle) => {
-        const dx = mouseX - particle.x;
-        const dy = mouseY - particle.y;
+        // Update position
+        particle.x += particle.speedX;
+        particle.y += particle.speedY;
+
+        // Mouse interaction - Repulsion effect
+        const dx = mousePosition.x - particle.x;
+        const dy = mousePosition.y - particle.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < 100) {
           const force = (100 - distance) / 100;
-          particle.vx -= (dx / distance) * force * 0.5;
-          particle.vy -= (dy / distance) * force * 0.5;
-        }
-      });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-
-    const animate = () => {
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach((particle) => {
-        // Update position
-        particle.x += particle.vx;
-        particle.y += particle.vy;
-
-        // Bounce off walls
-        if (particle.x <= particle.radius || particle.x >= canvas.width - particle.radius) {
-          particle.vx = -particle.vx;
-        }
-        if (particle.y <= particle.radius || particle.y >= canvas.height - particle.radius) {
-          particle.vy = -particle.vy;
+          particle.x -= (dx / distance) * force * 2;
+          particle.y -= (dy / distance) * force * 2;
         }
 
-        // Keep particles in bounds
-        particle.x = Math.max(particle.radius, Math.min(canvas.width - particle.radius, particle.x));
-        particle.y = Math.max(particle.radius, Math.min(canvas.height - particle.radius, particle.y));
+        // Wrap around edges
+        if (particle.x < 0) particle.x = canvas.width;
+        if (particle.x > canvas.width) particle.x = 0;
+        if (particle.y < 0) particle.y = canvas.height;
+        if (particle.y > canvas.height) particle.y = 0;
 
-        // Apply friction
-        particle.vx *= 0.99;
-        particle.vy *= 0.99;
-
-        // Draw particle
+        // Draw particle with glow
+        ctx.save();
+        ctx.globalAlpha = particle.opacity;
+        ctx.fillStyle = particle.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = particle.color;
         ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        const gradient = ctx.createRadialGradient(
-          particle.x, particle.y, 0,
-          particle.x, particle.y, particle.radius
-        );
-        gradient.addColorStop(0, 'rgba(147, 51, 234, 0.8)');
-        gradient.addColorStop(1, 'rgba(147, 51, 234, 0)');
-        ctx.fillStyle = gradient;
+        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
       });
 
-      // Draw connections
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
+      // Draw connections - Enhanced network effect with optimization
+      ctx.globalAlpha = 0.4; // Further increased opacity for strong network visibility
+      particles.forEach((particle1, i) => {
+        // Only check connections for nearby particles to improve performance
+        const nearbyParticles = particles.slice(i + 1).filter((particle2) => {
+          const dx = particle1.x - particle2.x;
+          const dy = particle1.y - particle2.y;
+          return Math.sqrt(dx * dx + dy * dy) < 140; // Pre-filter by distance
+        });
+
+        nearbyParticles.forEach((particle2) => {
+          const dx = particle1.x - particle2.x;
+          const dy = particle1.y - particle2.y;
           const distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < 150) {
+          if (distance < 140) { // Further increased connection distance
+            // Create gradient for more organic connection
+            const gradient = ctx.createLinearGradient(
+              particle1.x, particle1.y, particle2.x, particle2.y
+            );
+            gradient.addColorStop(0, `rgba(59, 130, 246, ${0.5 * (1 - distance/140)})`);
+            gradient.addColorStop(0.5, `rgba(6, 182, 212, ${0.6 * (1 - distance/140)})`);
+            gradient.addColorStop(1, `rgba(139, 92, 246, ${0.5 * (1 - distance/140)})`);
+
             ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(147, 51, 234, ${0.2 * (1 - distance / 150)})`;
-            ctx.lineWidth = 1;
+            ctx.moveTo(particle1.x, particle1.y);
+            ctx.lineTo(particle2.x, particle2.y);
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = 1.2; // Thicker lines for more visibility
             ctx.stroke();
+
+            // Add enhanced glow effect for connections
+            ctx.shadowBlur = 5;
+            ctx.shadowColor = 'rgba(6, 182, 212, 0.4)';
+            ctx.stroke();
+            ctx.shadowBlur = 0;
           }
-        }
-      }
+        });
+      });
 
       animationRef.current = requestAnimationFrame(animate);
     };
@@ -132,18 +180,27 @@ const FloatingParticles: React.FC<FloatingParticlesProps> = ({ className = '' })
     animate();
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
-      window.removeEventListener('mousemove', handleMouseMove);
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, []);
+  }, [particles, mousePosition, mounted]);
+
+  if (!mounted) {
+    return (
+      <div
+        className={`absolute inset-0 pointer-events-none z-0 ${className}`}
+        style={{ opacity: 0.5 }}
+        aria-hidden="true"
+      />
+    );
+  }
 
   return (
     <canvas
       ref={canvasRef}
-      className={`fixed inset-0 pointer-events-none z-0 ${className}`}
+      className={`absolute inset-0 pointer-events-none z-0 ${className}`}
+      style={{ opacity: 0.5 }} // Reduced from 0.6 for better performance
     />
   );
 };

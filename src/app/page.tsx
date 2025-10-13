@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className={isDark ? 'dark' : ''}>
       <ErrorBoundary>
-        <Header isDark={isDark} toggleTheme={toggleTheme} />
+        <Header />
         <main>
           <ErrorBoundary>
             <Hero />
