@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { validateContactForm } from '@/utils/validation';
-import { apiClient } from '@/utils/api';
 
 // Initialize Resend conditionally
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;

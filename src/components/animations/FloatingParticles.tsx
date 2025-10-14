@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { usePerformanceDetection } from '@/hooks/usePerformanceDetection';
 
 interface Particle {
   id: number;
@@ -23,6 +24,7 @@ const FloatingParticles: React.FC<FloatingParticlesProps> = ({ className = '' })
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const animationRef = useRef<number | undefined>(undefined);
   const [mounted, setMounted] = useState(false);
+  const { shouldReduceMotion, animationQuality } = usePerformanceDetection();
 
   useEffect(() => {
     setMounted(true);
@@ -30,13 +32,18 @@ const FloatingParticles: React.FC<FloatingParticlesProps> = ({ className = '' })
 
   // Generate particles
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || shouldReduceMotion) return;
 
     const generateParticles = () => {
       const newParticles: Particle[] = [];
       const colors = ['#3B82F6', '#06B6D4', '#10B981', '#8B5CF6', '#F59E0B'];
+      
+      // Adjust particle count based on device performance
+      const particleCount = 
+        animationQuality === 'high' ? 30 :
+        animationQuality === 'medium' ? 18 : 10;
 
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < particleCount; i++) {
         newParticles.push({
           id: i,
           x: Math.random() * window.innerWidth,
@@ -55,7 +62,7 @@ const FloatingParticles: React.FC<FloatingParticlesProps> = ({ className = '' })
     window.addEventListener('resize', generateParticles);
 
     return () => window.removeEventListener('resize', generateParticles);
-  }, [mounted]);
+  }, [mounted, shouldReduceMotion, animationQuality]);
 
   // Track mouse position
   useEffect(() => {
@@ -91,7 +98,11 @@ const FloatingParticles: React.FC<FloatingParticlesProps> = ({ className = '' })
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    // Enable GPU acceleration with desynchronized context
+    const ctx = canvas.getContext('2d', {
+      alpha: true,
+      desynchronized: true,
+    });
     if (!ctx) return;
 
     canvas.width = window.innerWidth;
@@ -134,9 +145,10 @@ const FloatingParticles: React.FC<FloatingParticlesProps> = ({ className = '' })
         ctx.restore();
       });
 
-      // Draw connections - Enhanced network effect with optimization
-      ctx.globalAlpha = 0.4; // Further increased opacity for strong network visibility
-      particles.forEach((particle1, i) => {
+      // Draw connections - Only on high-quality devices for performance
+      if (animationQuality === 'high') {
+        ctx.globalAlpha = 0.4;
+        particles.forEach((particle1, i) => {
         // Only check connections for nearby particles to improve performance
         const nearbyParticles = particles.slice(i + 1).filter((particle2) => {
           const dx = particle1.x - particle2.x;
@@ -173,6 +185,7 @@ const FloatingParticles: React.FC<FloatingParticlesProps> = ({ className = '' })
           }
         });
       });
+      } // End high-quality check
 
       animationRef.current = requestAnimationFrame(animate);
     };
@@ -200,7 +213,12 @@ const FloatingParticles: React.FC<FloatingParticlesProps> = ({ className = '' })
     <canvas
       ref={canvasRef}
       className={`absolute inset-0 pointer-events-none z-0 ${className}`}
-      style={{ opacity: 0.5 }} // Reduced from 0.6 for better performance
+      style={{ 
+        opacity: 0.5,
+        transform: 'translateZ(0)', // GPU acceleration
+        willChange: 'auto',
+      }}
+      aria-hidden="true"
     />
   );
 };
