@@ -50,6 +50,18 @@ export const LazyExperience = lazy(() =>
   }))
 );
 
+export const LazyTimeline = lazy(() =>
+  import('@/components/portfolio/Timeline').then(module => ({
+    default: module.default
+  }))
+);
+
+export const LazyAwards = lazy(() =>
+  import('@/components/portfolio/Awards').then(module => ({
+    default: module.default
+  }))
+);
+
 export const LazySkills = lazy(() =>
   import('@/components/portfolio/SkillsOptimized').then(module => ({
     default: module.SkillsOptimized
