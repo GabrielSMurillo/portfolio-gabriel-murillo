@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { usePerformanceDetection } from '@/hooks/usePerformanceDetection';
+import { useTheme } from '@/hooks';
 
 const radarData = {
   labels: ['Healthcare 🏥', 'Analytics 📊', 'ML & AI 🧠', 'Business 💼', 'Programming 🐍', 'Data Viz 📈', 'Research 🔬', 'Front End 🎨', 'Back End ⚙️', 'DevOps 🔧'],
@@ -10,6 +11,7 @@ const radarData = {
 };
 
 export function SkillsRadar() {
+  const { isDark } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isInView, setIsInView] = useState(false);
   const { shouldReduceMotion, animationQuality } = usePerformanceDetection();
@@ -137,13 +139,16 @@ export function SkillsRadar() {
       ctx.stroke();
     });
 
-    // Draw labels
-    ctx.fillStyle = '#F3F4F6';
+    // Draw labels with vibrant colors for light mode
+    const labelColors = isDark 
+      ? ['#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6']
+      : ['#1E3A8A', '#059669', '#7C3AED', '#DC2626', '#0891B2', '#EA580C', '#4338CA', '#0F766E', '#1F2937', '#374151'];
+    
     ctx.font = 'bold 12px system-ui, -apple-system, sans-serif';
     
     if (animationQuality !== 'low') {
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
-      ctx.shadowBlur = 3;
+      ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.5)' : 'rgba(255, 255, 255, 0.8)';
+      ctx.shadowBlur = isDark ? 3 : 4;
     }
     
     labels.forEach((label, index) => {
@@ -151,6 +156,9 @@ export function SkillsRadar() {
       const labelDistance = radius + 60;
       const x = centerX + Math.cos(angle) * labelDistance;
       const y = centerY + Math.sin(angle) * labelDistance;
+      
+      // Set color for this label
+      ctx.fillStyle = labelColors[index];
       
       // Text alignment based on position
       if (x < centerX - 20) {
@@ -169,7 +177,7 @@ export function SkillsRadar() {
     
     ctx.shadowBlur = 0;
 
-  }, [isInView, animationQuality]);
+  }, [isInView, animationQuality, isDark]);
 
   return (
     <div className="flex justify-center items-center">

@@ -1,7 +1,7 @@
 'use client';
 
-import { motion, useAnimation } from 'framer-motion';
-import { useEffect, useState, useRef, useCallback } from 'react';
+import { motion } from 'framer-motion';
+import { useState } from 'react';
 import Image from 'next/image';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -10,9 +10,11 @@ import { cn } from '@/lib/utils';
 import { ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { usePerformanceDetection } from '@/hooks/usePerformanceDetection';
 import { useTheme } from '@/hooks';
+import { TechCarousel } from './TechCarousel';
+import { skillGroups } from '@/data/technologies';
 
-// Optimized tech stack with reliable CDN URLs
-const technologies = [
+// Legacy tech array (kept for reference, not actively used)
+const _technologiesLegacy = [
   // Core Data Science & ML
   { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
   { name: 'R', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg' },
@@ -56,149 +58,18 @@ const technologies = [
   { name: 'Anaconda', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/anaconda/anaconda-original.svg' },
 ];
 
-// Skill categories with gradients
-const skillGroups = [
-  {
-    title: 'Machine Learning & AI',
-    icon: '🤖',
-    gradient: 'from-purple-500 to-pink-500',
-    skills: ['Scikit-learn', 'XGBoost', 'LightGBM', 'Random Forest', 'SVM', 'Neural Networks']
-  },
-  {
-    title: 'Deep Learning',
-    icon: '🧠',
-    gradient: 'from-orange-500 to-red-500',
-    skills: ['TensorFlow', 'PyTorch', 'Keras', 'Transformers', 'CNN', 'RNN']
-  },
-  {
-    title: 'Natural Language Processing',
-    icon: '💬',
-    gradient: 'from-green-500 to-teal-500',
-    skills: ['BERT', 'GPT Models', 'spaCy', 'NLTK', 'Word2Vec', 'Sentiment Analysis']
-  },
-  {
-    title: 'Computer Vision',
-    icon: '👁️',
-    gradient: 'from-blue-500 to-indigo-500',
-    skills: ['OpenCV', 'Image Classification', 'Object Detection', 'Segmentation', 'Face Recognition', 'YOLO']
-  },
-  {
-    title: 'Statistical Analysis',
-    icon: '📈',
-    gradient: 'from-indigo-500 to-purple-500',
-    skills: ['R', 'SPSS', 'Excel', 'Hypothesis Testing', 'Regression', 'Time Series']
-  },
-  {
-    title: 'Data Engineering',
-    icon: '🔧',
-    gradient: 'from-blue-500 to-cyan-500',
-    skills: ['Pandas', 'NumPy', 'Apache Spark', 'Airflow', 'ETL', 'Data Pipelines']
-  },
-  {
-    title: 'Data Visualization',
-    icon: '📊',
-    gradient: 'from-green-500 to-emerald-500',
-    skills: ['Matplotlib', 'Seaborn', 'Plotly', 'Tableau', 'Power BI', 'D3.js']
-  },
-  {
-    title: 'MLOps & Deployment',
-    icon: '🚀',
-    gradient: 'from-pink-500 to-rose-500',
-    skills: ['Docker', 'Kubernetes', 'FastAPI', 'MLflow', 'CI/CD', 'Model Serving']
-  },
-  {
-    title: 'Cloud Platforms',
-    icon: '☁️',
-    gradient: 'from-cyan-500 to-blue-500',
-    skills: ['AWS', 'Azure', 'GCP', 'S3', 'Lambda', 'Cloud Functions']
-  }
-];
+// Skill groups imported from technologies.ts
 
 export function SkillsImproved() {
   const { isDark } = useTheme();
-  const controls = useAnimation();
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [currentX, setCurrentX] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [showAllSkills, setShowAllSkills] = useState(false);
-  const pauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const sectionRef = useRef<HTMLElement>(null);
   
   // Use performance detection
-  const { shouldReduceMotion, animationQuality } = usePerformanceDetection();
+  const { animationQuality } = usePerformanceDetection();
 
-  // Optimize carousel based on performance
-  const carouselDuration = animationQuality === 'high' ? 60 : animationQuality === 'medium' ? 40 : 30;
-  const displayedTechs = animationQuality === 'high' ? technologies : technologies.slice(0, 20);
-
-  // Carousel animation with performance optimization
-  useEffect(() => {
-    if (shouldReduceMotion) return;
-
-    const totalWidth = -displayedTechs.length * 160;
-    const duration = carouselDuration;
-
-    const animate = async () => {
-      if (!isPaused) {
-        await controls.start({
-          x: [currentX, totalWidth],
-          transition: {
-            duration: ((totalWidth - currentX) / totalWidth) * duration,
-            ease: 'linear',
-            repeat: 0,
-          },
-        });
-        
-        setCurrentX(0);
-        controls.set({ x: 0 });
-      }
-    };
-
-    animate();
-
-    return () => {
-      controls.stop();
-    };
-  }, [controls, isPaused, currentX, shouldReduceMotion, displayedTechs.length, carouselDuration]);
-
-  const handleMouseEnter = useCallback(() => {
-    if (shouldReduceMotion) return;
-    
-    if (pauseTimeoutRef.current) {
-      clearTimeout(pauseTimeoutRef.current);
-    }
-    
-    setIsPaused(true);
-    const element = carouselRef.current;
-    if (element) {
-      const transform = window.getComputedStyle(element).transform;
-      if (transform !== 'none') {
-        const matrix = new DOMMatrix(transform);
-        setCurrentX(matrix.m41);
-      }
-    }
-    controls.stop();
-  }, [controls, shouldReduceMotion]);
-
-  const handleMouseLeave = useCallback(() => {
-    if (shouldReduceMotion) return;
-    
-    pauseTimeoutRef.current = setTimeout(() => {
-      setIsPaused(false);
-    }, 1500);
-  }, [shouldReduceMotion]);
-
-  // Cleanup timeout on unmount
-  useEffect(() => {
-    return () => {
-      if (pauseTimeoutRef.current) {
-        clearTimeout(pauseTimeoutRef.current);
-      }
-    };
-  }, []);
 
   return (
-    <section ref={sectionRef} id="skills" className={`py-24 overflow-hidden ${isDark ? 'bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900' : 'bg-gradient-to-b from-white via-blue-50/30 to-white'}`}>
+    <section id="skills" className={`py-24 overflow-hidden ${isDark ? 'bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900' : 'bg-gradient-to-b from-white via-blue-50/30 to-white'}`}>
       <div className="container mx-auto px-6">
         {/* Header */}
         <motion.div
@@ -240,58 +111,23 @@ export function SkillsImproved() {
           </Card>
         </motion.div>
 
-        {/* Tech Carousel */}
-        {!shouldReduceMotion && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-16 relative"
-          >
-            <h3 className={`text-2xl md:text-3xl font-bold text-center mb-10 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-              Technologies & Tools
-            </h3>
-            
-            {/* Gradient overlays */}
-            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-900 to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-900 to-transparent z-10 pointer-events-none" />
-            
-            <div className="overflow-hidden py-8">
-              <motion.div
-                ref={carouselRef}
-                animate={controls}
-                className="flex space-x-8"
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
-              >
-                {[...displayedTechs, ...displayedTechs, ...displayedTechs].map((tech, index) => (
-                  <motion.div
-                    key={`${tech.name}-${index}`}
-                    whileHover={animationQuality !== 'low' ? { scale: 1.15, y: -8 } : {}}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className="flex-shrink-0 w-36 h-36 rounded-2xl bg-slate-800/80 backdrop-blur-sm border border-slate-700/50 hover:border-blue-500/50 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 group p-4 shadow-lg"
-                    style={{ willChange: animationQuality === 'high' ? 'transform' : 'auto' }}
-                  >
-                    <div className="relative w-16 h-16 mb-3">
-                      <Image 
-                        src={tech.icon} 
-                        alt={tech.name}
-                        width={64}
-                        height={64}
-                        className="object-contain drop-shadow-lg"
-                        loading="lazy"
-                      />
-                    </div>
-                    <span className="text-sm font-semibold text-gray-300 group-hover:text-blue-400 transition-colors text-center leading-tight">
-                      {tech.name}
-                    </span>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
+        {/* Tech Carousel - Infinite Scroll */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mb-16"
+        >
+          <h3 className={`text-2xl md:text-3xl font-bold text-center mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            Technologies & Tools
+          </h3>
+          <p className={`text-center mb-8 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            Hover to pause • Seamless infinite scroll
+          </p>
+          
+          <TechCarousel />
+        </motion.div>
 
         {/* Skill Categories */}
         <motion.div
@@ -341,19 +177,26 @@ export function SkillsImproved() {
                 <div className="flex flex-wrap gap-2">
                   {group.skills.map((skill, skillIndex) => (
                     <motion.div
-                      key={skill}
+                      key={skill.name}
                       initial={{ opacity: 0, scale: 0.9 }}
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ delay: skillIndex * 0.05 }}
                       whileHover={animationQuality !== 'low' ? { scale: 1.05, y: -2 } : {}}
-                      className={`px-3 py-1.5 rounded-lg text-sm transition-all duration-200 cursor-default ${
-                        isDark
-                          ? 'bg-slate-700/50 text-gray-300 hover:bg-slate-700 hover:text-blue-400'
-                          : 'bg-blue-50 text-gray-700 hover:bg-blue-100 hover:text-blue-700'
-                      }`}
+                      className={`px-3 py-1.5 rounded-lg text-sm transition-all duration-200 cursor-default flex items-center gap-2 ${skill.color} ${skill.textColor}`}
                     >
-                      {skill}
+                      <div className="relative w-4 h-4 flex-shrink-0">
+                        <Image 
+                          src={skill.iconUrl}
+                          alt={skill.name}
+                          width={16}
+                          height={16}
+                          className="object-contain"
+                          loading="lazy"
+                          unoptimized
+                        />
+                      </div>
+                      <span className="font-medium">{skill.name}</span>
                     </motion.div>
                   ))}
                 </div>
