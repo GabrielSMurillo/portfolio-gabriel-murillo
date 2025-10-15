@@ -45,8 +45,7 @@ export const About: React.FC = () => {
   const achievements = [
     { icon: TrendingUp, value: '4+ Years', label: 'Experience' },
     { icon: Award, value: '15+', label: 'Projects' },
-    { icon: BookOpen, value: '3', label: 'Certifications' },
-    { icon: Heart, value: '2', label: 'Degrees' }
+    { icon: BookOpen, value: '40%', label: 'KPI Improvement' }
   ];
 
   return (
@@ -62,7 +61,7 @@ export const About: React.FC = () => {
         >
           <h2 className="text-4xl font-bold mb-4">About Me</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Bridging biomedical engineering and data science to create impactful healthcare solutions
+            From biomedical engineering to data science: my deliberate journey to translate biological complexity into clarity
           </p>
         </motion.div>
 
@@ -75,17 +74,12 @@ export const About: React.FC = () => {
             viewport={{ once: true }}
             className="space-y-6"
           >
-            <div>
-              <h3 className="text-2xl font-semibold mb-4">Biomedical Engineer turned Data Scientist</h3>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                With a strong foundation in biomedical engineering and advanced expertise in data science, 
-                I specialize in developing machine learning models and data solutions that address complex 
-                healthcare and operational challenges.
+            <div className="space-y-4">
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                My career is not a collection of titles, but a deliberate trajectory. I began with <strong className="text-foreground">Biomedical Engineering</strong> to understand the &apos;how&apos; of biological systems. My curiosity led me to <strong className="text-foreground">Medicine</strong>, seeking the &apos;why&apos; and the human context.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
-                My unique background allows me to bridge the gap between medical knowledge and technical 
-                implementation, creating solutions that are both innovative and practical in real-world 
-                healthcare settings.
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Today, I&apos;ve unified these perspectives in <strong className="text-primary">data science</strong>. My goal is to use AI to translate biological complexity into clarity, creating tools that empower human capability in the healthcare sector.
               </p>
             </div>
 

@@ -43,23 +43,65 @@ This scholarship enabled me to complete my undergraduate studies while deepening
     title: 'IBM Data Science Professional Certificate',
     organization: 'IBM & Coursera',
     year: '2024',
-    description: 'Comprehensive data science certification covering Python, ML, SQL, and data visualization',
-    story: `Earning the IBM Data Science Professional Certificate validated my transition from biomedical engineering to data science. Through 9 rigorous courses and a capstone project, I demonstrated mastery of Python, SQL, machine learning, and data visualization.
+    description: 'Comprehensive 9-course certification covering Python, ML, SQL, data visualization, and data science methodology',
+    story: `Earning the IBM Data Science Professional Certificate marked a pivotal moment in my career transition. Through 9 rigorous courses and a comprehensive capstone project analyzing SpaceX Falcon 9 landing data, I demonstrated mastery of:
 
-But more importantly, this certification represented a deliberate pivot point in my career—proof that my analytical foundation in engineering could be channeled into solving data-driven problems across any domain.`,
+- **Python programming** for data science (Pandas, NumPy, Matplotlib)
+- **Machine Learning** algorithms and model evaluation
+- **SQL** for data wrangling and analysis
+- **Data visualization** and storytelling
+- **Complete data science lifecycle** from collection to deployment
+
+This certification validated that my analytical foundation in biomedical engineering could be channeled into solving complex data-driven problems across any domain—from rocket science to healthcare.`,
     icon: 'fa-certificate',
     category: 'professional'
   },
   {
     id: 'deeplearning-ai',
-    title: 'Neural Networks and Deep Learning',
-    organization: 'DeepLearning.AI',
+    title: 'Neural Networks and Deep Learning (DeepLearning.AI)',
+    organization: 'DeepLearning.AI & Coursera',
     year: '2024',
-    description: 'Specialized training in deep learning architectures and neural network optimization',
-    story: `Through Andrew Ng's DeepLearning.AI specialization, I gained deep expertise in neural networks—from fundamentals to advanced architectures. This wasn't just theoretical knowledge; it directly informed my work on respiratory disease classification and medical image analysis.
+    description: 'Foundational course in deep learning by Andrew Ng, covering neural network architectures and optimization',
+    story: `Through Andrew Ng&apos;s foundational Deep Learning course, I gained rigorous expertise in:
 
-Understanding how to build, train, and optimize neural networks transformed how I approach healthcare AI problems, ensuring my models aren't just accurate, but clinically meaningful and interpretable.`,
+- **Neural network architectures** (from basics to CNNs)
+- **Backpropagation** and gradient descent optimization
+- **Regularization techniques** to prevent overfitting
+- **Hyperparameter tuning** for model optimization
+
+This knowledge directly informed my healthcare AI projects—particularly the respiratory sound classifier and ophthalmic diagnosis systems. Understanding how to build, train, and optimize neural networks from first principles ensures my models aren&apos;t just accurate, but clinically meaningful and interpretable.
+
+It transformed me from someone who uses ML libraries to someone who understands the mathematics behind them.`,
     icon: 'fa-brain',
+    category: 'professional'
+  },
+  {
+    id: 'clinical-data-science',
+    title: 'Introduction to Clinical Data Science',
+    organization: 'Coursera',
+    year: '2023',
+    description: 'Specialized training in applying data science methodologies to clinical and healthcare data',
+    story: `This certification bridged my biomedical engineering background with data science practice specifically for healthcare. I learned how to:
+
+- Navigate healthcare data regulations (HIPAA, anonymization)
+- Work with Electronic Health Records (EHR) data
+- Apply statistical methods to clinical trial data
+- Ensure clinical validity in ML healthcare applications
+
+This training ensures that my healthcare AI solutions aren&apos;t just technically sound—they&apos;re clinically appropriate, ethically compliant, and practically deployable in real medical settings.`,
+    icon: 'fa-heartbeat',
+    category: 'professional'
+  },
+  {
+    id: 'python-specialization',
+    title: 'Python for Everybody Specialization',
+    organization: 'University of Michigan & Coursera',
+    year: '2023',
+    description: 'Comprehensive Python programming specialization covering fundamentals, data structures, databases, and web scraping',
+    story: `This specialization gave me the Python foundations that power all my data science work today. From basic programming to database integration and web scraping, it built the technical toolkit I use daily.
+
+Every project I&apos;ve completed—from respiratory sound classification to legal document automation—relies on the solid Python fundamentals I gained through this rigorous program.`,
+    icon: 'fa-python',
     category: 'professional'
   }
 ];

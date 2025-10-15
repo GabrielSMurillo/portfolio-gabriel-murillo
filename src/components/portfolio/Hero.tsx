@@ -17,9 +17,8 @@ import Image from 'next/image';
 export const Hero: React.FC = React.memo(() => {
   const { isDark } = useTheme();
   const roleTexts = React.useMemo(() => [
+    'Biomedical Engineer',
     'Data Scientist',
-    'Data Analyst',
-    'BI Specialist',
     'AI Specialist'
   ], []);
 
@@ -69,10 +68,10 @@ export const Hero: React.FC = React.memo(() => {
                 transition={{ delay: 0.1 }}
                 className="mb-4"
               >
-                <p className={`text-lg flex items-center gap-2 ${
-                  isDark ? 'text-gray-400' : 'text-gray-700'
-                }`}>
-                  Hi, I&apos;m Gabriel Murillo 👋
+              <p className={`text-lg flex items-center gap-2 ${
+                isDark ? 'text-gray-400' : 'text-gray-700'
+              }`}>
+                  Hi, I&apos;m Gabriel Santiago Murillo 👋
                 </p>
               </motion.div>
 
@@ -129,7 +128,7 @@ export const Hero: React.FC = React.memo(() => {
                 isDark ? 'text-gray-400' : 'text-gray-700'
               }`}
             >
-              I build machine learning models and data solutions that solve real-world problems in healthcare and operations.
+              I&apos;m the bridge between health and technology, applying data science and AI to create solutions with clinical impact.
             </motion.p>
 
   

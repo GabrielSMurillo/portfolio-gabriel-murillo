@@ -17,64 +17,61 @@ export const timeline: TimelineItem[] = [
   // Current/Recent Experience
   {
     id: 'freelance-data',
-    title: 'Freelance Data Analytics & ML Projects',
-    organization: 'Independent',
-    location: 'Bogotá, Colombia (Remote)',
+    title: 'Freelance Data Analytics Projects',
+    organization: 'Independent Contractor',
+    location: 'Bogotá, Colombia · Remote',
     startDate: 'March 2025',
     endDate: 'October 2025',
     description: [
-      'Delivered end-to-end data analytics and automation solutions for small businesses and academic clients while actively building my ML/AI portfolio',
-      'Specialized in reducing manual workload through intelligent automation and data-driven systems'
+      'Completed data analysis and automation projects for small businesses and academic clients while actively developing my ML/AI portfolio'
     ],
     highlights: [
-      '**Legal Document Analysis Automation** - Built RAG pipeline with LangChain + Supabase for semantic search of 200+ page documents. Reduced analysis time from 40+ hours to <30min (98% reduction) with 98% accuracy',
-      '**Sales Lead Generation System** - Developed web scraping + ML classification algorithm for POS terminal distributor. Scaled from <50 leads/week to 500+ qualified leads, increasing appointment conversion by 40%',
-      '**Clinical Data Platform** - Created FastAPI REST API for nursing thesis support at Universidad Nacional. Automated survey data processing, achieving 45% faster analysis with zero manual errors'
+      '**Legal Document Analysis Automation** (Government Contractor) - Built RAG pipeline with LangChain + Supabase for semantic search. Challenge: Manual review of 200+ page documents taking 40+ hours. Result: Reduced to <30min (98% time reduction), 98% accuracy. Tech: Python, LangChain, OpenAI API, Supabase, Streamlit',
+      '**Sales Lead Generation System** (POS Terminal Distributor) - Web scraping + classification algorithm for lead scoring. Challenge: Manual prospecting limiting growth to <50 leads/week. Result: 500+ qualified leads/week, 40% increase in appointment conversion. Tech: Python (BeautifulSoup, Scikit-learn), PostgreSQL, n8n',
+      '**Clinical Data Platform** (Nursing Thesis Support - Universidad Nacional) - FastAPI REST API with automated statistics. Challenge: Students manually processing survey data in Excel (error-prone, time-intensive). Result: 45% faster data processing, zero manual errors, improved thesis quality. Tech: FastAPI, SQLite, Pandas, Matplotlib'
     ],
     type: 'work',
     icon: 'fa-laptop-code',
-    category: 'Data Science & ML'
+    category: 'Freelance Data Analytics & ML'
   },
   {
     id: 'fesna-instructor',
-    title: 'Associate Professor - Statistics & Data Analysis',
+    title: 'Associate Professor in Statistics and Data Analysis Tools',
     organization: 'Fundación de Educación Superior Nueva América (FESNA)',
     location: 'Bogotá, Colombia',
     startDate: 'September 2024',
     endDate: 'Present',
     current: true,
     description: [
-      'Designed and delivered comprehensive curricula for virtual courses in Python and advanced MS Excel, focusing on practical business intelligence and data analysis applications',
-      'Empowered 100+ professionals with hands-on data skills for real-world business challenges'
+      'Designed and instructed comprehensive curricula for virtual courses in <strong>Python</strong> and advanced <strong>MS Excel</strong>, focusing on practical business intelligence and data analysis applications'
     ],
     highlights: [
-      'Created project-based curriculum covering Python (Pandas, NumPy, Matplotlib), SQL, and Excel for BI',
-      'Mentored students on building data analytics portfolios and career development',
-      'Achieved 95% student satisfaction rating through practical, industry-focused teaching approach'
+      'Created hands-on, industry-focused curriculum for professionals',
+      'Empowered students with practical data analytics and BI skills',
+      'Mentored on portfolio development and data science career paths'
     ],
     type: 'work',
     icon: 'fa-chalkboard-teacher',
-    category: 'Education & Mentoring'
+    category: 'Education & Teaching'
   },
   {
     id: 'teleperformance-supervisor',
-    title: 'Bilingual Operations Supervisor',
+    title: 'Bilingual Supervisor',
     organization: 'Teleperformance',
     location: 'Bogotá, Colombia',
     startDate: 'January 2023',
     endDate: 'September 2023',
     description: [
-      'Led performance optimization for 15-20 agent team at multinational banking client through data-driven insights',
-      'Transformed operational metrics into actionable intelligence using Tableau and Excel analytics'
+      'Analyzed and visualized team KPIs using <strong>Tableau</strong> and <strong>MS Excel</strong> to identify performance trends and inform data-driven action plans'
     ],
     highlights: [
-      'Analyzed team KPIs using Tableau dashboards, identifying performance trends that informed strategic action plans',
-      'Implemented data-driven coaching strategies that improved team efficiency by 25%',
-      'Developed automated reporting systems for real-time operational insights and decision-making'
+      'Created automated dashboards for real-time team performance monitoring',
+      'Identified performance patterns that led to 25% efficiency improvement',
+      'Transformed operational metrics into strategic coaching initiatives'
     ],
     type: 'work',
     icon: 'fa-users',
-    category: 'Operations & Analytics'
+    category: 'Operations & Data Analytics'
   },
   {
     id: 'medicine-unal',
@@ -84,13 +81,12 @@ export const timeline: TimelineItem[] = [
     startDate: 'July 2022',
     endDate: 'July 2025',
     description: [
-      'Complementary medical education deepening clinical domain knowledge and healthcare system understanding',
-      'Bridged technical engineering expertise with medical insights to enhance healthcare AI solutions'
+      'Complementary medical education to deepen clinical domain knowledge and bridge biomedical engineering with healthcare practice'
     ],
     highlights: [
-      'Gained deep understanding of clinical workflows, medical terminology, and patient care protocols',
-      'Applied biomedical engineering background to analyze healthcare systems and processes',
-      'Collaborated with medical students on data-driven clinical research projects'
+      'Gained comprehensive understanding of clinical workflows and medical terminology',
+      'Applied biomedical engineering perspective to healthcare systems analysis',
+      'Enhanced ability to design clinically meaningful AI/ML healthcare solutions'
     ],
     type: 'complementary',
     icon: 'fa-stethoscope',
@@ -104,33 +100,31 @@ export const timeline: TimelineItem[] = [
     startDate: 'June 2022',
     endDate: 'December 2022',
     description: [
-      'Delivered high-quality bilingual customer support for multinational banking client',
-      'Resolved complex inquiries while maintaining operational excellence in fast-paced environment'
+      'Delivered high-quality customer support for a multinational banking client, resolving complex inquiries in a bilingual environment'
     ],
     type: 'work',
     icon: 'fa-headset',
-    category: 'Customer Operations'
+    category: 'Customer Support'
   },
   {
     id: 'universidad-andes',
-    title: 'B.Sc. Biomedical Engineering',
+    title: 'Bachelor of Science in Biomedical Engineering',
     organization: 'Universidad de los Andes',
     location: 'Bogotá, Colombia',
     startDate: '2017',
     endDate: '2022',
     description: [
-      'Graduated with comprehensive training in signal processing, medical imaging, and healthcare systems',
-      'Combined engineering principles with healthcare applications to build foundation for data science career'
+      'Comprehensive training in signal processing, medical imaging, and healthcare systems engineering'
     ],
     highlights: [
-      '**Scholarship**: Awarded "Vamos pa\' Lante" scholarship (2022) for outstanding academic performance',
-      '**Capstone Project**: Developed ML model for respiratory disease classification using audio signals',
+      '**Vamos pa\' Lante Scholarship** (2022) - Awarded for outstanding academic performance',
       '**Focus Areas**: Signal processing, medical imaging, statistical analysis, Python programming',
-      'Research on applying machine learning to biomedical signal analysis and healthcare optimization'
+      '**Capstone**: ML model for respiratory disease classification from audio signals',
+      'Applied machine learning to biomedical signal analysis and healthcare optimization'
     ],
     type: 'education',
     icon: 'fa-graduation-cap',
-    category: 'Education'
+    category: 'Higher Education'
   },
   {
     id: 'sena-accounting',
@@ -140,16 +134,15 @@ export const timeline: TimelineItem[] = [
     startDate: 'September 2015',
     endDate: 'October 2016',
     description: [
-      'Managed full-cycle accounting operations ensuring accuracy, integrity, and compliance of financial records',
-      'Early career experience developing attention to detail and systematic data management skills'
+      'Managed the full-cycle accounting process, ensuring the accuracy, integrity, and compliance of all financial records and transactions'
     ],
     type: 'work',
     icon: 'fa-calculator',
-    category: 'Finance & Operations'
+    category: 'Accounting'
   },
   {
     id: 'sena-commerce',
-    title: 'Technical Diploma - Commerce & Finance',
+    title: 'Technician in Commerce and Finance',
     organization: 'Servicio Nacional de Aprendizaje (SENA)',
     location: 'Bogotá, Colombia',
     startDate: '2015',

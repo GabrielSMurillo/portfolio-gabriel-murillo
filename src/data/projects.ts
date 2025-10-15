@@ -20,13 +20,20 @@ export const projects: Project[] = [
   {
     id: 'respiratory-mlops',
     title: 'Respiratory Sound Classifier with MLOps Pipeline',
-    description: 'End-to-end AI system classifying 8 respiratory pathologies from lung audio, achieving 91% F1-score with production-ready deployment.',
-    detailedDescription: 'A comprehensive machine learning product demonstrating the complete ML lifecycle—from iterative model development to production deployment with MLOps best practices.',
-    problem: 'Early diagnosis of respiratory diseases requires specialized medical expertise and expensive equipment. Automated analysis of lung sounds can provide accessible initial screening and support clinical decision-making.',
-    solution: 'Systematically compared 3 architectures (Random Forest, 1D-CNN, 2D-CNN), ultimately implementing EfficientNet-B0 with Transfer Learning on Mel-spectrograms. Resolved overfitting through Data Augmentation and Early Stopping. Encapsulated final model in FastAPI REST API, containerized with Docker for production readiness.',
-    results: 'F1-Score of 0.91 with dramatic improvement in minority class recall. Created reproducible, deployable ML artifact ready for clinical integration.',
-    techStack: ['PyTorch', 'EfficientNet-B0', 'Transfer Learning', 'FastAPI', 'Docker', 'MLOps', 'Audio Processing', 'Python'],
-    metrics: ['F1-Score: 0.91', '8 Disease Classes', 'Docker Containerized', 'REST API'],
+    description: 'End-to-end AI project to classify 8 respiratory pathologies from lung audio, culminating in a deployable service. This project demonstrates the complete lifecycle of a Machine Learning product.',
+    detailedDescription: `<p>End-to-end AI project to classify 8 respiratory pathologies from lung audio, culminating in a deployable service. This project demonstrates the complete lifecycle of a Machine Learning product.</p>
+    <h4 class='text-xl font-semibold mt-4 mb-2 text-primary'>Key Features:</h4>
+    <ul class='list-disc list-inside space-y-2'>
+      <li><strong>Iterative Modeling:</strong> Systematically compared 3 architectures (Random Forest, 1D-CNN, 2D-CNN) to select the optimal model.</li>
+      <li><strong>State-of-the-Art Model:</strong> The final model uses an <strong>EfficientNet-B0</strong> architecture with <strong>Transfer Learning</strong> on Mel-spectrograms, achieving an F1-score of <strong>0.91</strong> and drastically improving recall on minority classes.</li>
+      <li><strong>Overfitting Resolution:</strong> Successfully diagnosed and mitigated overfitting in intermediate models using regularization techniques like Data Augmentation and Early Stopping.</li>
+      <li><strong>MLOps & Deployment:</strong> The winning model was encapsulated in a RESTful API with <strong>FastAPI</strong> and containerized with <strong>Docker</strong>, creating a reproducible, production-ready software artifact.</li>
+    </ul>`,
+    problem: 'Early diagnosis of respiratory diseases is crucial for effective treatment, but requires specialized medical expertise and equipment.',
+    solution: 'Developed end-to-end ML pipeline comparing 3 architectures, implementing EfficientNet-B0 with Transfer Learning on Mel-spectrograms, and deploying as containerized FastAPI service.',
+    results: 'F1-Score: 0.91 | Improved minority class recall | Production-ready Docker container | RESTful API deployment',
+    techStack: ['Python', 'PyTorch', 'Deep Learning', 'Audio Processing', 'API', 'FastAPI', 'Docker', 'MLOps'],
+    metrics: ['F1-Score: 0.91', '8 Pathologies', 'Transfer Learning', 'Dockerized API'],
     githubUrl: 'https://github.com/GabrielSMurillo/proyecto-cero-epoc',
     reportUrl: '/docs/proyect_zero_copd.pdf',
     imageUrl: '/img/lungs.webp',
@@ -81,13 +88,15 @@ export const projects: Project[] = [
   {
     id: 'spacex-ibm-capstone',
     title: 'Falcon 9 Landing Prediction (IBM Capstone)',
-    description: 'End-to-end data science project predicting SpaceX Falcon 9 landing success through comprehensive analysis and ML modeling.',
-    detailedDescription: 'Capstone project for IBM Data Science Professional Certificate, demonstrating complete data science lifecycle from data collection to deployment.',
-    problem: 'Predicting rocket landing success helps optimize launch parameters and improve SpaceX\'s cost-saving reusability program.',
-    solution: 'Performed multi-source data collection (API, web scraping), comprehensive EDA with SQL and visualizations, and built interactive Plotly Dash dashboard. Trained and evaluated multiple ML models (Logistic Regression, SVM, Decision Tree) for optimal performance.',
-    results: 'Demonstrated ability to handle complex datasets from any domain and apply rigorous analytical process—skills directly transferable to healthcare and business analytics.',
-    techStack: ['Python', 'Pandas', 'Scikit-learn', 'Plotly Dash', 'SQL', 'Web Scraping', 'EDA'],
-    metrics: ['Multi-Source Data', 'Interactive Dashboard', 'ML Comparison', 'IBM Certified'],
+    description: 'Final project for the IBM Data Science Professional Certificate, where I led an end-to-end analysis to predict the landing success of the Falcon 9 rocket\'s first stage.',
+    detailedDescription: `<p>Final project for the <strong>IBM Data Science Professional Certificate</strong>, where I led an end-to-end analysis to predict the landing success of the Falcon 9 rocket's first stage.</p>
+    <p>The project covered the entire data science lifecycle: multi-source data collection (APIs, Web Scraping), data wrangling, exploratory data analysis (EDA) with SQL and visualizations, and building an interactive dashboard with <strong>Plotly Dash</strong>. Finally, multiple Machine Learning models (Logistic Regression, SVM, Decision Tree) were trained and evaluated to find the best performer.</p>
+    <p>This project demonstrates my ability to handle complex datasets from any domain and apply a rigorous analytical process, a competence directly transferable to the challenges of the healthcare sector.</p>`,
+    problem: 'Predicting rocket landing success to optimize launch parameters and improve cost-saving reusability program.',
+    solution: 'Multi-source data collection (APIs, web scraping), comprehensive EDA with SQL, interactive Plotly Dash dashboard, and ML model comparison (Logistic Regression, SVM, Decision Tree).',
+    results: 'Complete data science lifecycle demonstration | Interactive dashboard | Model comparison | IBM Certificate completion',
+    techStack: ['Python', 'Pandas', 'Machine Learning', 'API', 'Plotly Dash'],
+    metrics: ['IBM Certified', 'End-to-End Pipeline', 'ML Comparison', 'Interactive Dashboard'],
     githubUrl: 'https://github.com/GabrielSMurillo/spacex-IBM-DataScientist-capstone-project',
     reportUrl: '/docs/Rocket.pdf',
     imageUrl: '/img/logo.webp',
@@ -97,13 +106,20 @@ export const projects: Project[] = [
   {
     id: 'ophthalmic-diagnosis',
     title: 'AI for Ophthalmic Pathology Diagnosis',
-    description: 'Deep learning system classifying retinal fundus images into 4 categories with >75% accuracy and explainable AI validation.',
-    detailedDescription: 'Computer vision model for automated screening of eye diseases (Normal, Diabetic Retinopathy, Cataract, Glaucoma) supporting early detection.',
-    problem: 'Early detection of eye diseases is crucial for preventing vision loss, but requires specialized ophthalmologist expertise not readily available in all regions.',
-    solution: 'Implemented CNN with EfficientNetB0 architecture and Transfer Learning. Applied advanced image preprocessing for contrast enhancement and ROI isolation. Used Explainable AI (XAI) with Saliency Maps to validate model focuses on clinically relevant features.',
-    results: 'Accuracy >75%, AUC >0.90 with XAI validation ensuring clinical reliability and interpretability.',
-    techStack: ['TensorFlow', 'EfficientNetB0', 'Transfer Learning', 'Computer Vision', 'XAI', 'Medical Imaging'],
-    metrics: ['Accuracy: >75%', 'AUC: >0.90', '4-Class Classification', 'XAI Validated'],
+    description: 'Development of an automated diagnostic system based on Deep Learning to classify retinal fundus images into four categories: Normal, Diabetic Retinopathy, Cataract, and Glaucoma.',
+    detailedDescription: `<p>Development of an automated diagnostic system based on Deep Learning to classify retinal fundus images into four categories: Normal, Diabetic Retinopathy, Cataract, and Glaucoma. The goal is to provide a support tool for the early and accurate detection of eye diseases.</p>
+    <h4 class='text-xl font-semibold mt-4 mb-2 text-primary'>Key Features:</h4>
+    <ul class='list-disc list-inside space-y-2'>
+      <li>Utilization of a Convolutional Neural Network (CNN) with an <strong>EfficientNetB0</strong> architecture and <strong>Transfer Learning</strong> techniques for high performance.</li>
+      <li>Advanced image preprocessing to enhance contrast and isolate regions of interest.</li>
+      <li>Model evaluation with rigorous metrics (Accuracy > 75%, AUC > 0.90).</li>
+      <li>Implementation of Explainable AI (<strong>XAI</strong>) techniques using heatmaps (Saliency Maps) to validate that the model focuses on clinically relevant features.</li>
+    </ul>`,
+    problem: 'Early detection of eye diseases is crucial for preventing vision loss, but requires specialized ophthalmologist expertise.',
+    solution: 'CNN with EfficientNetB0 architecture, Transfer Learning, advanced image preprocessing, and XAI validation with Saliency Maps.',
+    results: 'Accuracy > 75% | AUC > 0.90 | XAI Validated | Clinically Relevant Feature Detection',
+    techStack: ['Python', 'TensorFlow', 'Deep Learning', 'Computer Vision', 'XAI'],
+    metrics: ['Accuracy: >75%', 'AUC: >0.90', '4 Categories', 'XAI Saliency Maps'],
     githubUrl: 'https://github.com/GabrielSMurillo/diagnostico-oftalmico-cnn',
     reportUrl: '/docs/IAparaMedicos.pdf',
     imageUrl: '/img/eye.webp',
@@ -112,14 +128,21 @@ export const projects: Project[] = [
   },
   {
     id: 'malaria-epidemiology',
-    title: 'Malaria Epidemiological Model (Mining Migration Impact)',
-    description: 'Mathematical metapopulation model analyzing how illegal mining migration drives malaria transmission in Colombian Pacific coast.',
-    detailedDescription: 'Epidemiological modeling project examining the relationship between mining-driven migration and disease spread in vulnerable regions.',
-    problem: 'Understanding how human migration from illegal mining affects malaria transmission patterns is crucial for public health intervention planning.',
-    solution: 'Developed Ross-McDonald based two-patch model (urban/rural-mining) using differential equations. Implemented simulations to analyze impact of migration rates on infection dynamics.',
-    results: 'Validated that higher migration rates to mining areas proportionally increase infected population, informing public health policy and resource allocation.',
-    techStack: ['Python', 'Mathematical Modeling', 'Differential Equations', 'Epidemiology', 'Simulation'],
-    metrics: ['2-Patch Model', 'Migration Impact', 'Policy Insights', 'Validation'],
+    title: 'Epidemiological Modeling of Malaria in Mining Areas',
+    description: 'Developed a metapopulational mathematical model (based on Ross-McDonald) to determine the impact of migration, driven by illegal mining, on Malaria transmission on the Colombian Pacific coast.',
+    detailedDescription: `<p>Developed a metapopulational mathematical model (based on Ross-McDonald) to determine the impact of migration, driven by illegal mining, on <strong>Malaria</strong> transmission on the Colombian Pacific coast.</p>
+    <h4 class='text-xl font-semibold mt-4 mb-2 text-primary'>Process:</h4>
+    <ul class='list-disc list-inside space-y-2'>
+      <li>Formulation of a two-patch model (urban and rural/mining).</li>
+      <li>Implementation of differential equations to simulate infection dynamics.</li>
+      <li>Analysis of the impact of migration rates on disease spread.</li>
+      <li>Validation that higher migration rates to mining areas proportionally increase the number of infected individuals.</li>
+    </ul>`,
+    problem: 'Understanding how migration driven by illegal mining impacts malaria transmission in Colombian Pacific coastal regions.',
+    solution: 'Ross-McDonald based two-patch model using differential equations to simulate urban and rural/mining population dynamics.',
+    results: 'Validated migration impact on infection rates | Informed public health policy | Epidemiological insights',
+    techStack: ['Python', 'Mathematical Modeling', 'Epidemiology', 'Simulation'],
+    metrics: ['2-Patch Model', 'Differential Equations', 'Migration Analysis', 'Policy Impact'],
     githubUrl: 'https://github.com/GabrielSMurillo/malaria-epidemiological-model',
     reportUrl: '/docs/Malaria_Bajamar (4).pdf',
     imageUrl: '/img/malaria.webp',

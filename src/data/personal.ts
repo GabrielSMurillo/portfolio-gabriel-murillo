@@ -19,7 +19,7 @@ export const personalInfo: PersonalInfo = {
   name: 'Gabriel Murillo',
   fullName: 'Gabriel Santiago Murillo Barragán',
   title: 'Biomedical Engineer & Data Scientist',
-  tagline: 'Building the bridge between healthcare and technology through AI',
+  tagline: 'I&apos;m the bridge between health and technology, applying data science and AI to create solutions with clinical impact',
   location: 'Bogotá, Colombia',
   email: 'santiagomurillob@gmail.com',
   phone: '+573143792687',
@@ -28,9 +28,9 @@ export const personalInfo: PersonalInfo = {
   linkedin: 'https://linkedin.com/in/gabriel-santiago-murillo01',
   github: 'https://github.com/GabrielSMurillo',
   website: 'https://gabrielsmurillo.github.io',
-  about: `I'm the bridge between health and technology, applying data science and AI to create solutions with clinical impact. My deliberate career trajectory began with **Biomedical Engineering** to understand the 'how' of biological systems. My curiosity led me to **Medicine**, seeking the 'why' and the human context.
+  about: `My career is not a collection of titles, but a deliberate trajectory. I began with **Biomedical Engineering** to understand the 'how' of biological systems. My curiosity led me to **Medicine**, seeking the 'why' and the human context.
 
-Today, I've unified these perspectives in **data science**. I don't just build models—I translate biological complexity into clarity, creating tools that empower human capability in healthcare and beyond.`,
+Today, I've unified these perspectives in **data science**. My goal is to use AI to translate biological complexity into clarity, creating tools that empower human capability in the healthcare sector.`,
   objective: 'Seeking Data Scientist, ML Engineer, or BI Analyst roles where I can apply my unique blend of healthcare domain expertise and technical skills to solve complex problems and drive data-informed decision making.'
 };
 
