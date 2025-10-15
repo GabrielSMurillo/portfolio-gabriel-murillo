@@ -270,10 +270,10 @@ export const Hero: React.FC = React.memo(() => {
               </motion.a>
 
               <motion.a
-                href="https://linkedin.com/in/gabrielmurillo"
+                href="https://www.linkedin.com/in/gabriel-santiago-murillo01/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
+                aria-label="LinkedIn Profile - Gabriel Santiago Murillo"
                 className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center rounded-lg shadow-lg group"
                 whileHover={{
                   scale: 1.1,

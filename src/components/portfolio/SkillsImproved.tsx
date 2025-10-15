@@ -198,7 +198,7 @@ export function SkillsImproved() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="skills" className={`py-24 overflow-hidden ${isDark ? 'bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900' : 'bg-muted/10'}`}>
+    <section ref={sectionRef} id="skills" className={`py-24 overflow-hidden ${isDark ? 'bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900' : 'bg-gradient-to-b from-white via-blue-50/30 to-white'}`}>
       <div className="container mx-auto px-6">
         {/* Header */}
         <motion.div
@@ -208,10 +208,10 @@ export function SkillsImproved() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h2 className={`text-4xl md:text-5xl font-bold mb-4 ${isDark ? 'text-white' : 'text-gray-900'}`}>
             Technical Skills
           </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+          <p className={`text-xl max-w-3xl mx-auto ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
             Complete mastery of the Data Science and Machine Learning ecosystem
           </p>
         </motion.div>
@@ -223,12 +223,16 @@ export function SkillsImproved() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <Card className="p-8 mb-16 bg-slate-800/50 border-slate-700/50 shadow-2xl backdrop-blur-sm">
+          <Card className={`p-8 mb-16 shadow-2xl backdrop-blur-sm ${
+            isDark 
+              ? 'bg-slate-800/50 border-slate-700/50'
+              : 'bg-white/90 border-blue-200 shadow-blue-500/10'
+          }`}>
             <div className="text-center mb-6">
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+              <h3 className={`text-2xl md:text-3xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
                 Skill Profile
               </h3>
-              <p className="text-gray-400 text-lg">
+              <p className={`text-lg ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
                 Comprehensive technical competency assessment
               </p>
             </div>
@@ -245,7 +249,7 @@ export function SkillsImproved() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-16 relative"
           >
-            <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-10">
+            <h3 className={`text-2xl md:text-3xl font-bold text-center mb-10 ${isDark ? 'text-white' : 'text-gray-900'}`}>
               Technologies & Tools
             </h3>
             
@@ -297,7 +301,7 @@ export function SkillsImproved() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mb-8"
         >
-          <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-8">
+          <h3 className={`text-2xl md:text-3xl font-bold text-center mb-8 ${isDark ? 'text-white' : 'text-gray-900'}`}>
             Technical Categories
           </h3>
         </motion.div>
@@ -311,7 +315,11 @@ export function SkillsImproved() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: groupIndex * 0.05 }}
             >
-              <Card className="p-6 bg-slate-800/50 backdrop-blur-sm border-slate-700/50 hover:border-blue-500/50 transition-all duration-300 group h-full shadow-lg">
+              <Card className={`p-6 backdrop-blur-sm transition-all duration-300 group h-full shadow-lg ${
+                isDark
+                  ? 'bg-slate-800/50 border-slate-700/50 hover:border-blue-500/50'
+                  : 'bg-white border-blue-200 hover:border-blue-400 hover:shadow-blue-500/20'
+              }`}>
                 <div className="flex items-center mb-6">
                   <div
                     className={cn(
@@ -321,7 +329,11 @@ export function SkillsImproved() {
                   >
                     <span className="text-2xl">{group.icon}</span>
                   </div>
-                  <h4 className="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">
+                  <h4 className={`text-lg font-bold transition-colors ${
+                    isDark 
+                      ? 'text-white group-hover:text-blue-400'
+                      : 'text-gray-900 group-hover:text-blue-600'
+                  }`}>
                     {group.title}
                   </h4>
                 </div>
@@ -335,7 +347,11 @@ export function SkillsImproved() {
                       viewport={{ once: true }}
                       transition={{ delay: skillIndex * 0.05 }}
                       whileHover={animationQuality !== 'low' ? { scale: 1.05, y: -2 } : {}}
-                      className="px-3 py-1.5 rounded-lg bg-slate-700/50 text-sm text-gray-300 hover:bg-slate-700 hover:text-blue-400 transition-all duration-200 cursor-default"
+                      className={`px-3 py-1.5 rounded-lg text-sm transition-all duration-200 cursor-default ${
+                        isDark
+                          ? 'bg-slate-700/50 text-gray-300 hover:bg-slate-700 hover:text-blue-400'
+                          : 'bg-blue-50 text-gray-700 hover:bg-blue-100 hover:text-blue-700'
+                      }`}
                     >
                       {skill}
                     </motion.div>

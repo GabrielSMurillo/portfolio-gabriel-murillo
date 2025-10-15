@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './global.css'
 import { ThemeProvider } from '@/contexts/ThemeContext'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -112,9 +114,8 @@ const jsonLd = {
   url: siteUrl,
   image: `${siteUrl}/profile.jpg`,
   sameAs: [
-    'https://github.com/gabrielmurillo',
-    'https://linkedin.com/in/gabrielmurillo',
-    'https://twitter.com/gabrielmurillo',
+    'https://github.com/GabrielSMurillo',
+    'https://www.linkedin.com/in/gabriel-santiago-murillo01/',
   ],
   worksFor: {
     '@type': 'Organization',
@@ -122,7 +123,7 @@ const jsonLd = {
   },
   alumniOf: {
     '@type': 'Organization',
-    name: 'Your University Name', // TODO: Replace with actual university
+    name: 'Universidad de los Andes',
   },
   knowsAbout: [
     'Data Science',
@@ -185,6 +186,8 @@ export default function RootLayout({
             {children}
           </div>
         </ThemeProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

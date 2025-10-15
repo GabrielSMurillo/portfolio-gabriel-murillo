@@ -6,7 +6,7 @@ import { usePerformanceDetection } from '@/hooks/usePerformanceDetection';
 
 const radarData = {
   labels: ['Healthcare 🏥', 'Analytics 📊', 'ML & AI 🧠', 'Business 💼', 'Programming 🐍', 'Data Viz 📈', 'Research 🔬', 'Front End 🎨', 'Back End ⚙️', 'DevOps 🔧'],
-  values: [85, 97, 82, 80, 75, 70, 60, 60, 25, 30]
+  values: [85, 97, 82, 80, 75, 90, 85, 45, 25, 30]
 };
 
 export function SkillsRadar() {
