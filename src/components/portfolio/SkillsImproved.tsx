@@ -9,6 +9,7 @@ import { SkillsRadar } from '@/components/charts/SkillsRadar';
 import { cn } from '@/lib/utils';
 import { ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { usePerformanceDetection } from '@/hooks/usePerformanceDetection';
+import { useTheme } from '@/hooks';
 
 // Optimized tech stack with reliable CDN URLs
 const technologies = [
@@ -114,12 +115,14 @@ const skillGroups = [
 ];
 
 export function SkillsImproved() {
+  const { isDark } = useTheme();
   const controls = useAnimation();
   const carouselRef = useRef<HTMLDivElement>(null);
   const [currentX, setCurrentX] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [showAllSkills, setShowAllSkills] = useState(false);
-  const pauseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const pauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   
   // Use performance detection
   const { shouldReduceMotion, animationQuality } = usePerformanceDetection();
@@ -195,7 +198,7 @@ export function SkillsImproved() {
   }, []);
 
   return (
-    <section id="skills" className="py-24 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 overflow-hidden">
+    <section ref={sectionRef} id="skills" className={`py-24 overflow-hidden ${isDark ? 'bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900' : 'bg-muted/10'}`}>
       <div className="container mx-auto px-6">
         {/* Header */}
         <motion.div

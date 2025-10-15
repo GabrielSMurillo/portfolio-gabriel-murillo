@@ -17,9 +17,9 @@ import Image from 'next/image';
 export const Hero: React.FC = React.memo(() => {
   const { isDark } = useTheme();
   const roleTexts = React.useMemo(() => [
-    'Biomedical Engineer',
     'Data Scientist',
-    'AI Specialist'
+    'AI Specialist',
+    'ML Engineer'
   ], []);
 
   return (
