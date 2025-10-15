@@ -148,7 +148,7 @@ export function SkillsImproved() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillGroups.slice(0, showAllSkills ? skillGroups.length : 6).map((group, groupIndex) => (
             <motion.div
               key={group.title}
@@ -157,62 +157,92 @@ export function SkillsImproved() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: groupIndex * 0.05 }}
             >
-              <Card className={`p-8 backdrop-blur-sm transition-all duration-500 group h-full shadow-xl hover:shadow-2xl ${
+              <Card className={`p-7 backdrop-blur-sm transition-all duration-300 group h-full shadow-lg hover:shadow-xl ${
                 isDark
-                  ? 'bg-gradient-to-br from-slate-800/80 to-slate-900/80 border-slate-700/50 hover:border-blue-500/60 hover:from-slate-800/90 hover:to-slate-900/90'
-                  : 'bg-gradient-to-br from-white to-blue-50/30 border-blue-200 hover:border-blue-400 hover:shadow-blue-500/30 hover:from-white hover:to-blue-50/50'
+                  ? 'bg-slate-800/90 border-slate-700/60 hover:border-blue-500/50'
+                  : 'bg-white border-2 border-gray-200 hover:border-blue-400 hover:shadow-blue-300/30'
               }`}>
-                <div className="flex items-center mb-8">
-                  <motion.div
-                    whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.1 }}
-                    transition={{ duration: 0.5 }}
-                    className={cn(
-                      'w-16 h-16 rounded-2xl bg-gradient-to-br flex items-center justify-center mr-4 shadow-2xl group-hover:shadow-xl transition-shadow duration-300',
-                      group.gradient
-                    )}
-                  >
-                    <span className="text-3xl">{group.icon}</span>
-                  </motion.div>
-                  <h4 className={`text-xl font-bold transition-all duration-300 ${
+                <div className="flex items-center mb-6">
+                  {animationQuality === 'high' ? (
+                    <motion.div
+                      whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.1 }}
+                      transition={{ duration: 0.5 }}
+                      className={cn(
+                        'w-14 h-14 rounded-2xl bg-gradient-to-br flex items-center justify-center mr-4 shadow-lg',
+                        group.gradient
+                      )}
+                    >
+                      <span className="text-2xl">{group.icon}</span>
+                    </motion.div>
+                  ) : (
+                    <div
+                      className={cn(
+                        'w-14 h-14 rounded-2xl bg-gradient-to-br flex items-center justify-center mr-4 shadow-lg',
+                        group.gradient
+                      )}
+                    >
+                      <span className="text-2xl">{group.icon}</span>
+                    </div>
+                  )}
+                  <h4 className={`text-lg font-bold transition-colors duration-200 ${
                     isDark 
-                      ? 'text-white group-hover:text-blue-400 group-hover:scale-105'
-                      : 'text-gray-900 group-hover:text-blue-600 group-hover:scale-105'
+                      ? 'text-white group-hover:text-blue-400'
+                      : 'text-gray-900 group-hover:text-blue-600'
                   }`}>
                     {group.title}
                   </h4>
                 </div>
 
-                <div className="flex flex-wrap gap-3">
-                  {group.skills.map((skill, skillIndex) => (
-                    <motion.div
-                      key={skill.name}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ 
-                        delay: skillIndex * 0.05,
-                        type: "spring",
-                        stiffness: 200,
-                        damping: 15
-                      }}
-                      whileHover={animationQuality !== 'low' ? { 
-                        scale: 1.08, 
-                        y: -3,
-                        rotate: [0, -2, 2, 0],
-                        transition: { duration: 0.3 }
-                      } : {}}
-                      className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-all duration-300 cursor-default flex items-center gap-3 shadow-lg hover:shadow-xl ${skill.color} ${skill.textColor} backdrop-blur-sm border-2 border-white/20`}
-                    >
-                      <TechIcon 
-                        src={skill.iconUrl}
-                        alt={skill.name}
-                        fallbackEmoji={skill.emoji}
-                        size={24}
-                        className="flex-shrink-0 drop-shadow-md"
-                      />
-                      <span className="font-bold tracking-wide">{skill.name}</span>
-                    </motion.div>
-                  ))}
+                <div className="flex flex-wrap gap-2.5">
+                  {group.skills.map((skill, skillIndex) => {
+                    // Performance-based rendering
+                    if (animationQuality === 'low') {
+                      return (
+                        <div
+                          key={skill.name}
+                          className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors duration-200 cursor-default ${
+                            isDark
+                              ? 'bg-slate-700/80 text-gray-200 hover:bg-slate-700'
+                              : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
+                          }`}
+                        >
+                          {skill.name}
+                        </div>
+                      );
+                    }
+
+                    const hoverAnimation = animationQuality === 'high' 
+                      ? { scale: 1.05, y: -2 }
+                      : { scale: 1.03 };
+
+                    return (
+                      <motion.div
+                        key={skill.name}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ 
+                          delay: animationQuality === 'high' ? skillIndex * 0.03 : 0,
+                          duration: 0.2
+                        }}
+                        whileHover={hoverAnimation}
+                        className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 cursor-default flex items-center gap-2.5 shadow-md hover:shadow-lg ${
+                          isDark
+                            ? `${skill.color} ${skill.textColor} border border-white/10`
+                            : 'bg-white text-gray-800 border-2 border-gray-200 hover:border-blue-300 hover:shadow-blue-200/50'
+                        }`}
+                      >
+                        <TechIcon 
+                          src={skill.iconUrl}
+                          alt={skill.name}
+                          fallbackEmoji={skill.emoji}
+                          size={20}
+                          className="flex-shrink-0"
+                        />
+                        <span className="font-bold">{skill.name}</span>
+                      </motion.div>
+                    );
+                  })}
                 </div>
               </Card>
             </motion.div>

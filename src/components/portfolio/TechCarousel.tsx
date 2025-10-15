@@ -4,22 +4,30 @@ import React, { useEffect, useState } from 'react';
 import { motion, useAnimation } from 'framer-motion';
 import { technologies } from '@/data/technologies';
 import { useTheme } from '@/hooks';
+import { usePerformanceDetection } from '@/hooks/usePerformanceDetection';
 import { TechIcon } from './TechIcon';
 
 export const TechCarousel: React.FC = () => {
   const { isDark } = useTheme();
+  const { animationQuality } = usePerformanceDetection();
   const [isPaused, setIsPaused] = useState(false);
   const controls = useAnimation();
   const [currentX, setCurrentX] = useState(0);
 
-  // Triplicate for seamless infinite scroll
-  const displayTechs = [...technologies, ...technologies, ...technologies];
+  // Optimize based on performance
+  const cardSize = animationQuality === 'high' ? 'w-44 h-44' : animationQuality === 'medium' ? 'w-40 h-40' : 'w-36 h-36';
+  const iconSize = animationQuality === 'high' ? 72 : animationQuality === 'medium' ? 64 : 56;
+  const displayTechs = animationQuality === 'low' 
+    ? [...technologies.slice(0, 25), ...technologies.slice(0, 25)]
+    : [...technologies, ...technologies, ...technologies];
 
   useEffect(() => {
     if (isPaused) return;
 
-    const totalWidth = -technologies.length * 180; // 180px per card
-    const duration = 60; // 60 seconds for smooth scroll
+    const cardWidth = animationQuality === 'high' ? 180 : animationQuality === 'medium' ? 168 : 152;
+    const techCount = animationQuality === 'low' ? 25 : technologies.length;
+    const totalWidth = -techCount * cardWidth;
+    const duration = animationQuality === 'high' ? 60 : animationQuality === 'medium' ? 45 : 30;
 
     const animate = async () => {
       await controls.start({
@@ -36,7 +44,7 @@ export const TechCarousel: React.FC = () => {
     };
 
     animate();
-  }, [isPaused, currentX, controls]);
+  }, [isPaused, currentX, controls, animationQuality]);
 
   const handleMouseEnter = () => {
     setIsPaused(true);
@@ -74,59 +82,69 @@ export const TechCarousel: React.FC = () => {
       <motion.div
         id="tech-carousel"
         animate={controls}
-        className="flex gap-8"
+        className={animationQuality === 'high' ? 'flex gap-8' : 'flex gap-6'}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        style={{ willChange: 'transform' }}
+        style={{ willChange: animationQuality === 'high' ? 'transform' : 'auto' }}
       >
-        {displayTechs.map((tech, index) => (
-          <motion.div
-            key={`${tech.name}-${index}`}
-            whileHover={{ 
-              scale: 1.15, 
-              y: -8,
-              rotate: [0, -2, 2, 0],
-              transition: { 
-                type: "spring", 
-                stiffness: 400,
-                damping: 10
-              }
-            }}
-            className={`flex-shrink-0 w-44 h-44 rounded-3xl flex flex-col items-center justify-center cursor-pointer transition-all duration-500 group p-6 shadow-xl hover:shadow-2xl relative overflow-hidden ${
-              isDark
-                ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-md border-2 border-slate-700/50 hover:border-blue-500/70 hover:from-slate-800 hover:to-slate-900'
-                : 'bg-gradient-to-br from-white to-blue-50/50 border-2 border-blue-200 hover:border-blue-400 hover:shadow-blue-500/30 hover:from-white hover:to-blue-50'
-            }`}
-          >
-            {/* Animated background glow on hover */}
-            <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
-              isDark
-                ? 'bg-gradient-to-br from-blue-500/10 to-purple-500/10'
-                : 'bg-gradient-to-br from-blue-500/5 to-purple-500/5'
-            }`} />
-            
-            <motion.div 
-              className="relative z-10 mb-4"
-              whileHover={{ rotate: [0, -5, 5, 0] }}
-              transition={{ duration: 0.4 }}
+        {displayTechs.map((tech, index) => {
+          const hoverAnimation = animationQuality !== 'low' ? { 
+            scale: animationQuality === 'high' ? 1.15 : 1.1, 
+            y: animationQuality === 'high' ? -8 : -4,
+            ...(animationQuality === 'high' && { rotate: [0, -2, 2, 0] }),
+          } : undefined;
+
+          const hoverTransition = animationQuality !== 'low' ? { 
+            type: "spring" as const,
+            stiffness: animationQuality === 'high' ? 400 : 300,
+            damping: 10
+          } : undefined;
+
+          return (
+            <motion.div
+              key={`${tech.name}-${index}`}
+              whileHover={hoverAnimation}
+              transition={hoverTransition}
+              className={`flex-shrink-0 ${cardSize} ${
+                animationQuality === 'high' ? 'rounded-3xl' : 'rounded-2xl'
+              } flex flex-col items-center justify-center cursor-pointer transition-all duration-300 group ${
+                animationQuality === 'high' ? 'p-6' : 'p-4'
+              } shadow-lg hover:shadow-xl relative overflow-hidden ${
+                isDark
+                  ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 border-2 border-slate-700/50 hover:border-blue-500/60'
+                  : 'bg-white border-2 border-gray-200 hover:border-blue-400 hover:shadow-blue-400/20'
+              }`}
             >
-              <TechIcon 
-                src={tech.iconUrl} 
-                alt={tech.name}
-                size={72}
-                className="drop-shadow-2xl"
-              />
+              {/* Simplified glow for performance */}
+              {animationQuality === 'high' && (
+                <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+                  isDark
+                    ? 'bg-gradient-to-br from-blue-500/10 to-purple-500/10'
+                    : 'bg-gradient-to-br from-blue-400/5 to-purple-400/5'
+                }`} />
+              )}
+              
+              <div className={`relative z-10 ${animationQuality === 'high' ? 'mb-4' : 'mb-3'}`}>
+                <TechIcon 
+                  src={tech.iconUrl} 
+                  alt={tech.name}
+                  size={iconSize}
+                  className="drop-shadow-lg"
+                />
+              </div>
+              
+              <span className={`${
+                animationQuality === 'high' ? 'text-base' : 'text-sm'
+              } font-bold text-center leading-tight tracking-wide relative z-10 ${
+                isDark 
+                  ? 'text-gray-200 group-hover:text-blue-400' 
+                  : 'text-gray-800 group-hover:text-blue-600'
+              } transition-colors duration-300`}>
+                {tech.name}
+              </span>
             </motion.div>
-            
-            <span className={`text-base font-bold text-center leading-tight tracking-wide relative z-10 ${
-              isDark 
-                ? 'text-gray-200 group-hover:text-blue-400' 
-                : 'text-gray-900 group-hover:text-blue-600'
-            } transition-all duration-300`}>
-              {tech.name}
-            </span>
-          </motion.div>
-        ))}
+          );
+        })}
       </motion.div>
     </div>
   );
