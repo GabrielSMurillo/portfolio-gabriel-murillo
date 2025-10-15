@@ -5,7 +5,7 @@ import Header from '@/components/portfolio/Header';
 import { Hero } from '@/components/portfolio/Hero';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { ErrorBoundaryAsync } from '@/components/ErrorBoundaryAsync';
-import { LoadingSpinner, LazyAbout, LazyProjects, LazyTimeline, LazyAwards, LazyContact } from '@/utils/lazyLoad';
+import { LoadingSpinner, LazyAbout, LazyProjects, LazyTimeline, LazyCertifications, LazyAwards, LazyContact } from '@/utils/lazyLoad';
 import { SkillsImproved } from '@/components/portfolio/SkillsImproved';
 
 export default function Home() {
@@ -37,6 +37,12 @@ export default function Home() {
           <ErrorBoundary>
             <Suspense fallback={<LoadingSpinner />}>
               <LazyTimeline />
+            </Suspense>
+          </ErrorBoundary>
+
+          <ErrorBoundary>
+            <Suspense fallback={<LoadingSpinner />}>
+              <LazyCertifications />
             </Suspense>
           </ErrorBoundary>
 

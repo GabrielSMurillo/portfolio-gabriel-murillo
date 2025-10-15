@@ -56,6 +56,12 @@ export const LazyTimeline = lazy(() =>
   }))
 );
 
+export const LazyCertifications = lazy(() =>
+  import('@/components/portfolio/Certifications').then(module => ({
+    default: module.Certifications
+  }))
+);
+
 export const LazyAwards = lazy(() =>
   import('@/components/portfolio/Awards').then(module => ({
     default: module.default

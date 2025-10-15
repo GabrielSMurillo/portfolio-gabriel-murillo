@@ -247,7 +247,7 @@ export const Hero: React.FC = React.memo(() => {
               className="flex items-center gap-4 mb-12"
             >
               <motion.a
-                href="https://github.com/gabrielmurillo"
+                href="https://github.com/GabrielSMurillo"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"

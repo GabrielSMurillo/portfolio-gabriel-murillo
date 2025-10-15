@@ -25,7 +25,7 @@ export const personalInfo: PersonalInfo = {
   phone: '+573143792687',
   whatsapp: 'https://wa.me/573143792687?text=Hi%20Gabriel!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20data%20science%20opportunity.',
   calendly: 'https://calendly.com/gabrielsmurillo/30min',
-  linkedin: 'https://linkedin.com/in/gabriel-santiago-murillo01',
+  linkedin: 'https://www.linkedin.com/in/gabriel-santiago-murillo01/',
   github: 'https://github.com/GabrielSMurillo',
   website: 'https://gabrielsmurillo.github.io',
   about: `My career is not a collection of titles, but a deliberate trajectory. I began with **Biomedical Engineering** to understand the 'how' of biological systems. My curiosity led me to **Medicine**, seeking the 'why' and the human context.
