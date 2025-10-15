@@ -2,9 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, useAnimation } from 'framer-motion';
-import Image from 'next/image';
 import { technologies } from '@/data/technologies';
 import { useTheme } from '@/hooks';
+import { TechIcon } from './TechIcon';
 
 export const TechCarousel: React.FC = () => {
   const { isDark } = useTheme();
@@ -18,7 +18,7 @@ export const TechCarousel: React.FC = () => {
   useEffect(() => {
     if (isPaused) return;
 
-    const totalWidth = -technologies.length * 160; // 160px per card (w-40)
+    const totalWidth = -technologies.length * 180; // 180px per card
     const duration = 60; // 60 seconds for smooth scroll
 
     const animate = async () => {
@@ -59,18 +59,22 @@ export const TechCarousel: React.FC = () => {
 
   return (
     <div className="relative overflow-hidden py-12">
-      {/* Gradient overlays */}
-      <div className={`absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r z-10 pointer-events-none ${
-        isDark ? 'from-slate-900 to-transparent' : 'from-white to-transparent'
+      {/* Enhanced gradient overlays */}
+      <div className={`absolute left-0 top-0 bottom-0 w-40 bg-gradient-to-r z-10 pointer-events-none ${
+        isDark 
+          ? 'from-slate-900 via-slate-900/80 to-transparent' 
+          : 'from-white via-white/80 to-transparent'
       }`} />
-      <div className={`absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l z-10 pointer-events-none ${
-        isDark ? 'from-slate-900 to-transparent' : 'from-white to-transparent'
+      <div className={`absolute right-0 top-0 bottom-0 w-40 bg-gradient-to-l z-10 pointer-events-none ${
+        isDark 
+          ? 'from-slate-900 via-slate-900/80 to-transparent' 
+          : 'from-white via-white/80 to-transparent'
       }`} />
       
       <motion.div
         id="tech-carousel"
         animate={controls}
-        className="flex gap-6"
+        className="flex gap-8"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         style={{ willChange: 'transform' }}
@@ -78,28 +82,47 @@ export const TechCarousel: React.FC = () => {
         {displayTechs.map((tech, index) => (
           <motion.div
             key={`${tech.name}-${index}`}
-            whileHover={{ scale: 1.1, y: -4 }}
-            transition={{ type: "spring", stiffness: 300 }}
-            className={`flex-shrink-0 w-40 h-40 rounded-2xl flex flex-col items-center justify-center cursor-pointer transition-all duration-300 group p-4 shadow-lg ${
+            whileHover={{ 
+              scale: 1.15, 
+              y: -8,
+              rotate: [0, -2, 2, 0],
+              transition: { 
+                type: "spring", 
+                stiffness: 400,
+                damping: 10
+              }
+            }}
+            className={`flex-shrink-0 w-44 h-44 rounded-3xl flex flex-col items-center justify-center cursor-pointer transition-all duration-500 group p-6 shadow-xl hover:shadow-2xl relative overflow-hidden ${
               isDark
-                ? 'bg-slate-800/80 backdrop-blur-sm border border-slate-700/50 hover:border-blue-500/50'
-                : 'bg-white/90 border border-blue-200 hover:border-blue-400 hover:shadow-blue-500/20'
+                ? 'bg-gradient-to-br from-slate-800/90 to-slate-900/90 backdrop-blur-md border-2 border-slate-700/50 hover:border-blue-500/70 hover:from-slate-800 hover:to-slate-900'
+                : 'bg-gradient-to-br from-white to-blue-50/50 border-2 border-blue-200 hover:border-blue-400 hover:shadow-blue-500/30 hover:from-white hover:to-blue-50'
             }`}
           >
-            <div className="relative w-16 h-16 mb-3">
-              <Image 
+            {/* Animated background glow on hover */}
+            <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+              isDark
+                ? 'bg-gradient-to-br from-blue-500/10 to-purple-500/10'
+                : 'bg-gradient-to-br from-blue-500/5 to-purple-500/5'
+            }`} />
+            
+            <motion.div 
+              className="relative z-10 mb-4"
+              whileHover={{ rotate: [0, -5, 5, 0] }}
+              transition={{ duration: 0.4 }}
+            >
+              <TechIcon 
                 src={tech.iconUrl} 
                 alt={tech.name}
-                width={64}
-                height={64}
-                className="object-contain drop-shadow-lg"
-                loading="lazy"
-                unoptimized
+                size={72}
+                className="drop-shadow-2xl"
               />
-            </div>
-            <span className={`text-sm font-semibold text-center ${
-              isDark ? 'text-gray-300 group-hover:text-blue-400' : 'text-gray-900 group-hover:text-blue-600'
-            } transition-colors`}>
+            </motion.div>
+            
+            <span className={`text-base font-bold text-center leading-tight tracking-wide relative z-10 ${
+              isDark 
+                ? 'text-gray-200 group-hover:text-blue-400' 
+                : 'text-gray-900 group-hover:text-blue-600'
+            } transition-all duration-300`}>
               {tech.name}
             </span>
           </motion.div>

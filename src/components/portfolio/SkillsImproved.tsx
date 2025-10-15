@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import Image from 'next/image';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { SkillsRadar } from '@/components/charts/SkillsRadar';
@@ -11,6 +10,7 @@ import { ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { usePerformanceDetection } from '@/hooks/usePerformanceDetection';
 import { useTheme } from '@/hooks';
 import { TechCarousel } from './TechCarousel';
+import { TechIcon } from './TechIcon';
 import { skillGroups } from '@/data/technologies';
 
 // Legacy tech array (kept for reference, not actively used)
@@ -94,17 +94,17 @@ export function SkillsImproved() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <Card className={`p-8 mb-16 shadow-2xl backdrop-blur-sm ${
+          <Card className={`p-10 mb-16 shadow-2xl backdrop-blur-sm relative overflow-hidden ${
             isDark 
-              ? 'bg-slate-800/50 border-slate-700/50'
-              : 'bg-white/90 border-blue-200 shadow-blue-500/10'
+              ? 'bg-gradient-to-br from-slate-800/80 to-slate-900/80 border-slate-700/50'
+              : 'bg-gradient-to-br from-white to-blue-50/30 border-blue-200 shadow-blue-500/10'
           }`}>
-            <div className="text-center mb-6">
-              <h3 className={`text-2xl md:text-3xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                Skill Profile
+            <div className="text-center mb-8">
+              <h3 className={`text-3xl md:text-4xl font-bold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                Skill Profile Radar
               </h3>
-              <p className={`text-lg ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
-                Comprehensive technical competency assessment
+              <p className={`text-lg ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                Comprehensive technical competency across 10 domains
               </p>
             </div>
             <SkillsRadar />
@@ -119,11 +119,14 @@ export function SkillsImproved() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mb-16"
         >
-          <h3 className={`text-2xl md:text-3xl font-bold text-center mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+          <h3 className={`text-3xl md:text-4xl font-bold text-center mb-4 ${isDark ? 'text-white' : 'text-gray-900'}`}>
             Technologies & Tools
           </h3>
-          <p className={`text-center mb-8 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
-            Hover to pause • Seamless infinite scroll
+          <p className={`text-center text-lg mb-4 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+            50+ cutting-edge technologies in the data science ecosystem
+          </p>
+          <p className={`text-center text-sm mb-10 ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+            💡 Hover to pause • ∞ Seamless infinite scroll
           </p>
           
           <TechCarousel />
@@ -135,14 +138,17 @@ export function SkillsImproved() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mb-8"
+          className="mb-12"
         >
-          <h3 className={`text-2xl md:text-3xl font-bold text-center mb-8 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-            Technical Categories
+          <h3 className={`text-2xl md:text-3xl font-bold text-center mb-4 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            Skill Categories
           </h3>
+          <p className={`text-center text-lg max-w-2xl mx-auto ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            Comprehensive expertise across the data science ecosystem
+          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {skillGroups.slice(0, showAllSkills ? skillGroups.length : 6).map((group, groupIndex) => (
             <motion.div
               key={group.title}
@@ -151,52 +157,60 @@ export function SkillsImproved() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: groupIndex * 0.05 }}
             >
-              <Card className={`p-6 backdrop-blur-sm transition-all duration-300 group h-full shadow-lg ${
+              <Card className={`p-8 backdrop-blur-sm transition-all duration-500 group h-full shadow-xl hover:shadow-2xl ${
                 isDark
-                  ? 'bg-slate-800/50 border-slate-700/50 hover:border-blue-500/50'
-                  : 'bg-white border-blue-200 hover:border-blue-400 hover:shadow-blue-500/20'
+                  ? 'bg-gradient-to-br from-slate-800/80 to-slate-900/80 border-slate-700/50 hover:border-blue-500/60 hover:from-slate-800/90 hover:to-slate-900/90'
+                  : 'bg-gradient-to-br from-white to-blue-50/30 border-blue-200 hover:border-blue-400 hover:shadow-blue-500/30 hover:from-white hover:to-blue-50/50'
               }`}>
-                <div className="flex items-center mb-6">
-                  <div
+                <div className="flex items-center mb-8">
+                  <motion.div
+                    whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.1 }}
+                    transition={{ duration: 0.5 }}
                     className={cn(
-                      'w-12 h-12 rounded-xl bg-gradient-to-br flex items-center justify-center mr-3 shadow-lg',
+                      'w-16 h-16 rounded-2xl bg-gradient-to-br flex items-center justify-center mr-4 shadow-2xl group-hover:shadow-xl transition-shadow duration-300',
                       group.gradient
                     )}
                   >
-                    <span className="text-2xl">{group.icon}</span>
-                  </div>
-                  <h4 className={`text-lg font-bold transition-colors ${
+                    <span className="text-3xl">{group.icon}</span>
+                  </motion.div>
+                  <h4 className={`text-xl font-bold transition-all duration-300 ${
                     isDark 
-                      ? 'text-white group-hover:text-blue-400'
-                      : 'text-gray-900 group-hover:text-blue-600'
+                      ? 'text-white group-hover:text-blue-400 group-hover:scale-105'
+                      : 'text-gray-900 group-hover:text-blue-600 group-hover:scale-105'
                   }`}>
                     {group.title}
                   </h4>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-3">
                   {group.skills.map((skill, skillIndex) => (
                     <motion.div
                       key={skill.name}
-                      initial={{ opacity: 0, scale: 0.9 }}
+                      initial={{ opacity: 0, scale: 0.8 }}
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
-                      transition={{ delay: skillIndex * 0.05 }}
-                      whileHover={animationQuality !== 'low' ? { scale: 1.05, y: -2 } : {}}
-                      className={`px-3 py-1.5 rounded-lg text-sm transition-all duration-200 cursor-default flex items-center gap-2 ${skill.color} ${skill.textColor}`}
+                      transition={{ 
+                        delay: skillIndex * 0.05,
+                        type: "spring",
+                        stiffness: 200,
+                        damping: 15
+                      }}
+                      whileHover={animationQuality !== 'low' ? { 
+                        scale: 1.08, 
+                        y: -3,
+                        rotate: [0, -2, 2, 0],
+                        transition: { duration: 0.3 }
+                      } : {}}
+                      className={`px-4 py-2.5 rounded-xl text-base font-semibold transition-all duration-300 cursor-default flex items-center gap-3 shadow-lg hover:shadow-xl ${skill.color} ${skill.textColor} backdrop-blur-sm border-2 border-white/20`}
                     >
-                      <div className="relative w-4 h-4 flex-shrink-0">
-                        <Image 
-                          src={skill.iconUrl}
-                          alt={skill.name}
-                          width={16}
-                          height={16}
-                          className="object-contain"
-                          loading="lazy"
-                          unoptimized
-                        />
-                      </div>
-                      <span className="font-medium">{skill.name}</span>
+                      <TechIcon 
+                        src={skill.iconUrl}
+                        alt={skill.name}
+                        fallbackEmoji={skill.emoji}
+                        size={24}
+                        className="flex-shrink-0 drop-shadow-md"
+                      />
+                      <span className="font-bold tracking-wide">{skill.name}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -241,30 +255,74 @@ export function SkillsImproved() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16"
+          className="mt-20"
         >
-          <Card className="p-10 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border-blue-500/30 shadow-2xl">
-            <div className="flex items-center justify-center mb-6">
-              <motion.div
-                animate={{ 
-                  rotate: [0, 10, -10, 10, 0],
-                  scale: [1, 1.1, 1, 1.1, 1]
-                }}
-                transition={{ 
-                  duration: 2, 
-                  repeat: Infinity,
-                  repeatDelay: 3
-                }}
-              >
-                <Sparkles className="w-12 h-12 text-blue-400 mr-4" />
-              </motion.div>
-              <h3 className="text-3xl font-bold text-white">
-                Continuous Learning
-              </h3>
+          <Card className={`p-12 shadow-2xl relative overflow-hidden ${
+            isDark
+              ? 'bg-gradient-to-r from-blue-500/10 to-purple-500/10 border-blue-500/30'
+              : 'bg-gradient-to-r from-blue-50 to-purple-50 border-blue-300'
+          }`}>
+            {/* Animated background particles */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+              {[...Array(5)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className={`absolute w-2 h-2 rounded-full ${
+                    isDark ? 'bg-blue-400/20' : 'bg-blue-400/30'
+                  }`}
+                  animate={{
+                    x: [0, 100, 0],
+                    y: [0, -100, 0],
+                    opacity: [0, 1, 0],
+                  }}
+                  transition={{
+                    duration: 3 + i,
+                    repeat: Infinity,
+                    delay: i * 0.5,
+                  }}
+                  style={{
+                    left: `${20 + i * 15}%`,
+                    top: `${30 + i * 10}%`,
+                  }}
+                />
+              ))}
             </div>
-            <p className="text-gray-300 text-lg md:text-xl max-w-4xl mx-auto leading-relaxed text-center">
-              Always exploring new technologies and methodologies to stay current with the latest trends in AI and Data Science.
-            </p>
+
+            <div className="flex flex-col items-center justify-center relative z-10">
+              <div className="flex items-center mb-6">
+                <motion.div
+                  animate={{ 
+                    rotate: [0, 10, -10, 10, 0],
+                    scale: [1, 1.1, 1, 1.1, 1]
+                  }}
+                  transition={{ 
+                    duration: 2, 
+                    repeat: Infinity,
+                    repeatDelay: 3
+                  }}
+                >
+                  <Sparkles className={`w-14 h-14 mr-4 ${
+                    isDark ? 'text-blue-400' : 'text-blue-600'
+                  }`} />
+                </motion.div>
+                <h3 className={`text-4xl font-bold ${
+                  isDark ? 'text-white' : 'text-gray-900'
+                }`}>
+                  Continuous Learning
+                </h3>
+              </div>
+              <p className={`text-lg md:text-xl max-w-4xl mx-auto leading-relaxed text-center ${
+                isDark ? 'text-gray-300' : 'text-gray-700'
+              }`}>
+                Always exploring new technologies and methodologies to stay current with the latest trends in AI and Data Science.
+                <br />
+                <span className={`text-base mt-2 block ${
+                  isDark ? 'text-gray-400' : 'text-gray-600'
+                }`}>
+                  50+ technologies mastered • 10+ specialized domains • Infinite curiosity
+                </span>
+              </p>
+            </div>
           </Card>
         </motion.div>
       </div>
