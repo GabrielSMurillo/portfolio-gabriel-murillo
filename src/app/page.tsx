@@ -6,7 +6,8 @@ import { Hero } from '@/components/portfolio/Hero';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { ErrorBoundaryAsync } from '@/components/ErrorBoundaryAsync';
 import { useTheme } from '@/hooks';
-import { LoadingSpinner, LazyAbout, LazySkills, LazyProjects, LazyExperience, LazyContact } from '@/utils/lazyLoad';
+import { LoadingSpinner, LazyAbout, LazyProjects, LazyExperience, LazyContact } from '@/utils/lazyLoad';
+import { SkillsImproved } from '@/components/portfolio/SkillsImproved';
 
 export default function Home() {
   const { isDark } = useTheme();
@@ -26,17 +27,15 @@ export default function Home() {
             </Suspense>
           </ErrorBoundary>
 
+          <ErrorBoundary>
+            <SkillsImproved />
+          </ErrorBoundary>
+
           <ErrorBoundaryAsync>
             <Suspense fallback={<LoadingSpinner />}>
               <LazyProjects />
             </Suspense>
           </ErrorBoundaryAsync>
-
-          <ErrorBoundary>
-            <Suspense fallback={<LoadingSpinner />}>
-              <LazySkills />
-            </Suspense>
-          </ErrorBoundary>
 
           <ErrorBoundary>
             <Suspense fallback={<LoadingSpinner />}>
