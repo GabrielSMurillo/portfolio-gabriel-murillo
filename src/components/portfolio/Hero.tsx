@@ -7,11 +7,7 @@ import { Download, ArrowDown, MapPin, Globe, Github, Linkedin, Mail } from 'luci
 import {
   FloatingParticles,
   TwinklingStars,
-  EnergyWaves,
-  DataFlowAnimation,
-  NeuralNetworkGrid,
-  GradientOrbs,
-  CodeMatrixRain
+  EnergyWaves
 } from '../animations';
 import Typewriter from '../animations/Typewriter';
 import { MagneticButton } from '../animations/MagneticEffects';
@@ -32,9 +28,9 @@ export const Hero: React.FC = React.memo(() => {
       <section className={`min-h-screen pt-24 pb-16 flex items-center justify-center relative overflow-hidden ${
         isDark 
           ? 'bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950' 
-          : 'bg-gradient-to-br from-blue-50 via-white to-cyan-50'
+          : 'bg-white'
       }`}>
-        {/* Background Animations - Different for light/dark mode */}
+        {/* Background - Different for light/dark mode */}
         {isDark ? (
           <>
             <FloatingParticles className="opacity-20" />
@@ -46,10 +42,19 @@ export const Hero: React.FC = React.memo(() => {
           </>
         ) : (
           <>
-            <DataFlowAnimation className="opacity-60" />
-            <NeuralNetworkGrid className="opacity-40" />
-            <GradientOrbs />
-            <CodeMatrixRain />
+            {/* Simple grid pattern for light mode */}
+            <div className="absolute inset-0 bg-grid-pattern opacity-[0.03]" 
+                 style={{
+                   backgroundImage: `linear-gradient(to right, rgb(59, 130, 246) 1px, transparent 1px),
+                                     linear-gradient(to bottom, rgb(59, 130, 246) 1px, transparent 1px)`,
+                   backgroundSize: '40px 40px'
+                 }} 
+            />
+            {/* Subtle gradient accents */}
+            <div className="absolute inset-0">
+              <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
+              <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl" />
+            </div>
           </>
         )}
 
@@ -65,7 +70,7 @@ export const Hero: React.FC = React.memo(() => {
                 className="mb-4"
               >
                 <p className={`text-lg flex items-center gap-2 ${
-                  isDark ? 'text-muted-foreground' : 'text-gray-600'
+                  isDark ? 'text-gray-400' : 'text-gray-700'
                 }`}>
                   Hi, I&apos;m Gabriel Murillo 👋
                 </p>
@@ -81,7 +86,7 @@ export const Hero: React.FC = React.memo(() => {
               <span className={`bg-gradient-to-r ${
                 isDark 
                   ? 'from-cyan-400 via-blue-500 to-cyan-400' 
-                  : 'from-blue-600 via-cyan-600 to-blue-600'
+                  : 'from-blue-600 via-blue-500 to-cyan-600'
               } bg-clip-text text-transparent`}>
                 Biomedical
               </span>
@@ -89,7 +94,7 @@ export const Hero: React.FC = React.memo(() => {
               <span className={`bg-gradient-to-r ${
                 isDark 
                   ? 'from-cyan-400 via-blue-500 to-cyan-400' 
-                  : 'from-blue-600 via-cyan-600 to-blue-600'
+                  : 'from-blue-600 via-blue-500 to-cyan-600'
               } bg-clip-text text-transparent`}>
                 Engineer
               </span>
@@ -128,7 +133,7 @@ export const Hero: React.FC = React.memo(() => {
             </motion.p>
 
   
-            {/* Badge with Location and Processing Animation */}
+            {/* Badge with Location */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -139,7 +144,7 @@ export const Hero: React.FC = React.memo(() => {
                 <div className={`flex items-center gap-2 px-4 py-2 ${
                   isDark 
                     ? 'bg-gradient-to-r from-green-600/20 to-emerald-600/20 border-green-500/30' 
-                    : 'bg-gradient-to-r from-green-100 to-emerald-100 border-green-400/50'
+                    : 'bg-gradient-to-r from-green-50 to-emerald-50 border-green-500/50'
                 } border rounded-full backdrop-blur-sm relative overflow-hidden`}>
                   {/* Available Status Animation */}
                   <div className="flex items-center gap-2 z-10 relative">
@@ -174,7 +179,7 @@ export const Hero: React.FC = React.memo(() => {
                       ease: "linear"
                     }}
                     className={`absolute inset-0 bg-gradient-to-r from-transparent ${
-                      isDark ? 'via-green-400/20' : 'via-green-500/30'
+                      isDark ? 'via-green-400/20' : 'via-green-500/20'
                     } to-transparent`}
                     style={{ width: '50%' }}
                   />
@@ -326,87 +331,33 @@ export const Hero: React.FC = React.memo(() => {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="hidden lg:flex justify-center items-center relative"
           >
-            <div className="relative w-80 h-80 group">
+            <div className="relative w-80 h-80">
               {/* Glow Effect */}
               <div className={`absolute inset-0 rounded-full blur-2xl ${
                 isDark 
                   ? 'bg-gradient-to-br from-blue-500/20 to-cyan-500/20 animate-pulse' 
-                  : 'bg-gradient-to-br from-blue-400/30 to-cyan-400/30 group-hover:from-blue-500/40 group-hover:to-cyan-500/40 transition-all duration-500'
+                  : 'bg-gradient-to-br from-blue-400/20 to-cyan-400/20'
               }`} />
               
-              {/* Profile Circle with Image */}
-              <motion.div 
+              {/* Profile Circle with Image - Simple, no hover animations */}
+              <div 
                 className={`relative w-full h-full rounded-full flex items-center justify-center border-4 shadow-2xl overflow-hidden ${
                   isDark 
                     ? 'bg-gradient-to-br from-slate-800 to-slate-900 border-gray-700/50' 
                     : 'bg-gradient-to-br from-white to-blue-50 border-blue-200/50'
                 }`}
-                whileHover={{ 
-                  scale: 1.05,
-                  rotate: 2,
-                  transition: { duration: 0.3 }
-                }}
               >
                 {/* Profile Image */}
                 <div className="relative w-full h-full rounded-full overflow-hidden">
                   <Image
-                    src="/img/profile_photo_new.webp"
+                    src="/img/profile_photo.webp"
                     alt="Gabriel Murillo - Data Scientist"
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="object-cover"
                     priority
-                    sizes="(max-width: 768px) 100vw, 400px"
-                    onError={(e) => {
-                      // Fallback to old profile photo if new one doesn't exist
-                      e.currentTarget.src = '/img/profile_photo.webp';
-                    }}
+                    sizes="320px"
                   />
-                  
-                  {/* Subtle overlay on hover */}
-                  <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
-                    isDark 
-                      ? 'bg-gradient-to-t from-blue-600/20 via-transparent to-transparent' 
-                      : 'bg-gradient-to-t from-blue-400/10 via-transparent to-transparent'
-                  }`} />
                 </div>
-
-                {/* Animated border on hover */}
-                <motion.div
-                  className={`absolute inset-0 rounded-full border-2 opacity-0 group-hover:opacity-100 ${
-                    isDark ? 'border-cyan-400/50' : 'border-blue-500/50'
-                  }`}
-                  initial={{ scale: 1 }}
-                  whileHover={{
-                    scale: [1, 1.05, 1],
-                    transition: { duration: 1, repeat: Infinity }
-                  }}
-                />
-              </motion.div>
-
-              {/* Floating particles around image on hover */}
-              <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                {[...Array(6)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className={`absolute w-2 h-2 rounded-full ${
-                      isDark ? 'bg-cyan-400/60' : 'bg-blue-500/60'
-                    }`}
-                    style={{
-                      top: `${Math.random() * 100}%`,
-                      left: `${Math.random() * 100}%`,
-                    }}
-                    animate={{
-                      y: [-10, 10, -10],
-                      x: [-5, 5, -5],
-                      opacity: [0.3, 0.8, 0.3],
-                    }}
-                    transition={{
-                      duration: 2 + Math.random() * 2,
-                      repeat: Infinity,
-                      delay: i * 0.2,
-                    }}
-                  />
-                ))}
               </div>
             </div>
           </motion.div>
@@ -418,12 +369,12 @@ export const Hero: React.FC = React.memo(() => {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="lg:hidden flex justify-center items-center relative mb-8 order-first"
           >
-            <div className="relative w-64 h-64 group">
+            <div className="relative w-64 h-64">
               {/* Glow Effect */}
               <div className={`absolute inset-0 rounded-full blur-2xl ${
                 isDark 
                   ? 'bg-gradient-to-br from-blue-500/20 to-cyan-500/20 animate-pulse' 
-                  : 'bg-gradient-to-br from-blue-400/30 to-cyan-400/30'
+                  : 'bg-gradient-to-br from-blue-400/20 to-cyan-400/20'
               }`} />
               
               {/* Profile Circle with Image */}
@@ -437,16 +388,12 @@ export const Hero: React.FC = React.memo(() => {
                 {/* Profile Image */}
                 <div className="relative w-full h-full rounded-full overflow-hidden">
                   <Image
-                    src="/img/profile_photo_new.webp"
+                    src="/img/profile_photo.webp"
                     alt="Gabriel Murillo - Data Scientist"
                     fill
                     className="object-cover"
                     priority
-                    sizes="(max-width: 768px) 256px, 400px"
-                    onError={(e) => {
-                      // Fallback to old profile photo if new one doesn't exist
-                      e.currentTarget.src = '/img/profile_photo.webp';
-                    }}
+                    sizes="256px"
                   />
                 </div>
               </div>

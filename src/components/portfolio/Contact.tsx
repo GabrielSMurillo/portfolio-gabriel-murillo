@@ -169,7 +169,7 @@ export const Contact: React.FC = () => {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base"
+                        className="w-full px-4 py-3 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base placeholder:text-muted-foreground"
                         placeholder="Your Name"
                         aria-required="true"
                       />
@@ -186,7 +186,7 @@ export const Contact: React.FC = () => {
                         value={formData.email}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base"
+                        className="w-full px-4 py-3 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base placeholder:text-muted-foreground"
                         placeholder="your.email@example.com"
                         aria-required="true"
                         aria-describedby="email-help"
@@ -204,7 +204,7 @@ export const Contact: React.FC = () => {
                         value={formData.subject}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base"
+                        className="w-full px-4 py-3 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base placeholder:text-muted-foreground"
                         placeholder="Job Opportunity, Collaboration, etc."
                         aria-required="true"
                       />
@@ -221,7 +221,7 @@ export const Contact: React.FC = () => {
                         onChange={handleInputChange}
                         required
                         rows={4}
-                        className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none text-base"
+                        className="w-full px-4 py-3 border border-input bg-background text-foreground rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none text-base placeholder:text-muted-foreground"
                         placeholder="Tell me about your project or just say hello!"
                         aria-required="true"
                         aria-describedby="message-help"
