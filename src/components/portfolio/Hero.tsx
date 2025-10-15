@@ -350,12 +350,17 @@ export const Hero: React.FC = React.memo(() => {
                 {/* Profile Image */}
                 <div className="relative w-full h-full rounded-full overflow-hidden">
                   <Image
-                    src="/img/profile_photo.webp"
+                    src="/img/profile_photo_new.webp"
                     alt="Gabriel Murillo - Data Scientist"
                     fill
                     className="object-cover"
                     priority
                     sizes="320px"
+                    onError={(e) => {
+                      // Fallback to old profile photo if new one doesn't exist
+                      const target = e.target as HTMLImageElement;
+                      target.src = '/img/profile_photo.webp';
+                    }}
                   />
                 </div>
               </div>
@@ -388,12 +393,17 @@ export const Hero: React.FC = React.memo(() => {
                 {/* Profile Image */}
                 <div className="relative w-full h-full rounded-full overflow-hidden">
                   <Image
-                    src="/img/profile_photo.webp"
+                    src="/img/profile_photo_new.webp"
                     alt="Gabriel Murillo - Data Scientist"
                     fill
                     className="object-cover"
                     priority
                     sizes="256px"
+                    onError={(e) => {
+                      // Fallback to old profile photo if new one doesn't exist
+                      const target = e.target as HTMLImageElement;
+                      target.src = '/img/profile_photo.webp';
+                    }}
                   />
                 </div>
               </div>
