@@ -9,7 +9,7 @@ import { useTheme } from '@/hooks';
 import { LoadingSpinner, LazyAbout, LazySkills, LazyProjects, LazyExperience, LazyContact } from '@/utils/lazyLoad';
 
 export default function Home() {
-  const { theme, isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
 
   return (
     <div className={isDark ? 'dark' : ''}>

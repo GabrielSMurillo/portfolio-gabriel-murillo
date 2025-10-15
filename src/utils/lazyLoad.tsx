@@ -20,7 +20,7 @@ export const LoadingSpinner: React.FC<{ size?: 'small' | 'default' | 'large' }> 
 // Optimized lazy loading with loading component
 export const createLazyComponent = <T extends React.ComponentType<any>>(
   importFunc: () => Promise<{ default: T }>,
-  fallback?: React.ReactNode
+  _fallback?: React.ReactNode
 ) => {
   return lazy(importFunc);
 };

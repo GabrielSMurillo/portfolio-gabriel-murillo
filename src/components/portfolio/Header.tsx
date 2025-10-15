@@ -8,7 +8,7 @@ import { useTheme, useScroll, useSmoothScroll, usePerformanceMonitoring } from '
 import { NAVIGATION_ITEMS, SOCIAL_LINKS } from '@/utils';
 
 const Header: React.FC = React.memo(() => {
-  const { theme, toggleTheme, isDark } = useTheme();
+  const { toggleTheme, isDark } = useTheme();
   const { isScrolled } = useScroll(20);
   const { scrollToSection } = useSmoothScroll();
   const { shouldUseReducedAnimations } = usePerformanceMonitoring();
