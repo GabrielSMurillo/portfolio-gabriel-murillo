@@ -47,22 +47,28 @@ export const TechCarousel: React.FC = () => {
   }, [isPaused, currentX, controls, animationQuality]);
 
   const handleMouseEnter = () => {
-    setIsPaused(true);
-    const element = document.getElementById('tech-carousel');
-    if (element) {
-      const transform = window.getComputedStyle(element).transform;
-      if (transform !== 'none') {
-        const matrix = new DOMMatrix(transform);
-        setCurrentX(matrix.m41);
+    // Only pause on non-touch devices
+    if (typeof window !== 'undefined' && !('ontouchstart' in window)) {
+      setIsPaused(true);
+      const element = document.getElementById('tech-carousel');
+      if (element) {
+        const transform = window.getComputedStyle(element).transform;
+        if (transform !== 'none') {
+          const matrix = new DOMMatrix(transform);
+          setCurrentX(matrix.m41);
+        }
       }
+      controls.stop();
     }
-    controls.stop();
   };
 
   const handleMouseLeave = () => {
-    setTimeout(() => {
-      setIsPaused(false);
-    }, 500);
+    // Only handle on non-touch devices
+    if (typeof window !== 'undefined' && !('ontouchstart' in window)) {
+      setTimeout(() => {
+        setIsPaused(false);
+      }, 300);
+    }
   };
 
   return (

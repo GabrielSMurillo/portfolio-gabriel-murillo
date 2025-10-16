@@ -176,6 +176,25 @@ export const ProjectCardPro: React.FC<ProjectCardProps> = ({ project, index, ani
 
           {/* Action Buttons */}
           <div className="flex gap-2 pt-2">
+            {/* View Details Button - For respiratory classifier */}
+            {project.id === 'respiratory-mlops' && (
+              <Button
+                variant="outline"
+                size="sm"
+                className={`flex-1 group/btn ${
+                  isDark
+                    ? 'border-slate-600 hover:bg-slate-700 hover:border-green-500'
+                    : 'border-gray-300 hover:bg-gray-100 hover:border-green-400'
+                }`}
+                asChild
+              >
+                <a href="/projects/respiratory-classifier">
+                  <FileText className="w-4 h-4 mr-2" />
+                  Details
+                  <ChevronRight className="w-4 h-4 ml-1 transition-transform group-hover/btn:translate-x-1" />
+                </a>
+              </Button>
+            )}
             {project.githubUrl && (
               <Button
                 variant="outline"
