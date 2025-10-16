@@ -1,17 +1,20 @@
 'use client';
 
-import { motion, useAnimation } from 'framer-motion';
-import { useEffect, useState, useRef, useCallback } from 'react';
-import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { SkillsRadar } from '@/components/charts/SkillsRadar';
 import { cn } from '@/lib/utils';
 import { ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import { usePerformanceDetection } from '@/hooks/usePerformanceDetection';
+import { useTheme } from '@/hooks';
+import { TechCarousel } from './TechCarousel';
+import { TechIcon } from './TechIcon';
+import { skillGroups } from '@/data/technologies';
 
-// Optimized tech stack with reliable CDN URLs
-const technologies = [
+// Legacy tech array (kept for reference, not actively used)
+const _technologiesLegacy = [
   // Core Data Science & ML
   { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
   { name: 'R', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg' },
@@ -55,147 +58,18 @@ const technologies = [
   { name: 'Anaconda', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/anaconda/anaconda-original.svg' },
 ];
 
-// Skill categories with gradients
-const skillGroups = [
-  {
-    title: 'Machine Learning & AI',
-    icon: '🤖',
-    gradient: 'from-purple-500 to-pink-500',
-    skills: ['Scikit-learn', 'XGBoost', 'LightGBM', 'Random Forest', 'SVM', 'Neural Networks']
-  },
-  {
-    title: 'Deep Learning',
-    icon: '🧠',
-    gradient: 'from-orange-500 to-red-500',
-    skills: ['TensorFlow', 'PyTorch', 'Keras', 'Transformers', 'CNN', 'RNN']
-  },
-  {
-    title: 'Natural Language Processing',
-    icon: '💬',
-    gradient: 'from-green-500 to-teal-500',
-    skills: ['BERT', 'GPT Models', 'spaCy', 'NLTK', 'Word2Vec', 'Sentiment Analysis']
-  },
-  {
-    title: 'Computer Vision',
-    icon: '👁️',
-    gradient: 'from-blue-500 to-indigo-500',
-    skills: ['OpenCV', 'Image Classification', 'Object Detection', 'Segmentation', 'Face Recognition', 'YOLO']
-  },
-  {
-    title: 'Statistical Analysis',
-    icon: '📈',
-    gradient: 'from-indigo-500 to-purple-500',
-    skills: ['R', 'SPSS', 'Excel', 'Hypothesis Testing', 'Regression', 'Time Series']
-  },
-  {
-    title: 'Data Engineering',
-    icon: '🔧',
-    gradient: 'from-blue-500 to-cyan-500',
-    skills: ['Pandas', 'NumPy', 'Apache Spark', 'Airflow', 'ETL', 'Data Pipelines']
-  },
-  {
-    title: 'Data Visualization',
-    icon: '📊',
-    gradient: 'from-green-500 to-emerald-500',
-    skills: ['Matplotlib', 'Seaborn', 'Plotly', 'Tableau', 'Power BI', 'D3.js']
-  },
-  {
-    title: 'MLOps & Deployment',
-    icon: '🚀',
-    gradient: 'from-pink-500 to-rose-500',
-    skills: ['Docker', 'Kubernetes', 'FastAPI', 'MLflow', 'CI/CD', 'Model Serving']
-  },
-  {
-    title: 'Cloud Platforms',
-    icon: '☁️',
-    gradient: 'from-cyan-500 to-blue-500',
-    skills: ['AWS', 'Azure', 'GCP', 'S3', 'Lambda', 'Cloud Functions']
-  }
-];
+// Skill groups imported from technologies.ts
 
 export function SkillsImproved() {
-  const controls = useAnimation();
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [currentX, setCurrentX] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const { isDark } = useTheme();
   const [showAllSkills, setShowAllSkills] = useState(false);
-  const pauseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   
   // Use performance detection
-  const { shouldReduceMotion, animationQuality } = usePerformanceDetection();
+  const { animationQuality } = usePerformanceDetection();
 
-  // Optimize carousel based on performance
-  const carouselDuration = animationQuality === 'high' ? 60 : animationQuality === 'medium' ? 40 : 30;
-  const displayedTechs = animationQuality === 'high' ? technologies : technologies.slice(0, 20);
-
-  // Carousel animation with performance optimization
-  useEffect(() => {
-    if (shouldReduceMotion) return;
-
-    const totalWidth = -displayedTechs.length * 160;
-    const duration = carouselDuration;
-
-    const animate = async () => {
-      if (!isPaused) {
-        await controls.start({
-          x: [currentX, totalWidth],
-          transition: {
-            duration: ((totalWidth - currentX) / totalWidth) * duration,
-            ease: 'linear',
-            repeat: 0,
-          },
-        });
-        
-        setCurrentX(0);
-        controls.set({ x: 0 });
-      }
-    };
-
-    animate();
-
-    return () => {
-      controls.stop();
-    };
-  }, [controls, isPaused, currentX, shouldReduceMotion, displayedTechs.length, carouselDuration]);
-
-  const handleMouseEnter = useCallback(() => {
-    if (shouldReduceMotion) return;
-    
-    if (pauseTimeoutRef.current) {
-      clearTimeout(pauseTimeoutRef.current);
-    }
-    
-    setIsPaused(true);
-    const element = carouselRef.current;
-    if (element) {
-      const transform = window.getComputedStyle(element).transform;
-      if (transform !== 'none') {
-        const matrix = new DOMMatrix(transform);
-        setCurrentX(matrix.m41);
-      }
-    }
-    controls.stop();
-  }, [controls, shouldReduceMotion]);
-
-  const handleMouseLeave = useCallback(() => {
-    if (shouldReduceMotion) return;
-    
-    pauseTimeoutRef.current = setTimeout(() => {
-      setIsPaused(false);
-    }, 1500);
-  }, [shouldReduceMotion]);
-
-  // Cleanup timeout on unmount
-  useEffect(() => {
-    return () => {
-      if (pauseTimeoutRef.current) {
-        clearTimeout(pauseTimeoutRef.current);
-      }
-    };
-  }, []);
 
   return (
-    <section id="skills" className="py-24 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 overflow-hidden">
+    <section id="skills" className={`py-24 overflow-hidden ${isDark ? 'bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900' : 'bg-gradient-to-b from-white via-blue-50/30 to-white'}`}>
       <div className="container mx-auto px-6">
         {/* Header */}
         <motion.div
@@ -205,10 +79,10 @@ export function SkillsImproved() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h2 className={`text-4xl md:text-5xl font-bold mb-4 ${isDark ? 'text-white' : 'text-gray-900'}`}>
             Technical Skills
           </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+          <p className={`text-xl max-w-3xl mx-auto ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
             Complete mastery of the Data Science and Machine Learning ecosystem
           </p>
         </motion.div>
@@ -220,71 +94,43 @@ export function SkillsImproved() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <Card className="p-8 mb-16 bg-slate-800/50 border-slate-700/50 shadow-2xl backdrop-blur-sm">
-            <div className="text-center mb-6">
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
-                Skill Profile
+          <Card className={`p-10 mb-16 shadow-2xl backdrop-blur-sm relative overflow-hidden ${
+            isDark 
+              ? 'bg-gradient-to-br from-slate-800/80 to-slate-900/80 border-slate-700/50'
+              : 'bg-gradient-to-br from-white to-blue-50/30 border-blue-200 shadow-blue-500/10'
+          }`}>
+            <div className="text-center mb-8">
+              <h3 className={`text-3xl md:text-4xl font-bold mb-3 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                Skill Profile Radar
               </h3>
-              <p className="text-gray-400 text-lg">
-                Comprehensive technical competency assessment
+              <p className={`text-lg ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                Comprehensive technical competency across 10 domains
               </p>
             </div>
             <SkillsRadar />
           </Card>
         </motion.div>
 
-        {/* Tech Carousel */}
-        {!shouldReduceMotion && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-16 relative"
-          >
-            <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-10">
-              Technologies & Tools
-            </h3>
-            
-            {/* Gradient overlays */}
-            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-900 to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-900 to-transparent z-10 pointer-events-none" />
-            
-            <div className="overflow-hidden py-8">
-              <motion.div
-                ref={carouselRef}
-                animate={controls}
-                className="flex space-x-8"
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
-              >
-                {[...displayedTechs, ...displayedTechs, ...displayedTechs].map((tech, index) => (
-                  <motion.div
-                    key={`${tech.name}-${index}`}
-                    whileHover={animationQuality !== 'low' ? { scale: 1.15, y: -8 } : {}}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className="flex-shrink-0 w-36 h-36 rounded-2xl bg-slate-800/80 backdrop-blur-sm border border-slate-700/50 hover:border-blue-500/50 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 group p-4 shadow-lg"
-                    style={{ willChange: animationQuality === 'high' ? 'transform' : 'auto' }}
-                  >
-                    <div className="relative w-16 h-16 mb-3">
-                      <Image 
-                        src={tech.icon} 
-                        alt={tech.name}
-                        width={64}
-                        height={64}
-                        className="object-contain drop-shadow-lg"
-                        loading="lazy"
-                      />
-                    </div>
-                    <span className="text-sm font-semibold text-gray-300 group-hover:text-blue-400 transition-colors text-center leading-tight">
-                      {tech.name}
-                    </span>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
+        {/* Tech Carousel - Infinite Scroll */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mb-16"
+        >
+          <h3 className={`text-3xl md:text-4xl font-bold text-center mb-4 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            Technologies & Tools
+          </h3>
+          <p className={`text-center text-lg mb-4 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+            50+ cutting-edge technologies in the data science ecosystem
+          </p>
+          <p className={`text-center text-sm mb-10 ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>
+            💡 Hover to pause • ∞ Seamless infinite scroll
+          </p>
+          
+          <TechCarousel />
+        </motion.div>
 
         {/* Skill Categories */}
         <motion.div
@@ -292,11 +138,14 @@ export function SkillsImproved() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mb-8"
+          className="mb-12"
         >
-          <h3 className="text-2xl md:text-3xl font-bold text-white text-center mb-8">
-            Technical Categories
+          <h3 className={`text-2xl md:text-3xl font-bold text-center mb-4 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            Skill Categories
           </h3>
+          <p className={`text-center text-lg max-w-2xl mx-auto ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+            Comprehensive expertise across the data science ecosystem
+          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -308,35 +157,92 @@ export function SkillsImproved() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: groupIndex * 0.05 }}
             >
-              <Card className="p-6 bg-slate-800/50 backdrop-blur-sm border-slate-700/50 hover:border-blue-500/50 transition-all duration-300 group h-full shadow-lg">
+              <Card className={`p-7 backdrop-blur-sm transition-all duration-300 group h-full shadow-lg hover:shadow-xl ${
+                isDark
+                  ? 'bg-slate-800/90 border-slate-700/60 hover:border-blue-500/50'
+                  : 'bg-white border-2 border-gray-200 hover:border-blue-400 hover:shadow-blue-300/30'
+              }`}>
                 <div className="flex items-center mb-6">
-                  <div
-                    className={cn(
-                      'w-12 h-12 rounded-xl bg-gradient-to-br flex items-center justify-center mr-3 shadow-lg',
-                      group.gradient
-                    )}
-                  >
-                    <span className="text-2xl">{group.icon}</span>
-                  </div>
-                  <h4 className="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">
+                  {animationQuality === 'high' ? (
+                    <motion.div
+                      whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.1 }}
+                      transition={{ duration: 0.5 }}
+                      className={cn(
+                        'w-14 h-14 rounded-2xl bg-gradient-to-br flex items-center justify-center mr-4 shadow-lg',
+                        group.gradient
+                      )}
+                    >
+                      <span className="text-2xl">{group.icon}</span>
+                    </motion.div>
+                  ) : (
+                    <div
+                      className={cn(
+                        'w-14 h-14 rounded-2xl bg-gradient-to-br flex items-center justify-center mr-4 shadow-lg',
+                        group.gradient
+                      )}
+                    >
+                      <span className="text-2xl">{group.icon}</span>
+                    </div>
+                  )}
+                  <h4 className={`text-lg font-bold transition-colors duration-200 ${
+                    isDark 
+                      ? 'text-white group-hover:text-blue-400'
+                      : 'text-gray-900 group-hover:text-blue-600'
+                  }`}>
                     {group.title}
                   </h4>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
-                  {group.skills.map((skill, skillIndex) => (
-                    <motion.div
-                      key={skill}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: skillIndex * 0.05 }}
-                      whileHover={animationQuality !== 'low' ? { scale: 1.05, y: -2 } : {}}
-                      className="px-3 py-1.5 rounded-lg bg-slate-700/50 text-sm text-gray-300 hover:bg-slate-700 hover:text-blue-400 transition-all duration-200 cursor-default"
-                    >
-                      {skill}
-                    </motion.div>
-                  ))}
+                <div className="flex flex-wrap gap-2.5">
+                  {group.skills.map((skill, skillIndex) => {
+                    // Performance-based rendering
+                    if (animationQuality === 'low') {
+                      return (
+                        <div
+                          key={skill.name}
+                          className={`px-4 py-2 rounded-lg text-sm font-semibold transition-colors duration-200 cursor-default ${
+                            isDark
+                              ? 'bg-slate-700/80 text-gray-200 hover:bg-slate-700'
+                              : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
+                          }`}
+                        >
+                          {skill.name}
+                        </div>
+                      );
+                    }
+
+                    const hoverAnimation = animationQuality === 'high' 
+                      ? { scale: 1.05, y: -2 }
+                      : { scale: 1.03 };
+
+                    return (
+                      <motion.div
+                        key={skill.name}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ 
+                          delay: animationQuality === 'high' ? skillIndex * 0.03 : 0,
+                          duration: 0.2
+                        }}
+                        whileHover={hoverAnimation}
+                        className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 cursor-default flex items-center gap-2.5 shadow-md hover:shadow-lg ${
+                          isDark
+                            ? `${skill.color} ${skill.textColor} border border-white/10`
+                            : 'bg-white text-gray-800 border-2 border-gray-200 hover:border-blue-300 hover:shadow-blue-200/50'
+                        }`}
+                      >
+                        <TechIcon 
+                          src={skill.iconUrl}
+                          alt={skill.name}
+                          fallbackEmoji={skill.emoji}
+                          size={20}
+                          className="flex-shrink-0"
+                        />
+                        <span className="font-bold">{skill.name}</span>
+                      </motion.div>
+                    );
+                  })}
                 </div>
               </Card>
             </motion.div>
@@ -379,30 +285,74 @@ export function SkillsImproved() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16"
+          className="mt-20"
         >
-          <Card className="p-10 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border-blue-500/30 shadow-2xl">
-            <div className="flex items-center justify-center mb-6">
-              <motion.div
-                animate={{ 
-                  rotate: [0, 10, -10, 10, 0],
-                  scale: [1, 1.1, 1, 1.1, 1]
-                }}
-                transition={{ 
-                  duration: 2, 
-                  repeat: Infinity,
-                  repeatDelay: 3
-                }}
-              >
-                <Sparkles className="w-12 h-12 text-blue-400 mr-4" />
-              </motion.div>
-              <h3 className="text-3xl font-bold text-white">
-                Continuous Learning
-              </h3>
+          <Card className={`p-12 shadow-2xl relative overflow-hidden ${
+            isDark
+              ? 'bg-gradient-to-r from-blue-500/10 to-purple-500/10 border-blue-500/30'
+              : 'bg-gradient-to-r from-blue-50 to-purple-50 border-blue-300'
+          }`}>
+            {/* Animated background particles */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+              {[...Array(5)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className={`absolute w-2 h-2 rounded-full ${
+                    isDark ? 'bg-blue-400/20' : 'bg-blue-400/30'
+                  }`}
+                  animate={{
+                    x: [0, 100, 0],
+                    y: [0, -100, 0],
+                    opacity: [0, 1, 0],
+                  }}
+                  transition={{
+                    duration: 3 + i,
+                    repeat: Infinity,
+                    delay: i * 0.5,
+                  }}
+                  style={{
+                    left: `${20 + i * 15}%`,
+                    top: `${30 + i * 10}%`,
+                  }}
+                />
+              ))}
             </div>
-            <p className="text-gray-300 text-lg md:text-xl max-w-4xl mx-auto leading-relaxed text-center">
-              Always exploring new technologies and methodologies to stay current with the latest trends in AI and Data Science.
-            </p>
+
+            <div className="flex flex-col items-center justify-center relative z-10">
+              <div className="flex items-center mb-6">
+                <motion.div
+                  animate={{ 
+                    rotate: [0, 10, -10, 10, 0],
+                    scale: [1, 1.1, 1, 1.1, 1]
+                  }}
+                  transition={{ 
+                    duration: 2, 
+                    repeat: Infinity,
+                    repeatDelay: 3
+                  }}
+                >
+                  <Sparkles className={`w-14 h-14 mr-4 ${
+                    isDark ? 'text-blue-400' : 'text-blue-600'
+                  }`} />
+                </motion.div>
+                <h3 className={`text-4xl font-bold ${
+                  isDark ? 'text-white' : 'text-gray-900'
+                }`}>
+                  Continuous Learning
+                </h3>
+              </div>
+              <p className={`text-lg md:text-xl max-w-4xl mx-auto leading-relaxed text-center ${
+                isDark ? 'text-gray-300' : 'text-gray-700'
+              }`}>
+                Always exploring new technologies and methodologies to stay current with the latest trends in AI and Data Science.
+                <br />
+                <span className={`text-base mt-2 block ${
+                  isDark ? 'text-gray-400' : 'text-gray-600'
+                }`}>
+                  50+ technologies mastered • 10+ specialized domains • Infinite curiosity
+                </span>
+              </p>
+            </div>
           </Card>
         </motion.div>
       </div>

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Moon, Sun, Menu, X, Download, Mail, Github, Linkedin } from 'lucide-react';
 import { useTheme, useScroll, useSmoothScroll, usePerformanceMonitoring } from '@/hooks';
 import { NAVIGATION_ITEMS, SOCIAL_LINKS } from '@/utils';
+import Image from 'next/image';
 
 const Header: React.FC = React.memo(() => {
   const { toggleTheme, isDark } = useTheme();
@@ -39,7 +40,17 @@ const Header: React.FC = React.memo(() => {
             className="flex items-center gap-2 group gpu-accelerated"
             whileHover={shouldUseReducedAnimations() ? {} : { scale: 1.02 }}
           >
-            <span className="font-bold text-xl bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+            <div className="relative w-10 h-10 md:w-12 md:h-12">
+              <Image
+                src="/img/logo.webp"
+                alt="Gabriel Murillo Logo"
+                fill
+                className="object-contain transition-transform duration-300 group-hover:scale-110"
+                priority
+                sizes="(max-width: 768px) 40px, 48px"
+              />
+            </div>
+            <span className="font-bold text-lg md:text-xl bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent hidden sm:inline">
               Gabriel Murillo
             </span>
           </motion.a>

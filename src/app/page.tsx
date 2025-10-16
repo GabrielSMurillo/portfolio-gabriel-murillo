@@ -5,15 +5,12 @@ import Header from '@/components/portfolio/Header';
 import { Hero } from '@/components/portfolio/Hero';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { ErrorBoundaryAsync } from '@/components/ErrorBoundaryAsync';
-import { useTheme } from '@/hooks';
-import { LoadingSpinner, LazyAbout, LazyProjects, LazyExperience, LazyContact } from '@/utils/lazyLoad';
+import { LoadingSpinner, LazyAbout, LazyProjects, LazyTimeline, LazyCertifications, LazyAwards, LazyContact } from '@/utils/lazyLoad';
 import { SkillsImproved } from '@/components/portfolio/SkillsImproved';
 
 export default function Home() {
-  const { isDark } = useTheme();
-
   return (
-    <div className={isDark ? 'dark' : ''}>
+    <>
       <ErrorBoundary>
         <Header />
         <main>
@@ -39,7 +36,19 @@ export default function Home() {
 
           <ErrorBoundary>
             <Suspense fallback={<LoadingSpinner />}>
-              <LazyExperience />
+              <LazyTimeline />
+            </Suspense>
+          </ErrorBoundary>
+
+          <ErrorBoundary>
+            <Suspense fallback={<LoadingSpinner />}>
+              <LazyCertifications />
+            </Suspense>
+          </ErrorBoundary>
+
+          <ErrorBoundary>
+            <Suspense fallback={<LoadingSpinner />}>
+              <LazyAwards />
             </Suspense>
           </ErrorBoundary>
 
@@ -50,6 +59,6 @@ export default function Home() {
           </ErrorBoundary>
         </main>
       </ErrorBoundary>
-    </div>
+    </>
   );
 }

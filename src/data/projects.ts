@@ -4,91 +4,149 @@ export interface Project {
   description: string;
   detailedDescription: string;
   problem: string;
-  approach: string;
+  solution: string;
   results: string;
   techStack: string[];
   metrics: string[];
   githubUrl: string;
   demoUrl?: string;
+  reportUrl?: string;
   imageUrl: string;
-  category: 'ml' | 'data-analysis' | 'visualization' | 'deployment';
+  category: 'Healthcare' | 'Analytics' | 'ML/AI';
   featured: boolean;
 }
 
 export const projects: Project[] = [
   {
-    id: 'respiratory-classifier',
-    title: 'Respiratory Disease Classification from Audio',
-    description: 'Deep learning model using CNNs to classify respiratory sounds with 91% F1-score for early diagnosis support.',
-    detailedDescription: 'A comprehensive machine learning system that analyzes respiratory audio recordings to detect and classify various respiratory diseases. The system processes audio signals using advanced signal processing techniques and applies convolutional neural networks to identify patterns indicative of different respiratory conditions.',
-    problem: 'Early diagnosis of respiratory diseases is crucial for effective treatment, but requires specialized medical expertise and equipment. Automated analysis of respiratory sounds can provide initial screening and support clinical decision-making.',
-    approach: 'Developed a CNN-based model using PyTorch that processes audio spectrograms. Applied data augmentation techniques including time stretching, pitch shifting, and noise injection. Used librosa for audio preprocessing and feature extraction, creating mel-spectrograms as input to the neural network.',
-    results: 'Achieved F1-Score of 0.91 across 8 disease classes with 95% overall accuracy. The model successfully distinguishes between normal breathing, crackles, wheezes, and various pathological conditions. Demonstrated robustness against background noise and recording variations.',
-    techStack: ['PyTorch', 'librosa', 'CNN', 'Audio Processing', 'Python', 'NumPy', 'Matplotlib'],
-    metrics: ['F1-Score: 0.91', 'Accuracy: 95%', '8 Disease Classes', 'CNN Architecture'],
-    githubUrl: 'https://github.com/GabrielSMurillo/respiratory-sound-classifier',
+    id: 'respiratory-mlops',
+    title: 'Respiratory Sound Classifier with MLOps Pipeline',
+    description: 'End-to-end AI project to classify 8 respiratory pathologies from lung audio, culminating in a deployable service. This project demonstrates the complete lifecycle of a Machine Learning product.',
+    detailedDescription: `<p>End-to-end AI project to classify 8 respiratory pathologies from lung audio, culminating in a deployable service. This project demonstrates the complete lifecycle of a Machine Learning product.</p>
+    <h4 class='text-xl font-semibold mt-4 mb-2 text-primary'>Key Features:</h4>
+    <ul class='list-disc list-inside space-y-2'>
+      <li><strong>Iterative Modeling:</strong> Systematically compared 3 architectures (Random Forest, 1D-CNN, 2D-CNN) to select the optimal model.</li>
+      <li><strong>State-of-the-Art Model:</strong> The final model uses an <strong>EfficientNet-B0</strong> architecture with <strong>Transfer Learning</strong> on Mel-spectrograms, achieving an F1-score of <strong>0.91</strong> and drastically improving recall on minority classes.</li>
+      <li><strong>Overfitting Resolution:</strong> Successfully diagnosed and mitigated overfitting in intermediate models using regularization techniques like Data Augmentation and Early Stopping.</li>
+      <li><strong>MLOps & Deployment:</strong> The winning model was encapsulated in a RESTful API with <strong>FastAPI</strong> and containerized with <strong>Docker</strong>, creating a reproducible, production-ready software artifact.</li>
+    </ul>`,
+    problem: 'Early diagnosis of respiratory diseases is crucial for effective treatment, but requires specialized medical expertise and equipment.',
+    solution: 'Developed end-to-end ML pipeline comparing 3 architectures, implementing EfficientNet-B0 with Transfer Learning on Mel-spectrograms, and deploying as containerized FastAPI service.',
+    results: 'F1-Score: 0.91 | Improved minority class recall | Production-ready Docker container | RESTful API deployment',
+    techStack: ['Python', 'PyTorch', 'Deep Learning', 'Audio Processing', 'API', 'FastAPI', 'Docker', 'MLOps'],
+    metrics: ['F1-Score: 0.91', '8 Pathologies', 'Transfer Learning', 'Dockerized API'],
+    githubUrl: 'https://github.com/GabrielSMurillo/proyecto-cero-epoc',
+    reportUrl: '/docs/proyect_zero_copd.pdf',
     imageUrl: '/img/lungs.webp',
-    category: 'ml',
+    category: 'Healthcare',
     featured: true
   },
   {
-    id: 'diabetic-retinopathy',
-    title: 'Diabetic Retinopathy Detection with Transfer Learning',
-    description: 'Computer vision model for automated screening of diabetic retinopathy from retinal images using transfer learning.',
-    detailedDescription: 'An automated screening system for diabetic retinopathy, a leading cause of blindness. The model analyzes retinal fundus photographs to detect signs of diabetic retinopathy, enabling early intervention and treatment to prevent vision loss.',
-    problem: 'Diabetic retinopathy screening requires specialized ophthalmologists and is resource-intensive. Many diabetic patients, especially in underserved areas, lack access to regular screening, leading to late diagnosis and irreversible vision damage.',
-    approach: 'Implemented transfer learning using ResNet50 pre-trained on ImageNet, fine-tuned on a large dataset of retinal images. Applied data augmentation including rotation, flipping, and color jittering. Used Grad-CAM for model interpretability and to highlight regions of interest.',
-    results: 'Achieved 88% accuracy on test set with strong sensitivity for detecting referable diabetic retinopathy. The model demonstrates consistent performance across diverse patient populations and image quality conditions.',
-    techStack: ['TensorFlow', 'Keras', 'Transfer Learning', 'Computer Vision', 'OpenCV', 'PIL', 'Healthcare AI'],
-    metrics: ['Accuracy: 88%', 'ResNet50 Backbone', '5-Class Classification', 'Grad-CAM Visualization'],
-    githubUrl: 'https://github.com/GabrielSMurillo/diabetic-retinopathy-detection',
+    id: 'legal-rag-automation',
+    title: 'Legal Document Analysis Automation (RAG Pipeline)',
+    description: 'AI-powered system reducing 200+ page document analysis from 40+ hours to <30min with 98% accuracy using LangChain and semantic search.',
+    detailedDescription: 'Built for a government contractor, this Retrieval-Augmented Generation (RAG) pipeline transforms manual legal document review into an intelligent, automated process.',
+    problem: 'Government contractor spent 40+ hours manually reviewing 200+ page legal documents for key information extraction and compliance checking—a time-intensive, error-prone process limiting throughput.',
+    solution: 'Developed RAG pipeline using LangChain for document processing and OpenAI embeddings for semantic search. Implemented Supabase vector database for efficient similarity matching. Created Streamlit interface for interactive document querying with source citations.',
+    results: '98% time reduction (40+ hours → <30min), 98% accuracy on information extraction, eliminated manual review bottlenecks.',
+    techStack: ['Python', 'LangChain', 'OpenAI API', 'Supabase', 'Vector DB', 'Streamlit', 'RAG'],
+    metrics: ['98% Time Saved', '98% Accuracy', '<30min Processing', 'Semantic Search'],
+    githubUrl: 'https://github.com/GabrielSMurillo/legal-rag-automation',
+    imageUrl: '/img/logo.webp',
+    category: 'Analytics',
+    featured: true
+  },
+  {
+    id: 'sales-lead-generation',
+    title: 'AI-Powered Sales Lead Generation System',
+    description: 'Web scraping + ML classification system scaling lead generation from <50/week to 500+/week with 40% conversion boost.',
+    detailedDescription: 'Automated lead generation pipeline for POS terminal distributor, transforming manual prospecting into intelligent, scalable system.',
+    problem: 'POS distributor limited to <50 leads/week through manual prospecting, constraining business growth and sales team efficiency.',
+    solution: 'Built web scraping system with BeautifulSoup to extract business data from multiple sources. Implemented Scikit-learn classification model for lead scoring based on business characteristics. Integrated PostgreSQL database with n8n workflow automation for CRM synchronization.',
+    results: '10x lead volume increase (500+ qualified leads/week), 40% improvement in appointment conversion rate through better targeting.',
+    techStack: ['Python', 'BeautifulSoup', 'Scikit-learn', 'PostgreSQL', 'n8n', 'Web Scraping', 'ML Classification'],
+    metrics: ['10x Lead Volume', '500+ Leads/Week', '+40% Conversion', 'Automated Pipeline'],
+    githubUrl: 'https://github.com/GabrielSMurillo/sales-lead-generation',
+    imageUrl: '/img/logo.webp',
+    category: 'Analytics',
+    featured: true
+  },
+  {
+    id: 'clinical-data-platform',
+    title: 'Clinical Data Analysis Platform (Universidad Nacional)',
+    description: 'FastAPI platform automating nursing thesis survey data processing, achieving 45% faster analysis with zero manual errors.',
+    detailedDescription: 'Academic data platform supporting nursing students at Universidad Nacional in processing and analyzing clinical survey data with automated statistics and visualization.',
+    problem: 'Nursing students manually processed survey data in Excel—time-intensive, error-prone process that slowed thesis completion and reduced analysis quality.',
+    solution: 'Created FastAPI REST API with SQLite database for survey data management. Implemented Pandas-based automated statistical analysis and Matplotlib visualization generation. Built clean web interface for data upload and report download.',
+    results: '45% faster data processing time, zero manual calculation errors, improved thesis quality through comprehensive automated analysis.',
+    techStack: ['FastAPI', 'SQLite', 'Pandas', 'Matplotlib', 'Statistical Analysis', 'REST API', 'Python'],
+    metrics: ['45% Faster', 'Zero Errors', 'Automated Stats', 'API-Based'],
+    githubUrl: 'https://github.com/GabrielSMurillo/clinical-data-platform',
+    imageUrl: '/img/logo.webp',
+    category: 'Analytics',
+    featured: true
+  },
+  {
+    id: 'spacex-ibm-capstone',
+    title: 'Falcon 9 Landing Prediction (IBM Capstone)',
+    description: 'Final project for the IBM Data Science Professional Certificate, where I led an end-to-end analysis to predict the landing success of the Falcon 9 rocket\'s first stage.',
+    detailedDescription: `<p>Final project for the <strong>IBM Data Science Professional Certificate</strong>, where I led an end-to-end analysis to predict the landing success of the Falcon 9 rocket's first stage.</p>
+    <p>The project covered the entire data science lifecycle: multi-source data collection (APIs, Web Scraping), data wrangling, exploratory data analysis (EDA) with SQL and visualizations, and building an interactive dashboard with <strong>Plotly Dash</strong>. Finally, multiple Machine Learning models (Logistic Regression, SVM, Decision Tree) were trained and evaluated to find the best performer.</p>
+    <p>This project demonstrates my ability to handle complex datasets from any domain and apply a rigorous analytical process, a competence directly transferable to the challenges of the healthcare sector.</p>`,
+    problem: 'Predicting rocket landing success to optimize launch parameters and improve cost-saving reusability program.',
+    solution: 'Multi-source data collection (APIs, web scraping), comprehensive EDA with SQL, interactive Plotly Dash dashboard, and ML model comparison (Logistic Regression, SVM, Decision Tree).',
+    results: 'Complete data science lifecycle demonstration | Interactive dashboard | Model comparison | IBM Certificate completion',
+    techStack: ['Python', 'Pandas', 'Machine Learning', 'API', 'Plotly Dash'],
+    metrics: ['IBM Certified', 'End-to-End Pipeline', 'ML Comparison', 'Interactive Dashboard'],
+    githubUrl: 'https://github.com/GabrielSMurillo/spacex-IBM-DataScientist-capstone-project',
+    reportUrl: '/docs/Rocket.pdf',
+    imageUrl: '/img/logo.webp',
+    category: 'Analytics',
+    featured: true
+  },
+  {
+    id: 'ophthalmic-diagnosis',
+    title: 'AI for Ophthalmic Pathology Diagnosis',
+    description: 'Development of an automated diagnostic system based on Deep Learning to classify retinal fundus images into four categories: Normal, Diabetic Retinopathy, Cataract, and Glaucoma.',
+    detailedDescription: `<p>Development of an automated diagnostic system based on Deep Learning to classify retinal fundus images into four categories: Normal, Diabetic Retinopathy, Cataract, and Glaucoma. The goal is to provide a support tool for the early and accurate detection of eye diseases.</p>
+    <h4 class='text-xl font-semibold mt-4 mb-2 text-primary'>Key Features:</h4>
+    <ul class='list-disc list-inside space-y-2'>
+      <li>Utilization of a Convolutional Neural Network (CNN) with an <strong>EfficientNetB0</strong> architecture and <strong>Transfer Learning</strong> techniques for high performance.</li>
+      <li>Advanced image preprocessing to enhance contrast and isolate regions of interest.</li>
+      <li>Model evaluation with rigorous metrics (Accuracy > 75%, AUC > 0.90).</li>
+      <li>Implementation of Explainable AI (<strong>XAI</strong>) techniques using heatmaps (Saliency Maps) to validate that the model focuses on clinically relevant features.</li>
+    </ul>`,
+    problem: 'Early detection of eye diseases is crucial for preventing vision loss, but requires specialized ophthalmologist expertise.',
+    solution: 'CNN with EfficientNetB0 architecture, Transfer Learning, advanced image preprocessing, and XAI validation with Saliency Maps.',
+    results: 'Accuracy > 75% | AUC > 0.90 | XAI Validated | Clinically Relevant Feature Detection',
+    techStack: ['Python', 'TensorFlow', 'Deep Learning', 'Computer Vision', 'XAI'],
+    metrics: ['Accuracy: >75%', 'AUC: >0.90', '4 Categories', 'XAI Saliency Maps'],
+    githubUrl: 'https://github.com/GabrielSMurillo/diagnostico-oftalmico-cnn',
+    reportUrl: '/docs/IAparaMedicos.pdf',
     imageUrl: '/img/eye.webp',
-    category: 'ml',
+    category: 'Healthcare',
     featured: true
   },
   {
-    id: 'mlops-pipeline',
-    title: 'End-to-End MLOps Pipeline for Model Deployment',
-    description: 'Production-ready ML pipeline with containerization, API serving, experiment tracking, and monitoring.',
-    detailedDescription: 'A comprehensive MLOps pipeline demonstrating best practices for deploying machine learning models to production. The system includes automated model training, versioning, deployment, and monitoring capabilities.',
-    problem: 'Many ML projects fail to reach production due to challenges in deployment, monitoring, and maintenance. A robust MLOps pipeline is essential for delivering reliable ML services at scale.',
-    approach: 'Built a complete pipeline using Docker for containerization, FastAPI for REST API development, and MLflow for experiment tracking. Implemented automated testing, CI/CD integration, and model monitoring with performance metrics and data drift detection.',
-    results: 'Achieved sub-50ms inference latency with 99.9% uptime. The pipeline supports automated model retraining, A/B testing, and rollback capabilities. Successfully deployed multiple models with consistent performance.',
-    techStack: ['Docker', 'FastAPI', 'MLflow', 'Python', 'REST API', 'GitHub Actions', 'Monitoring'],
-    metrics: ['<50ms Latency', '99.9% Uptime', 'Automated Deployment', 'Model Versioning'],
-    githubUrl: 'https://github.com/GabrielSMurillo/mlops-pipeline',
-    imageUrl: '/img/logo.webp',
-    category: 'deployment',
-    featured: true
-  },
-  {
-    id: 'malaria-forecasting',
-    title: 'Epidemiological Time Series Forecasting',
-    description: 'SARIMA model for predicting malaria case trends to aid public health planning and resource allocation.',
-    detailedDescription: 'A time series forecasting system that predicts malaria incidence patterns to support public health decision-making. The model analyzes historical epidemiological data to forecast future disease trends, enabling proactive resource allocation and intervention planning.',
-    problem: 'Malaria remains a significant public health challenge in many regions. Effective resource allocation and intervention timing require accurate predictions of disease incidence patterns.',
-    approach: 'Developed SARIMA (Seasonal Autoregressive Integrated Moving Average) models using statsmodels. Conducted extensive exploratory data analysis to identify seasonal patterns and trends. Applied grid search for hyperparameter optimization and cross-validation for model selection.',
-    results: 'Achieved Mean Absolute Percentage Error (MAPE) below 15% for 12-week forecast horizon. The model successfully captures seasonal patterns and provides reliable predictions for public health planning.',
-    techStack: ['Python', 'statsmodels', 'SARIMA', 'Pandas', 'Time Series Analysis', 'Matplotlib', 'Seaborn'],
-    metrics: ['MAPE <15%', '12-Week Forecast', 'Seasonal Patterns', 'Statistical Modeling'],
-    githubUrl: 'https://github.com/GabrielSMurillo/malaria-forecasting',
+    id: 'malaria-epidemiology',
+    title: 'Epidemiological Modeling of Malaria in Mining Areas',
+    description: 'Developed a metapopulational mathematical model (based on Ross-McDonald) to determine the impact of migration, driven by illegal mining, on Malaria transmission on the Colombian Pacific coast.',
+    detailedDescription: `<p>Developed a metapopulational mathematical model (based on Ross-McDonald) to determine the impact of migration, driven by illegal mining, on <strong>Malaria</strong> transmission on the Colombian Pacific coast.</p>
+    <h4 class='text-xl font-semibold mt-4 mb-2 text-primary'>Process:</h4>
+    <ul class='list-disc list-inside space-y-2'>
+      <li>Formulation of a two-patch model (urban and rural/mining).</li>
+      <li>Implementation of differential equations to simulate infection dynamics.</li>
+      <li>Analysis of the impact of migration rates on disease spread.</li>
+      <li>Validation that higher migration rates to mining areas proportionally increase the number of infected individuals.</li>
+    </ul>`,
+    problem: 'Understanding how migration driven by illegal mining impacts malaria transmission in Colombian Pacific coastal regions.',
+    solution: 'Ross-McDonald based two-patch model using differential equations to simulate urban and rural/mining population dynamics.',
+    results: 'Validated migration impact on infection rates | Informed public health policy | Epidemiological insights',
+    techStack: ['Python', 'Mathematical Modeling', 'Epidemiology', 'Simulation'],
+    metrics: ['2-Patch Model', 'Differential Equations', 'Migration Analysis', 'Policy Impact'],
+    githubUrl: 'https://github.com/GabrielSMurillo/malaria-epidemiological-model',
+    reportUrl: '/docs/Malaria_Bajamar (4).pdf',
     imageUrl: '/img/malaria.webp',
-    category: 'data-analysis',
-    featured: true
-  },
-  {
-    id: 'spacex-landing',
-    title: 'SpaceX Falcon 9 Landing Success Prediction',
-    description: 'Classification model predicting successful rocket landings using XGBoost with comprehensive feature engineering.',
-    detailedDescription: 'A machine learning model that predicts the success of SpaceX Falcon 9 rocket landings based on launch parameters and historical data. The project demonstrates advanced feature engineering and ensemble modeling techniques.',
-    problem: 'Rocket reusability is critical for reducing space launch costs. Predicting landing success helps optimize launch parameters and improve recovery operations.',
-    approach: 'Performed extensive exploratory data analysis on SpaceX launch history. Engineered features including launch site characteristics, payload properties, and orbital parameters. Used XGBoost with hyperparameter tuning via cross-validation. Applied feature importance analysis and SHAP values for model interpretation.',
-    results: 'Achieved F1-Score of 0.88 with 90% precision on test set. The model identifies key factors influencing landing success and provides actionable insights for mission planning.',
-    techStack: ['XGBoost', 'scikit-learn', 'Feature Engineering', 'Pandas', 'EDA', 'SHAP', 'Python'],
-    metrics: ['F1-Score: 0.88', 'Precision: 90%', 'Feature Engineering', 'Model Interpretability'],
-    githubUrl: 'https://github.com/GabrielSMurillo/spacex-landing-prediction',
-    imageUrl: '/img/logo.webp',
-    category: 'data-analysis',
+    category: 'Healthcare',
     featured: true
   }
 ];

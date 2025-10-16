@@ -2,6 +2,9 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './global.css'
+import { ThemeProvider } from '@/contexts/ThemeContext'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -80,12 +83,19 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
     ],
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+    other: [
+      {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        url: '/favicon.svg',
+      },
     ],
   },
   manifest: '/site.webmanifest',
@@ -104,9 +114,8 @@ const jsonLd = {
   url: siteUrl,
   image: `${siteUrl}/profile.jpg`,
   sameAs: [
-    'https://github.com/gabrielmurillo',
-    'https://linkedin.com/in/gabrielmurillo',
-    'https://twitter.com/gabrielmurillo',
+    'https://github.com/GabrielSMurillo',
+    'https://www.linkedin.com/in/gabriel-santiago-murillo01/',
   ],
   worksFor: {
     '@type': 'Organization',
@@ -114,7 +123,7 @@ const jsonLd = {
   },
   alumniOf: {
     '@type': 'Organization',
-    name: 'Your University Name', // TODO: Replace with actual university
+    name: 'Universidad de los Andes',
   },
   knowsAbout: [
     'Data Science',
@@ -143,6 +152,25 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Theme script - must run before rendering to prevent flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  const savedTheme = localStorage.getItem('theme');
+                  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                  const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+                  if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
         {/* JSON-LD Structured Data for SEO */}
         <script
           type="application/ld+json"
@@ -153,9 +181,13 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className={inter.className}>
-        <div className="min-h-screen bg-background font-sans antialiased">
-          {children}
-        </div>
+        <ThemeProvider>
+          <div className="min-h-screen bg-background font-sans antialiased">
+            {children}
+          </div>
+        </ThemeProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

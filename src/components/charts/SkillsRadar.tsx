@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { usePerformanceDetection } from '@/hooks/usePerformanceDetection';
+import { useTheme } from '@/hooks';
 
 const radarData = {
-  labels: ['Data Science & ML', 'Programming', 'Healthcare Domain', 'Visualization', 'Cloud & DevOps'],
-  values: [90, 85, 95, 80, 75]
+  labels: ['Healthcare 🏥', 'Analytics 📊', 'ML & AI 🧠', 'Business 💼', 'Programming 🐍', 'Data Viz 📈', 'Research 🔬', 'Front End 🎨', 'Back End ⚙️', 'DevOps 🔧'],
+  values: [85, 97, 82, 80, 75, 90, 85, 45, 25, 30]
 };
 
 export function SkillsRadar() {
+  const { isDark } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isInView, setIsInView] = useState(false);
   const { shouldReduceMotion, animationQuality } = usePerformanceDetection();
@@ -58,7 +60,7 @@ export function SkillsRadar() {
 
     const centerX = size / 2;
     const centerY = size / 2;
-    const radius = size * 0.30;
+    const radius = size * 0.25;
 
     // Clear canvas
     ctx.clearRect(0, 0, size, size);
@@ -137,76 +139,45 @@ export function SkillsRadar() {
       ctx.stroke();
     });
 
-    // Draw labels
-    ctx.fillStyle = '#F3F4F6';
-    ctx.font = 'bold 14px system-ui, -apple-system, sans-serif';
+    // Draw labels with vibrant colors for light mode
+    const labelColors = isDark 
+      ? ['#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6', '#F3F4F6']
+      : ['#1E3A8A', '#059669', '#7C3AED', '#DC2626', '#0891B2', '#EA580C', '#4338CA', '#0F766E', '#1F2937', '#374151'];
+    
+    ctx.font = 'bold 12px system-ui, -apple-system, sans-serif';
     
     if (animationQuality !== 'low') {
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
-      ctx.shadowBlur = 3;
+      ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.5)' : 'rgba(255, 255, 255, 0.8)';
+      ctx.shadowBlur = isDark ? 3 : 4;
     }
     
     labels.forEach((label, index) => {
       const angle = (index * 2 * Math.PI) / labels.length - Math.PI / 2;
-      const labelDistance = radius + 50;
+      const labelDistance = radius + 60;
       const x = centerX + Math.cos(angle) * labelDistance;
       const y = centerY + Math.sin(angle) * labelDistance;
       
-      // Text alignment
-      if (x < centerX - 10) {
+      // Set color for this label
+      ctx.fillStyle = labelColors[index];
+      
+      // Text alignment based on position
+      if (x < centerX - 20) {
         ctx.textAlign = 'right';
-      } else if (x > centerX + 10) {
+      } else if (x > centerX + 20) {
         ctx.textAlign = 'left';
       } else {
         ctx.textAlign = 'center';
       }
       
-      if (y < centerY - 10) {
-        ctx.textBaseline = 'bottom';
-      } else if (y > centerY + 10) {
-        ctx.textBaseline = 'top';
-      } else {
-        ctx.textBaseline = 'middle';
-      }
-      
-      // Word wrap for long labels
-      const maxWidth = 120;
-      const words = label.split(' ');
-      let line = '';
-      let lineCount = 0;
-      const lineHeight = 18;
-      
-      for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + ' ';
-        const metrics = ctx.measureText(testLine);
-        
-        if (metrics.width > maxWidth && n > 0) {
-          const offsetY = y + (lineCount - 0.5) * lineHeight;
-          ctx.fillText(line, x, offsetY);
-          line = words[n] + ' ';
-          lineCount++;
-        } else {
-          line = testLine;
-        }
-      }
-      const offsetY = y + (lineCount - 0.5) * lineHeight;
-      ctx.fillText(line, x, offsetY);
-      
-      // Draw value percentage
-      ctx.font = 'bold 12px system-ui, -apple-system, sans-serif';
-      ctx.fillStyle = 'rgba(59, 130, 246, 1)';
-      const valueAngle = (index * 2 * Math.PI) / labels.length - Math.PI / 2;
-      const valueDistance = (values[index] / 100) * radius * 0.7;
-      const valueX = centerX + Math.cos(valueAngle) * valueDistance;
-      const valueY = centerY + Math.sin(valueAngle) * valueDistance;
-      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`${values[index]}%`, valueX, valueY);
+      
+      // Draw label (already includes emoji)
+      ctx.fillText(label, x, y);
     });
     
     ctx.shadowBlur = 0;
 
-  }, [isInView, animationQuality]);
+  }, [isInView, animationQuality, isDark]);
 
   return (
     <div className="flex justify-center items-center">

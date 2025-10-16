@@ -4,24 +4,25 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Light mode with high contrast */
+    --background: 0 0% 98%;
+    --foreground: 222.2 84% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 222.2 84% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 222.2 84% 12%;
     --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 84% 4.9%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222.2 84% 12%;
+    --muted: 210 40% 92%;
+    --muted-foreground: 215.4 20% 30%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222.2 84% 12%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214.3 31.8% 85%;
+    --input: 214.3 31.8% 85%;
     --ring: 221.2 83.2% 53.3%;
     --radius: 0.5rem;
   }
@@ -162,6 +163,33 @@
 .animate-pulse-glow {
   animation: pulse-glow 3.5s ease-in-out infinite;
   will-change: transform, box-shadow, opacity;
+}
+
+/* Light mode specific styles */
+.light-mode-gradient {
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 50%, #ecfeff 100%);
+}
+
+/* Light mode text shadows for better readability */
+:root {
+  --light-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --light-card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Enhanced contrast for light mode buttons */
+.light .blue-button-hover {
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.light .blue-button-hover:hover {
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+/* Light mode card styles */
+.light .card-elevated {
+  background: white;
+  box-shadow: var(--light-card-shadow);
+  border: 1px solid rgba(203, 213, 225, 0.5);
 }
 
 /* Mobile performance optimizations */

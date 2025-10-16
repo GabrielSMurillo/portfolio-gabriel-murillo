@@ -6,6 +6,8 @@ export interface PersonalInfo {
   location: string;
   email: string;
   phone: string;
+  whatsapp: string;
+  calendly: string;
   linkedin: string;
   github: string;
   website: string;
@@ -16,18 +18,20 @@ export interface PersonalInfo {
 export const personalInfo: PersonalInfo = {
   name: 'Gabriel Murillo',
   fullName: 'Gabriel Santiago Murillo Barragán',
-  title: 'Data Scientist & Machine Learning Engineer',
-  tagline: 'Biomedical Engineer turned Data Scientist',
+  title: 'Biomedical Engineer & Data Scientist',
+  tagline: 'I&apos;m the bridge between health and technology, applying data science and AI to create solutions with clinical impact',
   location: 'Bogotá, Colombia',
   email: 'santiagomurillob@gmail.com',
-  phone: '+57 314 379 2687',
-  linkedin: 'https://linkedin.com/in/gabriel-santiago-murillo01',
+  phone: '+573143792687',
+  whatsapp: 'https://wa.me/573143792687?text=Hi%20Gabriel!%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20data%20science%20opportunity.',
+  calendly: 'https://calendly.com/gabrielsmurillo/30min',
+  linkedin: 'https://www.linkedin.com/in/gabriel-santiago-murillo01/',
   github: 'https://github.com/GabrielSMurillo',
   website: 'https://gabrielsmurillo.github.io',
-  about: `From biomedical engineering to data science, I combine analytical thinking with domain expertise in healthcare and operations. My journey includes supervising operations at Teleperformance with data-driven KPIs, teaching Python and data analysis at FESNA, and building machine learning models with verifiable metrics.
+  about: `My career is not a collection of titles, but a deliberate trajectory. I began with **Biomedical Engineering** to understand the 'how' of biological systems. My curiosity led me to **Medicine**, seeking the 'why' and the human context.
 
-I'm passionate about using data to drive decisions and build systems that scale. My interdisciplinary background gives me a unique perspective on solving complex problems at the intersection of healthcare, technology, and business operations.`,
-  objective: 'Seeking Data Analyst, Data Scientist, or ML Engineer roles where I can apply my machine learning expertise and analytical skills to solve real-world problems and drive data-informed decision making.'
+Today, I've unified these perspectives in **data science**. My goal is to use AI to translate biological complexity into clarity, creating tools that empower human capability in the healthcare sector.`,
+  objective: 'Seeking Data Scientist, ML Engineer, or BI Analyst roles where I can apply my unique blend of healthcare domain expertise and technical skills to solve complex problems and drive data-informed decision making.'
 };
 
 export const socialLinks = [
@@ -47,9 +51,14 @@ export const socialLinks = [
     icon: '📧'
   },
   {
-    name: 'Phone',
-    url: `tel:${personalInfo.phone}`,
-    icon: '📱'
+    name: 'WhatsApp',
+    url: personalInfo.whatsapp,
+    icon: '💬'
+  },
+  {
+    name: 'Calendar',
+    url: personalInfo.calendly,
+    icon: '📅'
   }
 ];
 
@@ -57,5 +66,7 @@ export const navigationItems = [
   { name: 'About', href: '#about' },
   { name: 'Projects', href: '#projects' },
   { name: 'Skills', href: '#skills' },
-  { name: 'Experience', href: '#experience' }
+  { name: 'Timeline', href: '#timeline' },
+  { name: 'Awards', href: '#awards' },
+  { name: 'Contact', href: '#contact' }
 ];

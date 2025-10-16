@@ -11,7 +11,7 @@ export interface Project {
   githubUrl: string;
   demoUrl?: string;
   imageUrl: string;
-  category: 'ml' | 'data-analysis' | 'visualization' | 'deployment';
+  category: 'Healthcare' | 'Analytics' | 'ML/AI';
   featured: boolean;
   dateAdded?: string;
   tags?: string[];
