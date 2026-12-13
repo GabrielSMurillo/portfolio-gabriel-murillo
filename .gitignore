@@ -43,3 +43,6 @@ next-env.d.ts
 nul
 
 *.txt
+
+# Claude local config
+.claude/

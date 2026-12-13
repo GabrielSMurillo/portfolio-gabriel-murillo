@@ -1,3 +1,6 @@
+export const SITE_URL = 'https://portfolio-gabriel-murillo.vercel.app';
+export const CONTACT_EMAIL = 'santiagomurillob@gmail.com';
+
 export const NAVIGATION_ITEMS = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
@@ -6,33 +9,31 @@ export const NAVIGATION_ITEMS = [
 ] as const;
 
 export const PROJECT_CATEGORIES = [
-  { value: 'ml', label: 'Machine Learning' },
-  { value: 'data-analysis', label: 'Data Analysis' },
-  { value: 'visualization', label: 'Visualization' },
-  { value: 'deployment', label: 'Deployment' },
+  { value: 'Healthcare AI', label: 'Healthcare AI' },
+  { value: 'Epidemiological Modeling', label: 'Epidemiological Modeling' },
+  { value: 'Web & Systems', label: 'Web & Systems' },
 ] as const;
 
 export const SKILL_CATEGORIES = [
-  { value: 'programming', label: 'Programming' },
-  { value: 'ml', label: 'Machine Learning' },
-  { value: 'data', label: 'Data' },
-  { value: 'tools', label: 'Tools' },
-  { value: 'cloud', label: 'Cloud' },
+  { value: 'ai-agents', label: 'AI & Agentic Systems' },
+  { value: 'data-cloud', label: 'Data & Cloud (GCP)' },
+  { value: 'software-api', label: 'Software & API Engineering' },
+  { value: 'ml-clinical', label: 'Applied ML & Clinical Domain' },
 ] as const;
 
 export const PROJECT_TYPES = [
-  'Web Development',
-  'Machine Learning',
-  'Data Analysis',
-  'Mobile App',
-  'API Development',
-  'Other',
+  'US Remote Role (AI / Data / FDE)',
+  'Agent Production Readiness Sprint',
+  'GCP Data & Analytics Engineering',
+  'Healthcare AI Collaboration',
+  'General Inquiry',
 ] as const;
 
 export const SOCIAL_LINKS = {
-  github: 'https://github.com/gabrielmurillo',
-  linkedin: 'https://linkedin.com/in/gabrielmurillo',
-  twitter: 'https://twitter.com/gabrielmurillo',
+  github: 'https://github.com/GabrielSMurillo',
+  linkedin: 'https://www.linkedin.com/in/gabriel-santiago-murillo01/',
+  email: `mailto:${CONTACT_EMAIL}`,
+  portfolio: SITE_URL,
 } as const;
 
 export const CONTACT_FORM_ENDPOINTS = {

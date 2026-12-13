@@ -1,44 +1,46 @@
-import React from 'react'
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-import './global.css'
+import React from 'react';
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import './global.css';
+import { SITE_URL, SOCIAL_LINKS } from '@/utils/constants';
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'] });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Gabriel Murillo | Data Scientist & ML Engineer',
-    template: '%s | Gabriel Murillo'
+    default: 'Gabriel Murillo | AI & Data Engineer',
+    template: '%s | Gabriel Murillo',
   },
-  description: 'Biomedical Engineer turned Data Scientist specializing in healthcare analytics, predictive modeling, and AI solutions. 6+ years of experience transforming healthcare data into actionable insights. Available for remote work globally.',
+  description:
+    'AI & Data Engineer specializing in Production Agentic Systems (Google ADK, MCP), CI-gated Agent Evals, LLM FinOps, GCP data platforms, and HealthTech ML.',
   keywords: [
-    'Data Scientist',
-    'Machine Learning Engineer',
-    'Healthcare Analytics',
-    'Python Developer',
-    'AI Solutions',
-    'Predictive Modeling',
-    'Data Analysis',
-    'Deep Learning',
-    'Gabriel Murillo',
+    'AI Engineer',
+    'Data Engineer',
+    'Forward Deployed Engineer',
+    'Production Agentic Systems',
+    'Google ADK',
+    'Model Context Protocol',
+    'MCP',
+    'Agent Evals',
+    'LLM FinOps',
+    'GCP',
+    'BigQuery',
+    'Dataform',
+    'Cloud Run',
+    'Vertex AI',
+    'FastAPI',
+    'Python',
+    'Next.js',
+    'HealthTech AI',
     'Biomedical Engineering',
-    'Healthcare AI',
-    'TensorFlow',
-    'PyTorch',
-    'SQL',
-    'Data Engineering',
-    'Business Intelligence',
-    'Statistical Analysis',
-    'Cloud Computing',
-    'Remote Data Scientist',
-    'LATAM Tech'
+    'Gabriel Murillo',
   ],
   authors: [{ name: 'Gabriel Santiago Murillo Barragán' }],
-  creator: 'Gabriel Murillo',
-  publisher: 'Gabriel Murillo',
+  creator: 'Gabriel Santiago Murillo Barragán',
+  publisher: 'Gabriel Santiago Murillo Barragán',
   formatDetection: {
     email: false,
     address: false,
@@ -48,24 +50,25 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    siteName: 'Gabriel Murillo Portfolio',
-    title: 'Gabriel Murillo | Data Scientist & ML Engineer',
-    description: 'Biomedical Engineer turned Data Scientist specializing in healthcare analytics, predictive modeling, and AI solutions. 6+ years of experience.',
+    siteName: 'Gabriel Murillo — AI & Data Engineer',
+    title: 'Gabriel Murillo | AI & Data Engineer',
+    description:
+      'Production Agentic Systems (Google ADK, MCP), GCP Data Engineering, and HealthTech ML. Based in Bogotá (UTC-5), English C1, US remote ready.',
     images: [
       {
-        url: `${siteUrl}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: 'Gabriel Murillo - Data Scientist Portfolio',
+        url: `${siteUrl}/web-app-manifest-512x512.png`,
+        width: 512,
+        height: 512,
+        alt: 'Gabriel Murillo — AI & Data Engineer Portfolio',
       },
     ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Gabriel Murillo | Data Scientist & ML Engineer',
-    description: 'Biomedical Engineer turned Data Scientist specializing in healthcare analytics and AI solutions.',
-    images: [`${siteUrl}/og-image.jpg`],
-    creator: '@gabrielmurillo',
+    card: 'summary',
+    title: 'Gabriel Murillo | AI & Data Engineer',
+    description:
+      'Production Agentic Systems (Google ADK, MCP), GCP Data Engineering, and HealthTech ML.',
+    images: [`${siteUrl}/web-app-manifest-512x512.png`],
   },
   robots: {
     index: true,
@@ -81,8 +84,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
     ],
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
@@ -99,38 +102,41 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Gabriel Santiago Murillo Barragán',
-  jobTitle: 'Data Scientist & Machine Learning Engineer',
-  description: 'Biomedical Engineer turned Data Scientist specializing in healthcare analytics, predictive modeling, and AI solutions.',
+  jobTitle: 'AI & Data Engineer',
+  description:
+    'AI & Data Engineer specializing in Production Agentic Systems (Google ADK, MCP), GCP data platforms, and HealthTech machine learning.',
   url: siteUrl,
-  image: `${siteUrl}/profile.jpg`,
-  sameAs: [
-    'https://github.com/gabrielmurillo',
-    'https://linkedin.com/in/gabrielmurillo',
-    'https://twitter.com/gabrielmurillo',
-  ],
+  image: `${siteUrl}/img/profile_photo_new.webp`,
+  sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
   worksFor: {
     '@type': 'Organization',
-    name: 'Independent Data Scientist',
+    name: 'Tech & Analytics Company',
   },
   alumniOf: {
-    '@type': 'Organization',
-    name: 'Your University Name', // TODO: Replace with actual university
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidad de los Andes',
   },
   knowsAbout: [
-    'Data Science',
-    'Machine Learning',
-    'Healthcare Analytics',
-    'Python Programming',
-    'Deep Learning',
-    'Artificial Intelligence',
-    'Statistical Analysis',
-    'Data Engineering',
+    'Production Agentic Systems',
+    'Google ADK',
+    'Model Context Protocol (MCP)',
+    'Agent Evals',
+    'LLM FinOps',
+    'Google Cloud Platform',
+    'BigQuery',
+    'Dataform',
+    'Cloud Run',
+    'Vertex AI',
+    'Python',
+    'FastAPI',
+    'TypeScript',
+    'PyTorch',
+    'TensorFlow',
     'Biomedical Engineering',
-    'Predictive Modeling',
-    'Business Intelligence',
   ],
   address: {
     '@type': 'PostalAddress',
+    addressLocality: 'Bogotá',
     addressCountry: 'CO',
   },
 };
@@ -138,7 +144,7 @@ const jsonLd = {
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -158,5 +164,5 @@ export default function RootLayout({
         </div>
       </body>
     </html>
-  )
+  );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { SITE_URL, SOCIAL_LINKS } from '@/utils/constants';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gabrielmurillo.dev';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
 
 /**
  * Generate metadata for pages with SEO optimization
@@ -25,45 +26,48 @@ export function generateMetadata({
     description,
     keywords: keywords?.join(', '),
     authors: [{ name: 'Gabriel Santiago Murillo Barragán' }],
-    creator: 'Gabriel Murillo',
-    publisher: 'Gabriel Murillo',
+    creator: 'Gabriel Santiago Murillo Barragán',
+    publisher: 'Gabriel Santiago Murillo Barragán',
     openGraph: {
       type,
       locale: 'en_US',
       url: siteUrl,
-      siteName: 'Gabriel Murillo Portfolio',
+      siteName: 'Gabriel Murillo — AI & Data Engineer',
       title,
       description,
-      images: image ? [
-        {
-          url: `${siteUrl}${image}`,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ] : [],
+      images: image
+        ? [
+            {
+              url: `${siteUrl}${image}`,
+              width: 512,
+              height: 512,
+              alt: title,
+            },
+          ]
+        : [],
     },
     twitter: {
-      card: 'summary_large_image',
+      card: 'summary',
       title,
       description,
       images: image ? [`${siteUrl}${image}`] : [],
-      creator: '@gabrielmurillo',
     },
-    robots: noIndex ? {
-      index: false,
-      follow: false,
-    } : {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: noIndex
+      ? {
+          index: false,
+          follow: false,
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-video-preview': -1,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+          },
+        },
   };
 
   return metadata;
@@ -77,30 +81,36 @@ export function generatePersonSchema() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Gabriel Santiago Murillo Barragán',
-    jobTitle: 'Data Scientist & Machine Learning Engineer',
-    description: 'Biomedical Engineer turned Data Scientist specializing in healthcare analytics, predictive modeling, and AI solutions.',
+    jobTitle: 'AI & Data Engineer',
+    description:
+      'AI & Data Engineer specializing in Production Agentic Systems (Google ADK, MCP), GCP data platforms, and HealthTech ML.',
     url: siteUrl,
-    image: `${siteUrl}/profile.jpg`,
-    sameAs: [
-      'https://github.com/gabrielmurillo',
-      'https://linkedin.com/in/gabrielmurillo',
-      'https://twitter.com/gabrielmurillo',
-    ],
+    image: `${siteUrl}/img/profile_photo_new.webp`,
+    sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
     worksFor: {
       '@type': 'Organization',
-      name: 'Independent Data Scientist',
+      name: 'Tech & Analytics Company',
+    },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Universidad de los Andes',
     },
     knowsAbout: [
-      'Data Science',
-      'Machine Learning',
-      'Healthcare Analytics',
-      'Python Programming',
-      'Deep Learning',
-      'Artificial Intelligence',
-      'Statistical Analysis',
-      'Data Engineering',
+      'Production Agentic Systems',
+      'Google ADK',
+      'Model Context Protocol (MCP)',
+      'Agent Evals',
+      'LLM FinOps',
+      'BigQuery',
+      'Dataform',
+      'Cloud Run',
+      'Vertex AI',
+      'Python',
+      'FastAPI',
+      'TypeScript',
+      'PyTorch',
+      'TensorFlow',
       'Biomedical Engineering',
-      'Predictive Modeling',
     ],
   };
 }
@@ -128,8 +138,8 @@ export function generateWebsiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Gabriel Murillo Portfolio',
-    description: 'Data Scientist & ML Engineer Portfolio',
+    name: 'Gabriel Murillo — AI & Data Engineer',
+    description: 'AI & Data Engineer Portfolio (Production Agentic Systems · GCP · HealthTech)',
     url: siteUrl,
     author: {
       '@type': 'Person',
