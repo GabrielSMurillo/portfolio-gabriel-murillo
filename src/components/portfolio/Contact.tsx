@@ -4,32 +4,24 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Button } from '../ui/button';
-import { 
-  Mail, 
-  Phone, 
-  Calendar, 
-  Send, 
-  Github, 
+import {
+  Mail,
+  Send,
+  Github,
   Linkedin,
   CheckCircle,
   Clock,
   Globe,
-  Download
 } from 'lucide-react';
-
-interface ContactForm {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
+import { CONTACT_EMAIL, PROJECT_TYPES, SOCIAL_LINKS } from '@/utils/constants';
+import type { ContactForm } from '@/types';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState<ContactForm>({
     name: '',
     email: '',
-    subject: '',
-    message: ''
+    projectType: PROJECT_TYPES[0],
+    message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -53,22 +45,29 @@ export const Contact: React.FC = () => {
 
       if (response.ok) {
         setIsSubmitted(true);
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({
+          name: '',
+          email: '',
+          projectType: PROJECT_TYPES[0],
+          message: '',
+        });
       } else {
         setError(data.error || 'Failed to send message. Please try again.');
       }
-    } catch (error) {
-      console.error('Error submitting form:', error);
+    } catch (submitError) {
+      console.error('Error submitting form:', submitError);
       setError('Network error. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -76,40 +75,51 @@ export const Contact: React.FC = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'gabriel@murillo.dev',
-      href: 'mailto:gabriel@murillo.dev',
-      color: 'from-blue-500 to-cyan-500'
+      value: CONTACT_EMAIL,
+      href: SOCIAL_LINKS.email,
+      external: false,
+      color: 'from-blue-500 to-cyan-500',
     },
     {
-      icon: Phone,
-      label: 'Phone',
-      value: '+57 300 123 4567',
-      href: 'tel:+573001234567',
-      color: 'from-green-500 to-emerald-500'
+      icon: Linkedin,
+      label: 'LinkedIn',
+      value: 'linkedin.com/in/gabriel-santiago-murillo01',
+      href: SOCIAL_LINKS.linkedin,
+      external: true,
+      color: 'from-sky-500 to-indigo-600',
     },
     {
-      icon: Calendar,
-      label: 'Schedule Meeting',
-      value: 'Book a consultation',
-      href: 'https://calendly.com/gabrielmurillo',
-      color: 'from-purple-500 to-pink-500'
-    }
+      icon: Github,
+      label: 'GitHub',
+      value: 'github.com/GabrielSMurillo',
+      href: SOCIAL_LINKS.github,
+      external: true,
+      color: 'from-slate-600 to-slate-800',
+    },
   ];
 
   const socialLinks = [
     {
       icon: Github,
       label: 'GitHub',
-      href: 'https://github.com/gabrielmurillo',
-      color: 'hover:text-gray-600'
+      href: SOCIAL_LINKS.github,
+      color: 'hover:text-gray-600',
     },
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      href: 'https://linkedin.com/in/gabrielmurillo',
-      color: 'hover:text-blue-600'
-    }
+      href: SOCIAL_LINKS.linkedin,
+      color: 'hover:text-blue-600',
+    },
+    {
+      icon: Mail,
+      label: 'Email',
+      href: SOCIAL_LINKS.email,
+      color: 'hover:text-emerald-600',
+    },
   ];
+
+  const currentYear = new Date().getFullYear();
 
   return (
     <section id="contact" className="py-20 bg-gradient-to-b from-muted/20 to-background">
@@ -124,7 +134,7 @@ export const Contact: React.FC = () => {
         >
           <h2 className="text-4xl font-bold mb-4">Get In Touch</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Let&apos;s discuss how data science can transform your healthcare operations
+            Let&apos;s connect on US remote AI / Data Engineering roles or Agent Production Readiness sprints
           </p>
         </motion.div>
 
@@ -150,7 +160,7 @@ export const Contact: React.FC = () => {
                     <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
                     <h3 className="text-xl font-semibold mb-2">Message Sent!</h3>
                     <p className="text-muted-foreground mb-4">
-                      Thank you for your message. I&apos;ll get back to you within 24 hours.
+                      Thank you for reaching out. I&apos;ll respond shortly.
                     </p>
                     <Button onClick={() => setIsSubmitted(false)} variant="outline">
                       Send Another Message
@@ -169,7 +179,9 @@ export const Contact: React.FC = () => {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base"
+                        minLength={2}
+                        maxLength={50}
+                        className="w-full px-4 py-3 border rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-transparent text-base"
                         placeholder="Your Name"
                         aria-required="true"
                       />
@@ -186,28 +198,29 @@ export const Contact: React.FC = () => {
                         value={formData.email}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base"
-                        placeholder="your.email@example.com"
+                        className="w-full px-4 py-3 border rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-transparent text-base"
+                        placeholder="your.email@company.com"
                         aria-required="true"
-                        aria-describedby="email-help"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="subject" className="block text-sm font-medium mb-2">
-                        Subject
+                      <label htmlFor="projectType" className="block text-sm font-medium mb-2">
+                        Inquiry Type
                       </label>
-                      <input
-                        type="text"
-                        id="subject"
-                        name="subject"
-                        value={formData.subject}
+                      <select
+                        id="projectType"
+                        name="projectType"
+                        value={formData.projectType}
                         onChange={handleInputChange}
-                        required
-                        className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-base"
-                        placeholder="Job Opportunity, Collaboration, etc."
-                        aria-required="true"
-                      />
+                        className="w-full px-4 py-3 border rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-transparent text-base"
+                      >
+                        {PROJECT_TYPES.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
                     </div>
 
                     <div>
@@ -220,16 +233,17 @@ export const Contact: React.FC = () => {
                         value={formData.message}
                         onChange={handleInputChange}
                         required
+                        minLength={10}
+                        maxLength={1000}
                         rows={4}
-                        className="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none text-base"
-                        placeholder="Tell me about your project or just say hello!"
+                        className="w-full px-4 py-3 border rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-transparent resize-none text-base"
+                        placeholder="Share details about your role, team, or agentic engineering project..."
                         aria-required="true"
-                        aria-describedby="message-help"
                       />
                     </div>
 
                     {error && (
-                      <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
+                      <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-lg text-red-600 dark:text-red-400 text-sm">
                         {error}
                       </div>
                     )}
@@ -278,16 +292,22 @@ export const Contact: React.FC = () => {
                   >
                     <a
                       href={method.href}
+                      target={method.external ? '_blank' : undefined}
+                      rel={method.external ? 'noopener noreferrer' : undefined}
                       className="block p-4 border rounded-lg hover:shadow-lg transition-all duration-300 group"
                       aria-label={`Contact via ${method.label}: ${method.value}`}
                     >
                       <div className="flex items-center gap-4">
-                        <div className={`w-12 h-12 bg-gradient-to-br ${method.color} rounded-lg flex items-center justify-center`}>
+                        <div
+                          className={`w-12 h-12 bg-gradient-to-br ${method.color} rounded-lg flex items-center justify-center`}
+                        >
                           <method.icon className="w-6 h-6 text-white" />
                         </div>
-                        <div className="flex-1">
+                        <div className="flex-1 min-w-0">
                           <div className="font-medium">{method.label}</div>
-                          <div className="text-sm text-muted-foreground">{method.value}</div>
+                          <div className="text-sm text-muted-foreground truncate">
+                            {method.value}
+                          </div>
                         </div>
                         <div className="text-muted-foreground group-hover:text-primary transition-colors">
                           →
@@ -299,24 +319,24 @@ export const Contact: React.FC = () => {
               </div>
             </div>
 
-            {/* Response Time */}
+            {/* Availability */}
             <Card className="p-6 bg-gradient-to-r from-primary/5 to-secondary/5 border-primary/20">
-              <CardContent className="p-0">
-                <div className="flex items-center gap-4 mb-4">
-                  <Clock className="w-8 h-8 text-primary" />
+              <CardContent className="p-0 space-y-4">
+                <div className="flex items-center gap-4">
+                  <Clock className="w-8 h-8 text-primary shrink-0" />
                   <div>
-                    <h4 className="font-semibold">24h Response Time</h4>
+                    <h4 className="font-semibold">Bogotá, Colombia · UTC-5</h4>
                     <p className="text-sm text-muted-foreground">
-                      I typically respond within 24 hours
+                      Direct time zone overlap with US Eastern &amp; Central teams
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <Globe className="w-8 h-8 text-primary" />
+                  <Globe className="w-8 h-8 text-primary shrink-0" />
                   <div>
-                    <h4 className="font-semibold">100% Remote Ready</h4>
+                    <h4 className="font-semibold">English C1 · US Remote Ready</h4>
                     <p className="text-sm text-muted-foreground">
-                      Available for remote work globally
+                      Available for full-time US remote roles and Agent Production Readiness sprints
                     </p>
                   </div>
                 </div>
@@ -325,7 +345,7 @@ export const Contact: React.FC = () => {
 
             {/* Social Links */}
             <div>
-              <h3 className="text-xl font-semibold mb-6">Follow Me</h3>
+              <h3 className="text-xl font-semibold mb-6">Profiles</h3>
               <div className="flex gap-4">
                 {socialLinks.map((social) => (
                   <Button
@@ -335,32 +355,18 @@ export const Contact: React.FC = () => {
                     asChild
                     className={social.color}
                   >
-                    <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Follow on ${social.label}`}>
+                    <a
+                      href={social.href}
+                      target={social.href.startsWith('http') ? '_blank' : undefined}
+                      rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      aria-label={social.label}
+                    >
                       <social.icon className="w-5 h-5" />
                     </a>
                   </Button>
                 ))}
               </div>
             </div>
-
-            {/* CV Download */}
-            <Card className="p-6">
-              <CardContent className="p-0">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h4 className="font-semibold mb-1">Download Full CV</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Complete resume with projects and experience
-                    </p>
-                  </div>
-                  <Button variant="outline" asChild>
-                    <a href="/docs/cv-gabriel-murillo.pdf" download aria-label="Download Gabriel Murillo's CV">
-                      <Download className="w-4 h-4" />
-                    </a>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
           </motion.div>
         </div>
 
@@ -376,7 +382,7 @@ export const Contact: React.FC = () => {
             Gabriel Santiago Murillo Barragán
           </p>
           <p className="text-sm text-muted-foreground">
-            © 2024 Gabriel Murillo. All rights reserved.
+            © {currentYear} Gabriel Santiago Murillo Barragán. All rights reserved.
           </p>
         </motion.div>
       </div>

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Moon, Sun, Menu, X, Download, Mail, Github, Linkedin } from 'lucide-react';
+import { Moon, Sun, Menu, X, Mail, Github, Linkedin } from 'lucide-react';
 import { useTheme, useScroll, useSmoothScroll, usePerformanceMonitoring } from '@/hooks';
 import { NAVIGATION_ITEMS, SOCIAL_LINKS } from '@/utils';
 
@@ -80,9 +80,14 @@ const Header: React.FC = React.memo(() => {
                 className="border-cyan-500/50 text-cyan-400 hover:border-cyan-400 hover:bg-cyan-500/10 hover:text-cyan-300 transition-all duration-300 shadow-sm hover:shadow-cyan-500/20"
                 asChild
               >
-                <a href="/docs/cv-gabriel-murillo.pdf" download aria-label="Download Gabriel Murillo&apos;s CV">
-                  <Download className="h-3.5 w-3.5 mr-2" />
-                  CV
+                <a
+                  href={SOCIAL_LINKS.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Gabriel Murillo on GitHub"
+                >
+                  <Github className="h-3.5 w-3.5 mr-2" />
+                  GitHub
                 </a>
               </Button>
               <Button
@@ -139,9 +144,14 @@ const Header: React.FC = React.memo(() => {
                     className="border-cyan-500/50 text-cyan-400 hover:border-cyan-400 hover:bg-cyan-500/10 hover:text-cyan-300 transition-all duration-300 shadow-sm hover:shadow-cyan-500/20"
                     asChild
                   >
-                    <a href="/docs/cv-gabriel-murillo.pdf" download aria-label="Download Gabriel Murillo&apos;s CV">
-                      <Download className="h-4 w-4 mr-2" />
-                      Download CV
+                    <a
+                      href={SOCIAL_LINKS.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Gabriel Murillo on GitHub"
+                    >
+                      <Github className="h-4 w-4 mr-2" />
+                      GitHub Profile
                     </a>
                   </Button>
                   <Button
@@ -149,7 +159,12 @@ const Header: React.FC = React.memo(() => {
                     className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold shadow-lg shadow-green-500/25 animate-pulse-glow relative w-full"
                     asChild
                   >
-                    <a href="#contact" aria-label="Contact Gabriel Murillo" className="flex items-center justify-center">
+                    <a
+                      href="#contact"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      aria-label="Contact Gabriel Murillo"
+                      className="flex items-center justify-center"
+                    >
                       <Mail className="h-4 w-4 mr-2 relative z-10" />
                       <span className="relative z-10">Contact Me</span>
                     </a>
@@ -157,16 +172,31 @@ const Header: React.FC = React.memo(() => {
                 </div>
 
                 <div className="flex gap-4 pt-4 border-t">
-                  <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={toggleTheme}
+                    aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+                  >
                     {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
                   </Button>
                   <Button variant="ghost" size="icon" asChild>
-                    <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+                    <a
+                      href={SOCIAL_LINKS.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub Profile"
+                    >
                       <Github className="h-5 w-5" />
                     </a>
                   </Button>
                   <Button variant="ghost" size="icon" asChild>
-                    <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                    <a
+                      href={SOCIAL_LINKS.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn Profile"
+                    >
                       <Linkedin className="h-5 w-5" />
                     </a>
                   </Button>

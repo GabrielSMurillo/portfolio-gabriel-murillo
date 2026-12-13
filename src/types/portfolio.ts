@@ -1,3 +1,8 @@
+export type ProjectCategory =
+  | 'Healthcare AI'
+  | 'Epidemiological Modeling'
+  | 'Web & Systems';
+
 export interface Project {
   id: string;
   title: string;
@@ -11,7 +16,7 @@ export interface Project {
   githubUrl: string;
   demoUrl?: string;
   imageUrl: string;
-  category: 'ml' | 'data-analysis' | 'visualization' | 'deployment';
+  category: ProjectCategory;
   featured: boolean;
   dateAdded?: string;
   tags?: string[];
@@ -19,9 +24,23 @@ export interface Project {
 
 export interface Skill {
   name: string;
-  level: number; // 1-5
-  category: 'programming' | 'ml' | 'data' | 'tools' | 'cloud';
-  icon?: string;
+  category: 'ai-agents' | 'data-cloud' | 'software-api' | 'ml-clinical';
+  description?: string;
+}
+
+export interface SkillBlock {
+  id: 'ai-agents' | 'data-cloud' | 'software-api' | 'ml-clinical';
+  title: string;
+  subtitle: string;
+  badge: string;
+  color: string;
+  skills: string[];
+}
+
+export interface ProfileHighlight {
+  value: string;
+  label: string;
+  detail: string;
 }
 
 export interface Experience {
@@ -31,22 +50,24 @@ export interface Experience {
   location: string;
   startDate: string;
   endDate?: string;
-  description: string;
-  achievements: string[];
+  current?: boolean;
+  description: string[];
   technologies: string[];
+  type: 'work' | 'education';
 }
 
 export interface PersonalInfo {
   name: string;
+  fullName: string;
   title: string;
   description: string;
   email: string;
-  phone?: string;
   location: string;
-  website?: string;
-  linkedin?: string;
-  github?: string;
-  twitter?: string;
+  timezone: string;
+  englishLevel: string;
+  website: string;
+  linkedin: string;
+  github: string;
 }
 
 export interface ContactForm {
@@ -56,7 +77,7 @@ export interface ContactForm {
   projectType?: string;
 }
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   success: boolean;
   data?: T;
   error?: string;
