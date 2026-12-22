@@ -1,46 +1,19 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 import { ExternalLink, Github, Filter, ChevronRight, Sparkles } from 'lucide-react';
 import Image from 'next/image';
-import { projects as staticProjects } from '@/data/projects';
+import { projects } from '@/data/projects';
 import { SOCIAL_LINKS } from '@/utils/constants';
 
-interface ProjectItem {
-  id: string;
-  title: string;
-  description: string;
-  category: string;
-  image: string;
-  technologies: string[];
-  metrics: string[];
-  impact: string;
-  link: string;
-  demoUrl?: string;
-  featured: boolean;
-}
-
-const initialProjects: ProjectItem[] = staticProjects.map((project) => ({
-  id: project.id,
-  title: project.title,
-  description: project.description,
-  category: project.category,
-  image: project.imageUrl,
-  technologies: project.techStack,
-  metrics: project.metrics,
-  impact: project.metrics[0],
-  link: project.githubUrl,
-  demoUrl: project.demoUrl,
-  featured: project.featured,
-}));
+const FLAGSHIP_ID = 'clinical-trial-evidence-agent';
 
 export const Projects: React.FC = () => {
-  const [projects, setProjects] = useState<ProjectItem[]>(initialProjects);
-  const [filteredProjects, setFilteredProjects] = useState<ProjectItem[]>(initialProjects);
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const categories = [
@@ -52,31 +25,10 @@ export const Projects: React.FC = () => {
     'Web & Systems',
   ];
 
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        const response = await fetch('/api/projects');
-        if (!response.ok) return;
-        const data = await response.json();
-        if (Array.isArray(data.projects) && data.projects.length > 0) {
-          setProjects(data.projects);
-          setFilteredProjects(data.projects);
-        }
-      } catch (error) {
-        console.error('Error fetching projects:', error);
-      }
-    };
-
-    fetchProjects();
-  }, []);
-
-  useEffect(() => {
-    if (selectedCategory === 'All') {
-      setFilteredProjects(projects);
-    } else {
-      setFilteredProjects(projects.filter((project) => project.category === selectedCategory));
-    }
-  }, [selectedCategory, projects]);
+  // The flagship already has its own banner above the grid.
+  const filteredProjects = projects.filter((project) =>
+    selectedCategory === 'All' ? project.id !== FLAGSHIP_ID : project.category === selectedCategory
+  );
 
   return (
     <section id="projects" className="py-20 bg-muted/20">
@@ -119,9 +71,9 @@ export const Projects: React.FC = () => {
                   Clinical Trial Eligibility &amp; Evidence Triage Agent
                 </h3>
                 <p className="text-sm text-muted-foreground max-w-3xl">
-                  Production multi-agent system built with Google ADK 2.x, MCP SDK 2.x, FastAPI, Next.js 15,
-                  deployed live on Vercel + GCP Cloud Run — featuring CI-gated Agent Evals in GitHub Actions, LLM FinOps routing and
-                  cost caps, and RBAC/PHI/prompt-injection guardrails over public and synthetic data.
+                  Matches synthetic patients to recruiting trials and cites PubMed evidence. Rules decide
+                  eligibility, the model explains it, and any answer that cites a source it did not retrieve
+                  is discarded.
                 </p>
               </div>
               <div className="flex flex-col items-start md:items-end gap-3 shrink-0">
@@ -136,6 +88,9 @@ export const Projects: React.FC = () => {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button size="sm" asChild>
+                    <Link href="/projects/clinical-trial-evidence-agent">Read Case Study</Link>
+                  </Button>
+                  <Button size="sm" variant="secondary" asChild>
                     <a
                       href="https://clinical-trial-evidence-agent.vercel.app"
                       target="_blank"
@@ -203,9 +158,9 @@ export const Projects: React.FC = () => {
                       {project.category}
                     </Badge>
                   </div>
-                  {project.image && (
+                  {project.imageUrl && (
                     <Image
-                      src={project.image}
+                      src={project.imageUrl}
                       alt={project.title}
                       fill
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -225,7 +180,7 @@ export const Projects: React.FC = () => {
 
                     {/* Technologies */}
                     <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.map((tech) => (
+                      {project.techStack.map((tech) => (
                         <Badge key={tech} variant="outline" className="text-xs">
                           {tech}
                         </Badge>
@@ -234,10 +189,7 @@ export const Projects: React.FC = () => {
 
                     {/* Verified Metrics */}
                     <div className="space-y-1.5">
-                      {(project.metrics && project.metrics.length > 0
-                        ? project.metrics
-                        : [project.impact]
-                      ).map((metric) => (
+                      {project.metrics.map((metric) => (
                         <div key={metric} className="flex items-center gap-2 text-sm">
                           <div className="w-2 h-2 bg-green-500 rounded-full shrink-0" />
                           <span className="text-green-600 dark:text-green-400 font-medium">
@@ -251,12 +203,17 @@ export const Projects: React.FC = () => {
                   {/* Action Buttons */}
                   <div className="flex flex-wrap gap-2 pt-2">
                     <Button variant="outline" size="sm" className="flex-1 group" asChild>
-                      <a href={project.link} target="_blank" rel="noopener noreferrer">
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                         <Github className="w-4 h-4 mr-2" />
                         View on GitHub
                         <ChevronRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
                       </a>
                     </Button>
+                    {project.caseStudyUrl && (
+                      <Button size="sm" asChild>
+                        <Link href={project.caseStudyUrl}>Case Study</Link>
+                      </Button>
+                    )}
                     {project.demoUrl && (
                       <Button size="sm" variant="secondary" asChild>
                         <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">

@@ -4,27 +4,17 @@ import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Button } from '../ui/button';
-import { ArrowDown, MapPin, Globe, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowRight, ExternalLink, MapPin, Globe, Github, Linkedin, Mail } from 'lucide-react';
 import {
   FloatingParticles,
   TwinklingStars,
   EnergyWaves,
 } from '../animations';
-import Typewriter from '../animations/Typewriter';
+import Link from 'next/link';
 import { MagneticButton } from '../animations/MagneticEffects';
 import { SOCIAL_LINKS } from '@/utils/constants';
 
 export const Hero: React.FC = React.memo(() => {
-  const roleTexts = React.useMemo(
-    () => [
-      'Production Agentic Systems',
-      'GCP Data Platforms',
-      'Forward Deployed AI',
-      'HealthTech Engineering',
-    ],
-    []
-  );
-
   return (
     <EnergyWaves>
       <section className="min-h-screen pt-24 pb-16 flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
@@ -68,19 +58,15 @@ export const Hero: React.FC = React.memo(() => {
                 <span className="text-white">Engineer</span>
               </motion.h1>
 
-              {/* Animated Text with Optimized Typewriter */}
+              {/* Value proposition */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
                 className="mb-8"
               >
-                <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-emerald-400">
-                  <Typewriter
-                    texts={roleTexts}
-                    delayBetweenTexts={3000}
-                    className="inline-block"
-                  />
+                <h2 className="text-2xl md:text-4xl font-bold text-emerald-400">
+                  LLM agents that hold up in production
                 </h2>
               </motion.div>
 
@@ -91,8 +77,8 @@ export const Hero: React.FC = React.memo(() => {
                 transition={{ delay: 0.4 }}
                 className="text-lg md:text-xl text-gray-300 mb-6 max-w-3xl leading-relaxed"
               >
-                Building production multi-agent systems (Google ADK, MCP), CI-evaluated LLM workflows,
-                and GCP data pipelines — combining Biomedical Engineering and clinical training from Universidad de los Andes.
+                I build multi-agent systems, the evals and guardrails that keep them honest, and the GCP data
+                pipelines underneath. Biomedical engineer with 3 years of medical school.
               </motion.p>
 
               {/* Badge with Location and Availability */}
@@ -166,10 +152,10 @@ export const Hero: React.FC = React.memo(() => {
                     className="bg-blue-600 hover:bg-blue-700 text-white px-8 group blue-button-hover relative transition-all duration-300 hover:scale-105 hover:shadow-blue-500/25 hover:shadow-xl"
                     asChild
                   >
-                    <a href="#projects" aria-label="View my portfolio projects">
-                      View My Work
-                      <ArrowDown className="ml-2 h-4 w-4 transition-transform group-hover:translate-y-1" />
-                    </a>
+                    <Link href="/projects/clinical-trial-evidence-agent">
+                      Read the Case Study
+                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
                   </Button>
                 </MagneticButton>
 
@@ -180,9 +166,13 @@ export const Hero: React.FC = React.memo(() => {
                     className="border-cyan-500/50 text-cyan-400 hover:border-cyan-400 hover:bg-cyan-500/10 hover:text-cyan-300 px-8 transition-all duration-300 shadow-sm hover:shadow-cyan-500/20"
                     asChild
                   >
-                    <a href="#contact" aria-label="Get in touch with Gabriel Murillo">
-                      <Mail className="mr-2 h-4 w-4" />
-                      Get in Touch
+                    <a
+                      href="https://clinical-trial-evidence-agent.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Try the Live Demo
+                      <ExternalLink className="ml-2 h-4 w-4" />
                     </a>
                   </Button>
                 </MagneticButton>
@@ -285,47 +275,10 @@ export const Hero: React.FC = React.memo(() => {
                     className="object-cover object-top"
                   />
                 </div>
-
-                {/* Floating Badge - AI */}
-                <motion.div
-                  animate={{ y: [-10, 10, -10] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                  className="absolute -top-4 -right-4 w-14 h-14 bg-blue-600 rounded-xl flex items-center justify-center shadow-xl"
-                >
-                  <span className="text-2xl">🤖</span>
-                </motion.div>
-
-                {/* Floating Badge - Data */}
-                <motion.div
-                  animate={{ y: [10, -10, 10] }}
-                  transition={{ duration: 3, repeat: Infinity, delay: 1 }}
-                  className="absolute -bottom-4 -left-4 w-14 h-14 bg-cyan-600 rounded-xl flex items-center justify-center shadow-xl"
-                >
-                  <span className="text-2xl">☁️</span>
-                </motion.div>
               </div>
             </motion.div>
           </div>
         </div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="flex flex-col items-center gap-2"
-          >
-            <span className="text-xs text-gray-500">explore_systems()</span>
-            <div className="w-6 h-10 border-2 border-gray-700 rounded-full flex justify-center p-1">
-              <div className="w-1 h-3 bg-blue-500 rounded-full" />
-            </div>
-          </motion.div>
-        </motion.div>
       </section>
     </EnergyWaves>
   );

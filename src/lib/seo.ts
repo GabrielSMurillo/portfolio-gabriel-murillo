@@ -87,14 +87,10 @@ export function generatePersonSchema() {
     url: siteUrl,
     image: `${siteUrl}/img/profile_photo_new.webp`,
     sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Tech & Analytics Company',
-    },
-    alumniOf: {
-      '@type': 'CollegeOrUniversity',
-      name: 'Universidad de los Andes',
-    },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Universidad de los Andes' },
+      { '@type': 'CollegeOrUniversity', name: 'Universidad Nacional de Colombia' },
+    ],
     knowsAbout: [
       'Production Agentic Systems',
       'Google ADK',

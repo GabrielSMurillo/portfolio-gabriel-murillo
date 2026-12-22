@@ -54,21 +54,12 @@ export const metadata: Metadata = {
     title: 'Gabriel Murillo | AI & Data Engineer',
     description:
       'Production Agentic Systems (Google ADK, MCP), GCP Data Engineering, and HealthTech ML. Based in Bogotá (UTC-5), English C1, US remote ready.',
-    images: [
-      {
-        url: `${siteUrl}/web-app-manifest-512x512.png`,
-        width: 512,
-        height: 512,
-        alt: 'Gabriel Murillo — AI & Data Engineer Portfolio',
-      },
-    ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Gabriel Murillo | AI & Data Engineer',
     description:
       'Production Agentic Systems (Google ADK, MCP), GCP Data Engineering, and HealthTech ML.',
-    images: [`${siteUrl}/web-app-manifest-512x512.png`],
   },
   robots: {
     index: true,
@@ -108,14 +99,10 @@ const jsonLd = {
   url: siteUrl,
   image: `${siteUrl}/img/profile_photo_new.webp`,
   sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
-  worksFor: {
-    '@type': 'Organization',
-    name: 'Tech & Analytics Company',
-  },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'Universidad de los Andes',
-  },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Universidad de los Andes' },
+    { '@type': 'CollegeOrUniversity', name: 'Universidad Nacional de Colombia' },
+  ],
   knowsAbout: [
     'Production Agentic Systems',
     'Google ADK',

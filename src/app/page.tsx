@@ -15,7 +15,7 @@ export default function Home() {
     <div className={isDark ? 'dark' : ''}>
       <ErrorBoundary>
         <Header />
-        <main>
+        <main className="overflow-x-clip">
           <ErrorBoundary>
             <Hero />
           </ErrorBoundary>

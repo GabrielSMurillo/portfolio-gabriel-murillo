@@ -49,7 +49,7 @@ export const About: React.FC = () => {
   ];
 
   const achievements = [
-    { icon: Users, value: '100+ Students', label: 'FESNA Python & Data Instructor' },
+    { icon: Users, value: '100+ Students', label: 'FESNA Python & Data Lecturer' },
     { icon: GitBranch, value: '5 Public Repos', label: 'Open-Source AI, ML & Systems' },
     { icon: Globe, value: 'UTC-5 · C1', label: 'US Remote Overlap' },
     { icon: GraduationCap, value: 'Uniandes', label: 'Biomedical Eng. + 3 yrs Med' },
@@ -86,14 +86,14 @@ export const About: React.FC = () => {
                 AI &amp; Data Engineer · Production Agentic Systems &amp; GCP
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                With a B.Sc. in Biomedical Engineering and 3 years of Medical School training at Universidad de los Andes,
-                I build production multi-agent systems and cloud data platforms designed for reliability, cost control,
-                and clear operational impact.
+                I take LLM agents to production and keep them reliable: retrieval, evaluation, guardrails, and the data
+                pipelines underneath. I started in operations, supervising teams, so I work directly with the people
+                who will use what I build.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                My engineering work spans Google ADK and MCP orchestration, CI-gated Agent Evals in GitHub Actions,
-                LLM FinOps routing and cost caps, and GCP infrastructure across BigQuery, Dataform, Cloud Run,
-                PostgreSQL, Pub/Sub, Vertex AI, and Looker — collaborating with distributed teams from Bogotá (UTC-5, English C1).
+                My background is clinical as well as technical: a B.Sc. in Biomedical Engineering from Universidad de
+                los Andes and 3 years of medical school at Universidad Nacional de Colombia. I am based in Bogotá
+                (UTC-5), speak C1 English, and work US hours.
               </p>
             </div>
 

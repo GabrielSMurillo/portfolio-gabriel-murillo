@@ -20,7 +20,7 @@ export const personalInfo: PersonalInfo & {
   github: SOCIAL_LINKS.github,
   website: SITE_URL,
   about:
-    'AI & Data Engineer with a B.Sc. in Biomedical Engineering (Universidad de los Andes) and 3 years of Medical School training. Currently focused on production agentic systems (Google ADK, MCP), CI-gated Agent Evals, LLM FinOps, permissions/guardrails, and GCP data platforms.\n\nPreviously taught Python and data analysis to 100+ students at FESNA and led KPI-driven operations analytics at Teleperformance. Based in Bogotá (UTC-5) with English C1 proficiency and full US remote overlap.',
+    'AI & Data Engineer with a B.Sc. in Biomedical Engineering (Universidad de los Andes) and 3 years of medical school (Universidad Nacional de Colombia). Currently focused on production agentic systems (Google ADK, MCP), CI-gated Agent Evals, LLM FinOps, permissions/guardrails, and GCP data platforms.\n\nPreviously taught Python and data analysis to 100+ students at FESNA and led KPI-driven operations analytics at Teleperformance. Based in Bogotá (UTC-5) with English C1 proficiency and full US remote overlap.',
   objective:
     'Targeting US remote AI Engineer, Forward Deployed Engineer, and Senior Data Engineer roles as well as focused Agent Production Readiness freelance sprints.',
 };
