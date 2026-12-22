@@ -13,7 +13,7 @@ export const projects: Project[] = [
     approach:
       'Built a two-agent Google ADK 2.x SequentialAgent that explains rule-based eligibility verdicts and cites retrieved PubMed abstracts, plus a separate MCP SDK 2.x server exposing 4 typed clinical tools to external clients, fronted by FastAPI and Next.js 15 with RBAC permissions, PHI/injection scanners, and a Gemini complexity router enforcing per-request USD caps.',
     results:
-      'Live on Vercel + GCP Cloud Run; passed 13/13 automated CI Agent Evals (100% eligibility, citation grounding, guardrail block rate, and FinOps compliance) and 52/52 pytest tests in GitHub Actions.',
+      'Live on Vercel + GCP Cloud Run; passed 13/13 automated CI Agent Evals (100% eligibility, citation grounding, guardrail block rate, and FinOps compliance) and 50+ pytest tests in GitHub Actions.',
     techStack: [
       'Google ADK',
       'MCP',
@@ -26,7 +26,7 @@ export const projects: Project[] = [
     ],
     metrics: [
       '13/13 CI Agent Evals (100%)',
-      '52/52 Pytest · Live CT.gov & PubMed',
+      '50+ Pytest tests · Live CT.gov & PubMed',
       'RBAC · PHI · Injection · FinOps Caps',
     ],
     githubUrl: 'https://github.com/GabrielSMurillo/clinical-trial-evidence-agent',
