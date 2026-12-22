@@ -108,4 +108,25 @@ test.describe('Portfolio Smoke E2E', () => {
       .click();
     await expect(malariaHeading).toBeVisible();
   });
+
+  test('opens the flagship case study from the home page', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.getByRole('link', { name: 'Read the Case Study' }).click();
+    await expect(page).toHaveURL(/\/projects\/clinical-trial-evidence-agent$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('clinical trial agent');
+    await expect(page.getByRole('heading', { name: 'Known limits' })).toBeVisible();
+  });
+
+  for (const width of [375, 1024]) {
+    test(`has no horizontal scroll at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      for (const path of ['/', '/projects/clinical-trial-evidence-agent']) {
+        await page.goto(path, { waitUntil: 'networkidle' });
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+        );
+        expect(overflow, path).toBeLessThanOrEqual(0);
+      }
+    });
+  }
 });

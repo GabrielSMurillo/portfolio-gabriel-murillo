@@ -5,7 +5,7 @@ export const projects: Project[] = [
     id: 'clinical-trial-evidence-agent',
     title: 'Clinical Trial Eligibility & Evidence Triage Agent',
     description:
-      'Production-oriented HealthTech multi-agent system deployed live on Vercel + GCP Cloud Run with Google ADK 2.x, MCP SDK 2.x, FastAPI, Next.js 15, CI Agent Evals, LLM FinOps routing/caps, and RBAC + PHI + prompt-injection guardrails.',
+      'Matches synthetic patients to recruiting clinical trials and cites PubMed evidence. Rules decide eligibility, the model explains it, and any answer that cites a source it did not retrieve is discarded.',
     detailedDescription:
       'End-to-end agentic platform matching 100% synthetic Synthea-schema patients (SYN-001..SYN-005) against ClinicalTrials.gov v2 studies and PubMed E-utilities citations with deterministic regression gates in GitHub Actions.',
     problem:
@@ -31,6 +31,7 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/GabrielSMurillo/clinical-trial-evidence-agent',
     demoUrl: 'https://clinical-trial-evidence-agent.vercel.app',
+    caseStudyUrl: '/projects/clinical-trial-evidence-agent',
     imageUrl: '/img/clinical-agent.webp',
     category: 'Agentic AI',
     featured: true,

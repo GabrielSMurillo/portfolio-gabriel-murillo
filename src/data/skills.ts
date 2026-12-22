@@ -12,10 +12,12 @@ export const skillBlocks: SkillBlock[] = [
       'MCP (Model Context Protocol)',
       'Gemini',
       'Claude',
+      'RAG & pgvector',
       'Agent Evals (CI)',
       'LLM FinOps',
       'Model Routing & Cost Caps',
       'Permissions & Guardrails',
+      'OpenTelemetry & Langfuse',
     ],
   },
   {
@@ -85,7 +87,7 @@ export const profileHighlights: ProfileHighlight[] = [
   {
     value: '100+ Students',
     label: 'Technical Teaching',
-    detail: 'FESNA Python & Data Instructor',
+    detail: 'FESNA Python & Data Lecturer',
   },
   {
     value: 'UTC-5 · C1',

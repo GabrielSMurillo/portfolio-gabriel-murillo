@@ -16,6 +16,7 @@ export interface Project {
   metrics: string[];
   githubUrl: string;
   demoUrl?: string;
+  caseStudyUrl?: string;
   imageUrl: string;
   category: ProjectCategory;
   featured: boolean;
