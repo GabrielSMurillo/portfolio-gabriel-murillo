@@ -36,6 +36,30 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 'clinical-fhir-lakehouse',
+    title: 'Clinical FHIR Lakehouse & Hybrid Search',
+    description:
+      'Synthetic FHIR R4 records modeled with dbt and DuckDB, searchable with BM25 + embeddings, and scored in CI against answers that come from SQL.',
+    detailedDescription:
+      'Synthea FHIR R4 bundles flow through tested bronze, silver, and gold dbt models in DuckDB. Each gold encounter summary is indexed for keyword and embedding search and served through a FastAPI endpoint. All data is synthetic.',
+    problem:
+      'Clinical search has to match exact terms such as drug names as well as everyday wording, and its quality is hard to judge without known correct answers.',
+    approach:
+      'Fused DuckDB full-text BM25 with bge-small embeddings through reciprocal rank fusion, and paired every evaluation question with a SQL condition that defines its correct answers. CI fails if average retrieval quality drops below a set threshold.',
+    results:
+      'Hybrid search reached 0.761 recall@5 and 0.788 MRR@10 over 40 questions, the best overall average of the three modes. Embeddings alone scored higher on paraphrased questions.',
+    techStack: ['Python', 'dbt Core', 'DuckDB', 'FHIR R4', 'FastAPI', 'GitHub Actions'],
+    metrics: [
+      'Hybrid: 0.761 recall@5 · 0.788 MRR@10',
+      '40 questions with SQL-derived answers',
+      'Retrieval evals gate CI',
+    ],
+    githubUrl: 'https://github.com/GabrielSMurillo/clinical-fhir-lakehouse',
+    imageUrl: '/img/fhir-lakehouse.webp',
+    category: 'Data Engineering',
+    featured: true,
+  },
+  {
     id: 'proyecto-cero-epoc',
     title: 'Project Zero: Respiratory Sound Classifier for COPD',
     description:
