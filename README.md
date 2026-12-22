@@ -8,7 +8,7 @@ Personal engineering portfolio built with **Next.js 15** (App Router), **React 1
 
 - **Positioning:** AI & Data Engineer (Production Agentic Systems · GCP · HealthTech)
 - **Domain:** Google ADK & MCP multi-agent systems, CI-gated Agent Evals, LLM FinOps, permissions/guardrails, and GCP data pipelines (`BigQuery`, `Dataform`, `Cloud Run`, `PostgreSQL`, `Pub/Sub`, `Vertex AI`, `Looker`)
-- **Projects Highlighted:** [`clinical-trial-evidence-agent`](https://github.com/GabrielSMurillo/clinical-trial-evidence-agent) (live flagship HealthTech multi-agent workbench), `proyecto-cero-epoc`, `diagnostico-oftalmico-cnn`, `malaria-epidemiological-model`, and `portfolio-gabriel-murillo`
+- **Projects Highlighted:** [`clinical-trial-evidence-agent`](https://github.com/GabrielSMurillo/clinical-trial-evidence-agent) ([Live Demo](https://clinical-trial-evidence-agent.vercel.app) — flagship HealthTech multi-agent workbench), `proyecto-cero-epoc`, `diagnostico-oftalmico-cnn`, `malaria-epidemiological-model`, and `portfolio-gabriel-murillo`
 
 ## Tech Stack
 

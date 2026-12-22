@@ -118,8 +118,8 @@ export const Projects: React.FC = () => {
                   Clinical Trial Eligibility &amp; Evidence Triage Agent
                 </h3>
                 <p className="text-sm text-muted-foreground max-w-3xl">
-                  Production multi-agent system built with Google ADK 2.x, MCP SDK 2.x, FastAPI, Next.js 15, and
-                  Cloud Run manifests — featuring CI-gated Agent Evals in GitHub Actions, LLM FinOps routing and
+                  Production multi-agent system built with Google ADK 2.x, MCP SDK 2.x, FastAPI, Next.js 15,
+                  deployed live on Vercel + GCP Cloud Run — featuring CI-gated Agent Evals in GitHub Actions, LLM FinOps routing and
                   cost caps, and RBAC/PHI/prompt-injection guardrails over public and synthetic data.
                 </p>
               </div>
@@ -133,17 +133,28 @@ export const Projects: React.FC = () => {
                     )
                   )}
                 </div>
-                <Button size="sm" asChild>
-                  <a
-                    href="https://github.com/GabrielSMurillo/clinical-trial-evidence-agent"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Github className="w-4 h-4 mr-2" />
-                    View Flagship Repo
-                    <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
-                  </a>
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" asChild>
+                    <a
+                      href="https://clinical-trial-evidence-agent.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live Demo
+                      <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
+                    </a>
+                  </Button>
+                  <Button size="sm" variant="outline" asChild>
+                    <a
+                      href="https://github.com/GabrielSMurillo/clinical-trial-evidence-agent"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Github className="w-4 h-4 mr-2" />
+                      View Repo
+                    </a>
+                  </Button>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -248,7 +259,7 @@ export const Projects: React.FC = () => {
                     {project.demoUrl && (
                       <Button size="sm" variant="secondary" asChild>
                         <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                          Live Site
+                          {project.id === 'portfolio-gabriel-murillo' ? 'Live Site' : 'Live Demo'}
                           <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
                         </a>
                       </Button>

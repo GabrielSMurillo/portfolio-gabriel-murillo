@@ -5,7 +5,7 @@ export const projects: Project[] = [
     id: 'clinical-trial-evidence-agent',
     title: 'Clinical Trial Eligibility & Evidence Triage Agent',
     description:
-      'Production-oriented HealthTech multi-agent system with Google ADK 2.x, MCP SDK 2.x, FastAPI, Next.js 15, Cloud Run manifests, CI Agent Evals, LLM FinOps routing/caps, and RBAC + PHI + prompt-injection guardrails.',
+      'Production-oriented HealthTech multi-agent system deployed live on Vercel + GCP Cloud Run with Google ADK 2.x, MCP SDK 2.x, FastAPI, Next.js 15, CI Agent Evals, LLM FinOps routing/caps, and RBAC + PHI + prompt-injection guardrails.',
     detailedDescription:
       'End-to-end agentic platform matching 100% synthetic Synthea-schema patients (SYN-001..SYN-005) against ClinicalTrials.gov v2 studies and PubMed E-utilities citations with deterministic regression gates in GitHub Actions.',
     problem:
@@ -13,7 +13,7 @@ export const projects: Project[] = [
     approach:
       'Built a Google ADK 2.x SequentialAgent wired to an MCP SDK 2.x MCPServer (4 typed clinical tools), fronted by FastAPI and Next.js 15 with RBAC permissions, PHI/injection scanners, and a Gemini complexity router enforcing per-request USD caps.',
     results:
-      'Passed 13/13 automated CI Agent Evals (100% eligibility, citation grounding, guardrail block rate, and FinOps compliance) and 20/20 pytest tests in GitHub Actions.',
+      'Live on Vercel + GCP Cloud Run; passed 13/13 automated CI Agent Evals (100% eligibility, citation grounding, guardrail block rate, and FinOps compliance) and 20/20 pytest tests in GitHub Actions.',
     techStack: [
       'Google ADK',
       'MCP',
@@ -30,6 +30,7 @@ export const projects: Project[] = [
       'RBAC · PHI · Injection · FinOps Caps',
     ],
     githubUrl: 'https://github.com/GabrielSMurillo/clinical-trial-evidence-agent',
+    demoUrl: 'https://clinical-trial-evidence-agent.vercel.app',
     imageUrl: '/img/clinical-agent.webp',
     category: 'Agentic AI',
     featured: true,
