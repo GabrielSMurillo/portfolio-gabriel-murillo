@@ -1,79 +1,103 @@
-export interface SkillCategory {
-  title: string;
-  skills: Skill[];
-}
+import type { ProfileHighlight, SkillBlock } from '@/types';
 
-export interface Skill {
-  name: string;
-  level: number; // 0-100
-  icon?: string;
-  category: string;
-}
-
-export const skills: SkillCategory[] = [
+export const skillBlocks: SkillBlock[] = [
   {
-    title: 'Programming Languages',
+    id: 'ai-agents',
+    title: 'AI & Agentic Systems',
+    subtitle: 'Production agent orchestration, reliability evals, cost governance, and safety boundaries',
+    badge: 'Production',
+    color: 'from-violet-500 to-indigo-600',
     skills: [
-      { name: 'Python', level: 80, icon: '🐍', category: 'languages' },
-      { name: 'SQL', level: 60, icon: '🗄️', category: 'languages' },
-      { name: 'R', level: 30, icon: '📊', category: 'languages' },
-      { name: 'JavaScript', level: 40, icon: '🌐', category: 'languages' },
-    ]
+      'Google ADK',
+      'MCP (Model Context Protocol)',
+      'Gemini',
+      'Claude',
+      'Agent Evals (CI)',
+      'LLM FinOps',
+      'Model Routing & Cost Caps',
+      'Permissions & Guardrails',
+    ],
   },
   {
-    title: 'Machine Learning & AI',
+    id: 'data-cloud',
+    title: 'Data & Cloud (GCP)',
+    subtitle: 'Analytical warehousing, transformation pipelines, serverless serving, and BI observability',
+    badge: 'GCP Core',
+    color: 'from-blue-500 to-cyan-500',
     skills: [
-      { name: 'PyTorch', level: 75, icon: '🔥', category: 'ml' },
-      { name: 'TensorFlow', level: 70, icon: '🧠', category: 'ml' },
-      { name: 'scikit-learn', level: 80, icon: '🤖', category: 'ml' },
-      { name: 'XGBoost', level: 75, icon: '🌲', category: 'ml' },
-      { name: 'Keras', level: 65, icon: '🔷', category: 'ml' },
-      { name: 'MLflow', level: 60, icon: '📈', category: 'ml' },
-    ]
+      'BigQuery',
+      'Dataform',
+      'Cloud Run',
+      'PostgreSQL',
+      'Pub/Sub',
+      'Vertex AI',
+      'Looker',
+      'SQL',
+    ],
   },
   {
-    title: 'Data Analysis & Visualization',
+    id: 'software-api',
+    title: 'Software & API Engineering',
+    subtitle: 'Typed services, full-stack interfaces, containerization, and CI automation',
+    badge: 'Full-Stack',
+    color: 'from-emerald-500 to-teal-600',
     skills: [
-      { name: 'Pandas', level: 85, icon: '🐼', category: 'data' },
-      { name: 'NumPy', level: 80, icon: '🔢', category: 'data' },
-      { name: 'Matplotlib', level: 75, icon: '📊', category: 'data' },
-      { name: 'Seaborn', level: 70, icon: '🎨', category: 'data' },
-      { name: 'Plotly', level: 65, icon: '📈', category: 'data' },
-      { name: 'Excel', level: 90, icon: '📋', category: 'data' },
-      { name: 'Power BI', level: 50, icon: '💼', category: 'data' },
-      { name: 'Tableau', level: 45, icon: '📊', category: 'data' },
-    ]
+      'Python',
+      'TypeScript',
+      'FastAPI',
+      'Next.js',
+      'React',
+      'Docker',
+      'GitHub Actions',
+      'REST APIs & Zod',
+    ],
   },
   {
-    title: 'Tools & Platforms',
+    id: 'ml-clinical',
+    title: 'Applied ML & Clinical Domain',
+    subtitle: 'Medical imaging, respiratory audio, epidemiological modeling, and clinical foundations',
+    badge: 'HealthTech',
+    color: 'from-rose-500 to-orange-500',
     skills: [
-      { name: 'Git/GitHub', level: 75, icon: '🔧', category: 'tools' },
-      { name: 'Docker', level: 65, icon: '🐳', category: 'tools' },
-      { name: 'Jupyter', level: 85, icon: '📓', category: 'tools' },
-      { name: 'VS Code', level: 80, icon: '💻', category: 'tools' },
-      { name: 'FastAPI', level: 70, icon: '⚡', category: 'tools' },
-      { name: 'Streamlit', level: 60, icon: '🖥️', category: 'tools' },
-      { name: 'Linux', level: 55, icon: '🐧', category: 'tools' },
-      { name: 'AWS', level: 40, icon: '☁️', category: 'tools' },
-    ]
-  }
+      'PyTorch',
+      'TensorFlow',
+      'Computer Vision',
+      'Audio Signal Processing',
+      'Explainable AI (Grad-CAM / Saliency)',
+      'ODE Modeling (SciPy)',
+      'Biomedical Engineering',
+      'Medical Foundations (3 yrs)',
+    ],
+  },
 ];
 
-export const softSkills = [
-  'Data Storytelling',
-  'Technical Communication',
-  'Team Collaboration',
-  'Mentoring & Teaching',
-  'Analytical Thinking',
-  'Problem Solving',
-  'Project Management',
-  'Continuous Learning'
+export const profileHighlights: ProfileHighlight[] = [
+  {
+    value: 'ADK · MCP',
+    label: 'Production Agent Systems',
+    detail: 'CI Evals, LLM FinOps & Guardrails',
+  },
+  {
+    value: 'GCP Stack',
+    label: 'Cloud Data Engineering',
+    detail: 'BigQuery · Dataform · Cloud Run · Pub/Sub',
+  },
+  {
+    value: '100+ Students',
+    label: 'Technical Teaching',
+    detail: 'FESNA Python & Data Instructor',
+  },
+  {
+    value: 'UTC-5 · C1',
+    label: 'US Remote Overlap',
+    detail: 'Bogotá, Colombia · English C1',
+  },
 ];
 
-export const getSkillsByCategory = (category: string) => {
-  return skills.find(skillGroup => skillGroup.title === category)?.skills || [];
+export const getSkillsByCategory = (categoryId: SkillBlock['id']) => {
+  return skillBlocks.find((block) => block.id === categoryId)?.skills || [];
 };
 
 export const getAllSkills = () => {
-  return skills.flatMap(skillGroup => skillGroup.skills);
+  return skillBlocks.flatMap((block) => block.skills);
 };
