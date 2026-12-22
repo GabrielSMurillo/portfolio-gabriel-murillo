@@ -56,7 +56,7 @@ test.describe('Portfolio Smoke E2E', () => {
     const projectsRes = await request.get('/api/projects');
     expect(projectsRes.status()).toBe(200);
     const projectsJson = await projectsRes.json();
-    expect(projectsJson.projects).toHaveLength(5);
+    expect(projectsJson.projects).toHaveLength(6);
     expect(projectsJson.projects[0].id).toBe('clinical-trial-evidence-agent');
     expect(projectsJson.projects[0].image).toBe('/img/clinical-agent.webp');
     expect(projectsJson.projects[0].demoUrl).toBe(
@@ -65,6 +65,8 @@ test.describe('Portfolio Smoke E2E', () => {
 
     const agentImgRes = await request.get('/img/clinical-agent.webp');
     expect(agentImgRes.status()).toBe(200);
+    const lakehouseImgRes = await request.get('/img/fhir-lakehouse.webp');
+    expect(lakehouseImgRes.status()).toBe(200);
     const headshotRes = await request.get('/img/profile_photo_new.webp');
     expect(headshotRes.status()).toBe(200);
 
@@ -77,6 +79,26 @@ test.describe('Portfolio Smoke E2E', () => {
       data: { name: 'A', email: 'bad', message: 'short' },
     });
     expect(badContactRes.status()).toBe(400);
+  });
+
+  test('links the FHIR lakehouse repo from the Data Engineering filter', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    const projectsSection = page.locator('#projects');
+    await projectsSection
+      .getByRole('button', { name: 'Data Engineering', exact: true })
+      .click();
+
+    await expect(
+      projectsSection.getByRole('heading', { name: 'Clinical FHIR Lakehouse & Hybrid Search' })
+    ).toBeVisible();
+    const repoLink = projectsSection.getByRole('link', { name: 'View on GitHub' });
+    await expect(repoLink).toHaveCount(1);
+    await expect(repoLink).toHaveAttribute(
+      'href',
+      'https://github.com/GabrielSMurillo/clinical-fhir-lakehouse'
+    );
+    await expect(projectsSection.getByRole('link', { name: 'Live Site' })).toHaveCount(0);
   });
 
   test('filters project cards interactively by category', async ({ page }) => {

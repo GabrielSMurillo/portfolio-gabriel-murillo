@@ -46,6 +46,7 @@ export const Projects: React.FC = () => {
   const categories = [
     'All',
     'Agentic AI',
+    'Data Engineering',
     'Healthcare AI',
     'Epidemiological Modeling',
     'Web & Systems',

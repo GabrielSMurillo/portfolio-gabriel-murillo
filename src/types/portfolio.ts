@@ -1,5 +1,6 @@
 export type ProjectCategory =
   | 'Agentic AI'
+  | 'Data Engineering'
   | 'Healthcare AI'
   | 'Epidemiological Modeling'
   | 'Web & Systems';
