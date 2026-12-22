@@ -17,6 +17,18 @@ export interface PerformanceConfig {
   animationQuality: 'high' | 'medium' | 'low';
 }
 
+interface NetworkConnectionInfo {
+  effectiveType?: string;
+  saveData?: boolean;
+}
+
+interface NavigatorWithCapabilities extends Navigator {
+  deviceMemory?: number;
+  connection?: NetworkConnectionInfo;
+  mozConnection?: NetworkConnectionInfo;
+  webkitConnection?: NetworkConnectionInfo;
+}
+
 /**
  * Advanced performance detection hook
  * Detects device capabilities and user preferences to optimize animations
@@ -55,11 +67,13 @@ export const usePerformanceDetection = (): PerformanceConfig => {
   // Detect device capabilities
   useEffect(() => {
     const detectDeviceCapabilities = () => {
+      const nav = navigator as NavigatorWithCapabilities;
+
       // Get device memory (GB)
-      const deviceMemory = (navigator as any).deviceMemory || 4;
+      const deviceMemory = nav.deviceMemory || 4;
       
       // Get network information
-      const connection = (navigator as any).connection || (navigator as any).mozConnection || (navigator as any).webkitConnection;
+      const connection = nav.connection || nav.mozConnection || nav.webkitConnection;
       const effectiveType = connection?.effectiveType || '4g';
       const saveData = connection?.saveData || false;
 

@@ -14,7 +14,7 @@ export class ApiError extends Error {
 }
 
 export const apiClient = {
-  async post<T = any>(
+  async post<T = unknown>(
     endpoint: string,
     data: unknown,
     options: RequestInit = {}
@@ -56,7 +56,7 @@ export const apiClient = {
     }
   },
 
-  async get<T = any>(
+  async get<T = unknown>(
     endpoint: string,
     options: RequestInit = {}
   ): Promise<ApiResponse<T>> {

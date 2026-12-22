@@ -9,6 +9,12 @@ interface PerformanceMetrics {
   memoryUsage?: number;
 }
 
+interface PerformanceWithMemory extends Performance {
+  memory?: {
+    usedJSHeapSize?: number;
+  };
+}
+
 export const usePerformanceMonitoring = () => {
   const [metrics, setMetrics] = useState<PerformanceMetrics>({
     fps: 60,
@@ -40,7 +46,7 @@ export const usePerformanceMonitoring = () => {
           fps,
           frameDrops,
           averageFrameTime: avgFrameTime,
-          memoryUsage: (performance as any).memory?.usedJSHeapSize
+          memoryUsage: (performance as PerformanceWithMemory).memory?.usedJSHeapSize
         });
 
         // Detect low performance device

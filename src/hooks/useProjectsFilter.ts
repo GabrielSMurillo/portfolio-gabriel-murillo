@@ -2,8 +2,15 @@
 
 import { useState, useMemo } from 'react';
 
+export interface FilterableProject {
+  title?: string;
+  description?: string;
+  category?: string;
+  technologies?: string[];
+}
+
 interface UseProjectsFilterProps {
-  projects: any[];
+  projects: FilterableProject[];
 }
 
 export const useProjectsFilter = ({ projects }: UseProjectsFilterProps) => {

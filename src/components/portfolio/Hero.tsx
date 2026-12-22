@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Button } from '../ui/button';
 import { ArrowDown, MapPin, Globe, Github, Linkedin, Mail } from 'lucide-react';
@@ -274,22 +275,15 @@ export const Hero: React.FC = React.memo(() => {
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-full blur-2xl animate-pulse" />
 
                 {/* Profile Circle */}
-                <div className="relative w-full h-full bg-gradient-to-br from-slate-800 to-slate-900 rounded-full flex items-center justify-center border-4 border-gray-700/50 shadow-2xl overflow-hidden">
-                  <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center">
-                    <svg className="w-20 h-20 text-gray-500" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                    </svg>
-                  </div>
-
-                  {/* GM Label */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="text-5xl font-bold text-white opacity-20">GM</div>
-                      <div className="text-sm text-gray-400 opacity-80 mt-2">
-                        AI &amp; Data Engineer
-                      </div>
-                    </div>
-                  </div>
+                <div className="relative w-full h-full bg-gradient-to-br from-slate-800 to-slate-900 rounded-full border-4 border-cyan-500/40 shadow-2xl overflow-hidden">
+                  <Image
+                    src="/img/profile_photo_new.webp"
+                    alt="Gabriel Santiago Murillo Barragán — AI & Data Engineer"
+                    fill
+                    priority
+                    sizes="320px"
+                    className="object-cover object-top"
+                  />
                 </div>
 
                 {/* Floating Badge - AI */}
