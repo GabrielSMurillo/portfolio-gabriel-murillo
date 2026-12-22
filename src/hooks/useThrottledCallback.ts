@@ -2,7 +2,7 @@
 
 import { useCallback, useRef } from 'react';
 
-export const useThrottledCallback = <T extends (...args: any[]) => void>(
+export const useThrottledCallback = <T extends (...args: unknown[]) => void>(
   callback: T,
   delay: number
 ): T => {

@@ -1,6 +1,7 @@
 'use client';
 
 import { lazy, Suspense } from 'react';
+import type { HTMLMotionProps } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 
 // Lazy load Framer Motion to reduce initial bundle size
@@ -30,19 +31,19 @@ const MotionLoader = () => (
 );
 
 // Optimized motion components with loading states
-export const OptimizedMotionDiv = (props: any) => (
+export const OptimizedMotionDiv = (props: HTMLMotionProps<'div'>) => (
   <Suspense fallback={<MotionLoader />}>
     <MotionDiv {...props} />
   </Suspense>
 );
 
-export const OptimizedMotionButton = (props: any) => (
+export const OptimizedMotionButton = (props: HTMLMotionProps<'button'>) => (
   <Suspense fallback={<MotionLoader />}>
     <MotionButton {...props} />
   </Suspense>
 );
 
-export const OptimizedMotionSpan = (props: any) => (
+export const OptimizedMotionSpan = (props: HTMLMotionProps<'span'>) => (
   <Suspense fallback={<MotionLoader />}>
     <MotionSpan {...props} />
   </Suspense>

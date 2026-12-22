@@ -5,10 +5,26 @@
 
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID;
 
+interface WindowWithGtag extends Window {
+  gtag?: (...args: unknown[]) => void;
+}
+
+interface WebVitalMetric {
+  name: string;
+  value: number;
+  id: string;
+}
+
+const getGtag = () => {
+  if (typeof window === 'undefined') return undefined;
+  return (window as WindowWithGtag).gtag;
+};
+
 // Track page views
 export const pageview = (url: string) => {
-  if (typeof window !== 'undefined' && (window as any).gtag) {
-    (window as any).gtag('config', GA_MEASUREMENT_ID, {
+  const gtag = getGtag();
+  if (gtag) {
+    gtag('config', GA_MEASUREMENT_ID, {
       page_path: url,
     });
   }
@@ -26,8 +42,9 @@ export const event = ({
   label?: string;
   value?: number;
 }) => {
-  if (typeof window !== 'undefined' && (window as any).gtag) {
-    (window as any).gtag('event', action, {
+  const gtag = getGtag();
+  if (gtag) {
+    gtag('event', action, {
       event_category: category,
       event_label: label,
       value: value,
@@ -36,9 +53,10 @@ export const event = ({
 };
 
 // Track performance metrics
-export const reportWebVitals = (metric: any) => {
-  if (typeof window !== 'undefined' && (window as any).gtag) {
-    (window as any).gtag('event', metric.name, {
+export const reportWebVitals = (metric: WebVitalMetric) => {
+  const gtag = getGtag();
+  if (gtag) {
+    gtag('event', metric.name, {
       value: Math.round(metric.name === 'CLS' ? metric.value * 1000 : metric.value),
       event_label: metric.id,
       non_interaction: true,

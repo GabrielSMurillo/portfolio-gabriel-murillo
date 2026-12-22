@@ -6,11 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Search, X, SlidersHorizontal } from 'lucide-react';
 import { useProjectsFilter } from '@/hooks';
+import type { FilterableProject } from '@/hooks/useProjectsFilter';
 import { PROJECT_CATEGORIES } from '@/utils';
 
 interface ProjectsFilterProps {
-  projects: any[];
-  onFilterChange?: (filteredProjects: any[]) => void;
+  projects: FilterableProject[];
+  onFilterChange?: (filteredProjects: FilterableProject[]) => void;
 }
 
 export const ProjectsFilter: React.FC<ProjectsFilterProps> = ({

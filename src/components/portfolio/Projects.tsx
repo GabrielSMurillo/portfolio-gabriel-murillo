@@ -111,7 +111,7 @@ export const Projects: React.FC = () => {
                     Flagship Project — Live
                   </Badge>
                   <span className="text-xs text-muted-foreground">
-                    13/13 CI Agent Evals · 18/18 Pytest
+                    13/13 CI Agent Evals · 20/20 Pytest
                   </span>
                 </div>
                 <h3 className="text-xl font-bold">

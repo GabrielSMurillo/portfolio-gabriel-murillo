@@ -9,6 +9,17 @@ interface OptimizedCanvasProps {
   type: 'particles' | 'stars';
 }
 
+interface CanvasParticle {
+  x: number;
+  y: number;
+  size: number;
+  speedX: number;
+  speedY: number;
+  opacity: number;
+  color: string;
+  twinkleSpeed: number;
+}
+
 /**
  * GPU-accelerated canvas animation component
  * Automatically adjusts particle count based on device performance
@@ -20,7 +31,7 @@ export const OptimizedCanvas: React.FC<OptimizedCanvasProps> = React.memo(({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number | undefined>(undefined);
-  const particlesRef = useRef<any[]>([]);
+  const particlesRef = useRef<CanvasParticle[]>([]);
   const [mounted, setMounted] = useState(false);
   
   const { shouldReduceMotion, animationQuality } = usePerformanceDetection();
@@ -40,7 +51,7 @@ export const OptimizedCanvas: React.FC<OptimizedCanvasProps> = React.memo(({
   // Initialize particles
   const initParticles = useCallback((canvas: HTMLCanvasElement) => {
     const count = getOptimalParticleCount();
-    const particles: any[] = [];
+    const particles: CanvasParticle[] = [];
     const colors = type === 'particles' 
       ? ['#3B82F6', '#06B6D4', '#10B981', '#8B5CF6']
       : ['#FFFFFF'];

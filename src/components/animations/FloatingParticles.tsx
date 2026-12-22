@@ -197,7 +197,7 @@ const FloatingParticles: React.FC<FloatingParticlesProps> = ({ className = '' })
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, [particles, mousePosition, mounted]);
+  }, [particles, mousePosition, mounted, animationQuality]);
 
   if (!mounted) {
     return (
