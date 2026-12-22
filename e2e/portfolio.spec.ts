@@ -1,0 +1,102 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('Portfolio Smoke E2E', () => {
+  test('renders Hero headshot, flagship project, zero page errors, and no obsolete strings', async ({
+    page,
+  }) => {
+    const pageErrors: Error[] = [];
+    page.on('pageerror', (err) => pageErrors.push(err));
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    await expect(page).toHaveTitle(/Gabriel Murillo/i);
+
+    const h1 = page.locator('h1').first();
+    await expect(h1).toContainText('AI & Data');
+    await expect(h1).toContainText('Engineer');
+
+    const headshot = page.locator('img[alt*="Gabriel Santiago Murillo"]').first();
+    await expect(headshot).toBeVisible();
+    const naturalWidth = await headshot.evaluate(
+      (img: HTMLImageElement) => img.naturalWidth
+    );
+    expect(naturalWidth).toBeGreaterThan(0);
+
+    await expect(
+      page
+        .getByRole('heading', {
+          name: 'Clinical Trial Eligibility & Evidence Triage Agent',
+        })
+        .first()
+    ).toBeVisible();
+
+    const bodyText = await page.locator('body').innerText();
+    expect(bodyText).not.toContain('+57 314');
+    expect(bodyText).not.toContain('/docs/cv-gabriel-murillo.pdf');
+    expect(bodyText).not.toContain('Healthcare Analytics Corp');
+    expect(bodyText).not.toContain('MedTech Solutions');
+
+    expect(pageErrors).toHaveLength(0);
+  });
+
+  test('serves verified 2026 API payloads, assets, and Zod validation', async ({
+    request,
+  }) => {
+    const healthRes = await request.get('/api/health');
+    expect(healthRes.status()).toBe(200);
+    const healthJson = await healthRes.json();
+    expect(healthJson.status).toBe('healthy');
+
+    const projectsRes = await request.get('/api/projects');
+    expect(projectsRes.status()).toBe(200);
+    const projectsJson = await projectsRes.json();
+    expect(projectsJson.projects).toHaveLength(5);
+    expect(projectsJson.projects[0].id).toBe('clinical-trial-evidence-agent');
+    expect(projectsJson.projects[0].image).toBe('/img/clinical-agent.webp');
+
+    const agentImgRes = await request.get('/img/clinical-agent.webp');
+    expect(agentImgRes.status()).toBe(200);
+    const headshotRes = await request.get('/img/profile_photo_new.webp');
+    expect(headshotRes.status()).toBe(200);
+
+    const skillsRes = await request.get('/api/skills');
+    expect(skillsRes.status()).toBe(200);
+    const skillsJson = await skillsRes.json();
+    expect(skillsJson.categories).toHaveLength(4);
+
+    const badContactRes = await request.post('/api/contact', {
+      data: { name: 'A', email: 'bad', message: 'short' },
+    });
+    expect(badContactRes.status()).toBe(400);
+  });
+
+  test('filters project cards interactively by category', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    const projectsSection = page.locator('#projects');
+    await projectsSection.scrollIntoViewIfNeeded();
+
+    const malariaHeading = projectsSection.getByRole('heading', {
+      name: /Two-Patch Ross-Macdonald/i,
+    });
+    await expect(malariaHeading).toBeVisible();
+
+    await projectsSection
+      .getByRole('button', { name: 'Agentic AI', exact: true })
+      .click();
+
+    await expect(
+      projectsSection
+        .getByRole('heading', {
+          name: 'Clinical Trial Eligibility & Evidence Triage Agent',
+        })
+        .first()
+    ).toBeVisible();
+    await expect(malariaHeading).toBeHidden();
+
+    await projectsSection
+      .getByRole('button', { name: 'All', exact: true })
+      .click();
+    await expect(malariaHeading).toBeVisible();
+  });
+});

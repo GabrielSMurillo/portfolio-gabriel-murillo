@@ -46,3 +46,7 @@ nul
 
 # Claude local config
 .claude/
+
+# Playwright artifacts
+playwright-report/
+test-results/

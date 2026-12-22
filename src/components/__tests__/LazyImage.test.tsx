@@ -5,9 +5,22 @@ import { LazyImage } from '../ui/LazyImage';
 // Mock Next.js Image component
 jest.mock('next/image', () => ({
   __esModule: true,
-  default: (props: React.ImgHTMLAttributes<HTMLImageElement> & { priority?: boolean; fill?: boolean; quality?: number }) => {
+  default: ({
+    priority: _priority,
+    fill: _fill,
+    quality: _quality,
+    placeholder: _placeholder,
+    blurDataURL: _blurDataURL,
+    ...imgProps
+  }: React.ImgHTMLAttributes<HTMLImageElement> & {
+    priority?: boolean;
+    fill?: boolean;
+    quality?: number;
+    placeholder?: string;
+    blurDataURL?: string;
+  }) => {
     // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
-    return <img {...props} />;
+    return <img {...imgProps} />;
   },
 }));
 
