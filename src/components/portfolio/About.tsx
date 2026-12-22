@@ -50,7 +50,7 @@ export const About: React.FC = () => {
 
   const achievements = [
     { icon: Users, value: '100+ Students', label: 'FESNA Python & Data Instructor' },
-    { icon: GitBranch, value: '4 Public Repos', label: 'Open-Source ML & Systems' },
+    { icon: GitBranch, value: '5 Public Repos', label: 'Open-Source AI, ML & Systems' },
     { icon: Globe, value: 'UTC-5 · C1', label: 'US Remote Overlap' },
     { icon: GraduationCap, value: 'Uniandes', label: 'Biomedical Eng. + 3 yrs Med' },
   ];

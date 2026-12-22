@@ -43,7 +43,13 @@ export const Projects: React.FC = () => {
   const [filteredProjects, setFilteredProjects] = useState<ProjectItem[]>(initialProjects);
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const categories = ['All', 'Healthcare AI', 'Epidemiological Modeling', 'Web & Systems'];
+  const categories = [
+    'All',
+    'Agentic AI',
+    'Healthcare AI',
+    'Epidemiological Modeling',
+    'Web & Systems',
+  ];
 
   useEffect(() => {
     const fetchProjects = async () => {
@@ -84,11 +90,11 @@ export const Projects: React.FC = () => {
         >
           <h2 className="text-4xl font-bold mb-4">Featured Projects</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Public GitHub repositories with verified model metrics, reproducible pipelines, and full-stack engineering
+            Public GitHub repositories with verified CI evals, model metrics, reproducible pipelines, and full-stack engineering
           </p>
         </motion.div>
 
-        {/* Flagship In-Progress Banner */}
+        {/* Live Flagship Banner */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -100,29 +106,44 @@ export const Projects: React.FC = () => {
             <CardContent className="p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30">
+                  <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30">
                     <Sparkles className="w-3.5 h-3.5 mr-1" />
-                    In Progress — Flagship Project
+                    Flagship Project — Live
                   </Badge>
-                  <span className="text-xs text-muted-foreground">HealthTech Multi-Agent System</span>
+                  <span className="text-xs text-muted-foreground">
+                    13/13 CI Agent Evals · 18/18 Pytest
+                  </span>
                 </div>
                 <h3 className="text-xl font-bold">
                   Clinical Trial Eligibility &amp; Evidence Triage Agent
                 </h3>
                 <p className="text-sm text-muted-foreground max-w-3xl">
-                  Production multi-agent system built with Google ADK, MCP, FastAPI, Next.js/React, and Cloud Run —
-                  featuring CI-gated Agent Evals in GitHub Actions, LLM FinOps routing and cost caps, and role-based
-                  guardrails over public and synthetic data (ClinicalTrials.gov, PubMed, Synthea).
+                  Production multi-agent system built with Google ADK 2.x, MCP SDK 2.x, FastAPI, Next.js 15, and
+                  Cloud Run manifests — featuring CI-gated Agent Evals in GitHub Actions, LLM FinOps routing and
+                  cost caps, and RBAC/PHI/prompt-injection guardrails over public and synthetic data.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-1.5 md:max-w-xs md:justify-end">
-                {['Google ADK', 'MCP', 'FastAPI', 'Cloud Run', 'CI Agent Evals', 'LLM FinOps'].map(
-                  (tag) => (
-                    <Badge key={tag} variant="outline" className="text-xs">
-                      {tag}
-                    </Badge>
-                  )
-                )}
+              <div className="flex flex-col items-start md:items-end gap-3 shrink-0">
+                <div className="flex flex-wrap gap-1.5 md:max-w-xs md:justify-end">
+                  {['Google ADK', 'MCP', 'FastAPI', 'Cloud Run', 'CI Agent Evals', 'LLM FinOps'].map(
+                    (tag) => (
+                      <Badge key={tag} variant="outline" className="text-xs">
+                        {tag}
+                      </Badge>
+                    )
+                  )}
+                </div>
+                <Button size="sm" asChild>
+                  <a
+                    href="https://github.com/GabrielSMurillo/clinical-trial-evidence-agent"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Github className="w-4 h-4 mr-2" />
+                    View Flagship Repo
+                    <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
+                  </a>
+                </Button>
               </div>
             </CardContent>
           </Card>

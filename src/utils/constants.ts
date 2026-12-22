@@ -9,6 +9,7 @@ export const NAVIGATION_ITEMS = [
 ] as const;
 
 export const PROJECT_CATEGORIES = [
+  { value: 'Agentic AI', label: 'Agentic AI' },
   { value: 'Healthcare AI', label: 'Healthcare AI' },
   { value: 'Epidemiological Modeling', label: 'Epidemiological Modeling' },
   { value: 'Web & Systems', label: 'Web & Systems' },

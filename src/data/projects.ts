@@ -2,6 +2,39 @@ import type { Project } from '@/types';
 
 export const projects: Project[] = [
   {
+    id: 'clinical-trial-evidence-agent',
+    title: 'Clinical Trial Eligibility & Evidence Triage Agent',
+    description:
+      'Production-oriented HealthTech multi-agent system with Google ADK 2.x, MCP SDK 2.x, FastAPI, Next.js 15, Cloud Run manifests, CI Agent Evals, LLM FinOps routing/caps, and RBAC + PHI + prompt-injection guardrails.',
+    detailedDescription:
+      'End-to-end agentic platform matching 100% synthetic Synthea-schema patients (SYN-001..SYN-005) against ClinicalTrials.gov v2 studies and PubMed E-utilities citations with deterministic regression gates in GitHub Actions.',
+    problem:
+      'Agentic AI demos frequently lack safety boundaries, cost predictability, citation grounding, and automated CI regression evaluations needed for regulated HealthTech environments.',
+    approach:
+      'Built a Google ADK 2.x SequentialAgent wired to an MCP SDK 2.x MCPServer (4 typed clinical tools), fronted by FastAPI and Next.js 15 with RBAC permissions, PHI/injection scanners, and a Gemini complexity router enforcing per-request USD caps.',
+    results:
+      'Passed 13/13 automated CI Agent Evals (100% eligibility, citation grounding, guardrail block rate, and FinOps compliance) and 18/18 pytest tests in GitHub Actions.',
+    techStack: [
+      'Google ADK',
+      'MCP',
+      'Python',
+      'FastAPI',
+      'Next.js 15',
+      'Docker',
+      'Cloud Run',
+      'GitHub Actions',
+    ],
+    metrics: [
+      '13/13 CI Agent Evals (100%)',
+      '18/18 Pytest · Live CT.gov & PubMed',
+      'RBAC · PHI · Injection · FinOps Caps',
+    ],
+    githubUrl: 'https://github.com/GabrielSMurillo/clinical-trial-evidence-agent',
+    imageUrl: '/img/logo.webp',
+    category: 'Agentic AI',
+    featured: true,
+  },
+  {
     id: 'proyecto-cero-epoc',
     title: 'Project Zero: Respiratory Sound Classifier for COPD',
     description:
