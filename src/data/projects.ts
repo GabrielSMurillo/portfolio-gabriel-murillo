@@ -11,9 +11,9 @@ export const projects: Project[] = [
     problem:
       'Agentic AI demos frequently lack safety boundaries, cost predictability, citation grounding, and automated CI regression evaluations needed for regulated HealthTech environments.',
     approach:
-      'Built a Google ADK 2.x SequentialAgent wired to an MCP SDK 2.x MCPServer (4 typed clinical tools), fronted by FastAPI and Next.js 15 with RBAC permissions, PHI/injection scanners, and a Gemini complexity router enforcing per-request USD caps.',
+      'Built a two-agent Google ADK 2.x SequentialAgent that explains rule-based eligibility verdicts and cites retrieved PubMed abstracts, plus a separate MCP SDK 2.x server exposing 4 typed clinical tools to external clients, fronted by FastAPI and Next.js 15 with RBAC permissions, PHI/injection scanners, and a Gemini complexity router enforcing per-request USD caps.',
     results:
-      'Live on Vercel + GCP Cloud Run; passed 13/13 automated CI Agent Evals (100% eligibility, citation grounding, guardrail block rate, and FinOps compliance) and 20/20 pytest tests in GitHub Actions.',
+      'Live on Vercel + GCP Cloud Run; passed 13/13 automated CI Agent Evals (100% eligibility, citation grounding, guardrail block rate, and FinOps compliance) and 52/52 pytest tests in GitHub Actions.',
     techStack: [
       'Google ADK',
       'MCP',
@@ -26,7 +26,7 @@ export const projects: Project[] = [
     ],
     metrics: [
       '13/13 CI Agent Evals (100%)',
-      '20/20 Pytest · Live CT.gov & PubMed',
+      '52/52 Pytest · Live CT.gov & PubMed',
       'RBAC · PHI · Injection · FinOps Caps',
     ],
     githubUrl: 'https://github.com/GabrielSMurillo/clinical-trial-evidence-agent',
