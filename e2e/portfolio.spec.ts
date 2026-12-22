@@ -30,6 +30,12 @@ test.describe('Portfolio Smoke E2E', () => {
         .first()
     ).toBeVisible();
 
+    const liveDemoLinks = page.locator(
+      'a[href="https://clinical-trial-evidence-agent.vercel.app"]'
+    );
+    await expect(liveDemoLinks.first()).toBeVisible();
+    expect(await liveDemoLinks.count()).toBeGreaterThanOrEqual(2);
+
     const bodyText = await page.locator('body').innerText();
     expect(bodyText).not.toContain('+57 314');
     expect(bodyText).not.toContain('/docs/cv-gabriel-murillo.pdf');
@@ -53,6 +59,9 @@ test.describe('Portfolio Smoke E2E', () => {
     expect(projectsJson.projects).toHaveLength(5);
     expect(projectsJson.projects[0].id).toBe('clinical-trial-evidence-agent');
     expect(projectsJson.projects[0].image).toBe('/img/clinical-agent.webp');
+    expect(projectsJson.projects[0].demoUrl).toBe(
+      'https://clinical-trial-evidence-agent.vercel.app'
+    );
 
     const agentImgRes = await request.get('/img/clinical-agent.webp');
     expect(agentImgRes.status()).toBe(200);
