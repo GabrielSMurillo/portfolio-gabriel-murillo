@@ -1,51 +1,99 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 84% 4.9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(222 84% 5%);
+  --card: hsl(0 0% 100%);
+  --primary: hsl(221 83% 50%);
+  --primary-foreground: hsl(210 40% 98%);
+  --secondary: hsl(210 40% 95%);
+  --secondary-foreground: hsl(222 84% 5%);
+  --muted: hsl(210 40% 96%);
+  --muted-foreground: hsl(215 20% 38%);
+  --border: hsl(214 32% 88%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: hsl(222 84% 5%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(222 55% 8%);
+  --primary: hsl(213 94% 68%);
+  --primary-foreground: hsl(222 84% 5%);
+  --secondary: hsl(217 33% 17%);
+  --secondary-foreground: hsl(210 40% 98%);
+  --muted: hsl(217 33% 17%);
+  --muted-foreground: hsl(215 22% 70%);
+  --border: hsl(217 33% 19%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shimmer: shimmer 7s linear infinite;
+  --animate-orbit: orbit 9s linear infinite;
+  --animate-sheen: sheen 3.5s linear infinite;
+  --animate-glow: glow 3.5s ease-in-out infinite;
+  --animate-trace: trace 0.32s linear both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
   }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 84% 4.9%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 94.1%;
+  @keyframes shimmer {
+    to {
+      background-position: -200% center;
+    }
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes sheen {
+    from {
+      transform: translateX(-120%);
+    }
+    to {
+      transform: translateX(320%);
+    }
+  }
+  @keyframes glow {
+    50% {
+      box-shadow: 0 0 18px rgb(16 185 129 / 0.55);
+    }
+  }
+  @keyframes trace {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
   }
 }
 
@@ -53,163 +101,77 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
   body {
     @apply bg-background text-foreground;
   }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 }
 
-/* Removed unused animation classes for performance optimization */
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+/* A soft light that follows the pointer across a card. */
+.spotlight {
+  position: relative;
 }
 
-::-webkit-scrollbar-track {
-  background: hsl(var(--muted));
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    340px circle at var(--x, 50%) var(--y, 50%),
+    rgb(34 211 238 / 0.14),
+    transparent 70%
+  );
 }
 
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground));
-  border-radius: 4px;
+.spotlight:hover::after {
+  opacity: 1;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary));
-}
-
-/* Accessibility: Respect user's motion preferences */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* Simplified animations for better performance */
-@keyframes pulse-subtle {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in 0.55in;
   }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.02);
-  }
-}
-
-.animate-pulse-subtle {
-  animation: pulse-subtle 3s ease-in-out infinite;
-}
-
-/* Performance-optimized hover states */
-.cta-button-enhanced {
-  transition: all 0.2s ease;
-}
-
-.cta-button-enhanced:hover {
-  transform: translateY(-2px);
-}
-
-/* Performance-focused animation utilities */
-.gpu-accelerated {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
-.smooth-transition {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Wave animation replacement for Framer Motion */
-@keyframes wave-expand {
-  0% {
-    transform: scale(0);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(2);
-    opacity: 0.4;
-  }
-  100% {
-    transform: scale(4);
-    opacity: 0;
-  }
-}
-
-.animate-wave-expand {
-  animation: wave-expand 1.5s ease-out forwards;
-  will-change: transform, opacity;
-}
-
-/* Bioluminescent Pulse Animation for Contact Me Button */
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 0px rgba(16, 185, 129, 0.25);
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.97;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
-    transform: scale(1.015);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3.5s ease-in-out infinite;
-  will-change: transform, box-shadow, opacity;
-}
-
-/* Mobile performance optimizations */
-@media (max-width: 768px) {
-  /* Slower animations on mobile to reduce CPU usage */
-  .animate-pulse-cta,
-  .animate-glow-pulse,
-  .animate-border-pulse,
-  .animate-pulse-subtle,
-  .animate-pulse-glow {
-    animation-duration: 4s;
-  }
-
-  /* Reduce effect complexity on mobile */
-  .cta-button-enhanced:hover::before {
-    width: 150px;
-    height: 150px;
-  }
-
-  /* Disable heavy hover animations on touch devices */
-  .contact-button-hover:hover,
-  .blue-button-hover:hover {
-    animation: none;
-    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
-    transform: none;
-  }
-
-  /* Simplify box-shadows on mobile */
-  .contact-button-hover,
-  .blue-button-hover {
-    will-change: auto;
-  }
-
-  /* Optimize transitions for touch */
-  .gpu-accelerated {
-    transform: translateZ(0);
-  }
-
-  /* Disable hover effects on touch devices */
-  @media (hover: none) {
-    .contact-button-hover,
-    .blue-button-hover,
-    .animate-pulse-glow {
-      animation: none !important;
-    }
-
-    .cta-button-enhanced:hover::before {
-      display: none;
-    }
+  :root,
+  .dark {
+    color-scheme: light;
+    --background: #fff;
+    --foreground: #111;
+    --muted-foreground: #444;
+    --primary: #111;
+    --border: #bbb;
   }
 }

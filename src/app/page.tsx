@@ -1,56 +1,25 @@
-'use client';
-
-import { Suspense } from 'react';
+import { About } from '@/components/portfolio/About';
+import { AgentDemo } from '@/components/portfolio/AgentDemo';
+import { Contact } from '@/components/portfolio/Contact';
+import { Experience } from '@/components/portfolio/Experience';
 import Header from '@/components/portfolio/Header';
 import { Hero } from '@/components/portfolio/Hero';
-import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { ErrorBoundaryAsync } from '@/components/ErrorBoundaryAsync';
-import { useTheme } from '@/hooks';
-import { LoadingSpinner, LazyAbout, LazySkills, LazyProjects, LazyExperience, LazyContact } from '@/utils/lazyLoad';
+import { Projects } from '@/components/portfolio/Projects';
+import { Skills } from '@/components/portfolio/Skills';
 
 export default function Home() {
-  const { isDark } = useTheme();
-
   return (
-    <div className={isDark ? 'dark' : ''}>
-      <ErrorBoundary>
-        <Header />
-        <main className="overflow-x-clip">
-          <ErrorBoundary>
-            <Hero />
-          </ErrorBoundary>
-
-          <ErrorBoundary>
-            <Suspense fallback={<LoadingSpinner />}>
-              <LazyAbout />
-            </Suspense>
-          </ErrorBoundary>
-
-          <ErrorBoundaryAsync>
-            <Suspense fallback={<LoadingSpinner />}>
-              <LazyProjects />
-            </Suspense>
-          </ErrorBoundaryAsync>
-
-          <ErrorBoundary>
-            <Suspense fallback={<LoadingSpinner />}>
-              <LazySkills />
-            </Suspense>
-          </ErrorBoundary>
-
-          <ErrorBoundary>
-            <Suspense fallback={<LoadingSpinner />}>
-              <LazyExperience />
-            </Suspense>
-          </ErrorBoundary>
-
-          <ErrorBoundary>
-            <Suspense fallback={<LoadingSpinner />}>
-              <LazyContact />
-            </Suspense>
-          </ErrorBoundary>
-        </main>
-      </ErrorBoundary>
-    </div>
+    <>
+      <Header home />
+      <main id="main" className="overflow-x-clip">
+        <Hero />
+        <AgentDemo />
+        <About />
+        <Projects />
+        <Skills />
+        <Experience />
+        <Contact />
+      </main>
+    </>
   );
 }

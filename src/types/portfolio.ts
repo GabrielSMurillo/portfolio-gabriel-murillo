@@ -9,26 +9,13 @@ export interface Project {
   id: string;
   title: string;
   description: string;
-  detailedDescription: string;
-  problem: string;
-  approach: string;
-  results: string;
   techStack: string[];
   metrics: string[];
   githubUrl: string;
   demoUrl?: string;
   caseStudyUrl?: string;
-  imageUrl: string;
+  imageUrl?: string;
   category: ProjectCategory;
-  featured: boolean;
-  dateAdded?: string;
-  tags?: string[];
-}
-
-export interface Skill {
-  name: string;
-  category: 'ai-agents' | 'data-cloud' | 'software-api' | 'ml-clinical';
-  description?: string;
 }
 
 export interface SkillBlock {
@@ -40,12 +27,6 @@ export interface SkillBlock {
   skills: string[];
 }
 
-export interface ProfileHighlight {
-  value: string;
-  label: string;
-  detail: string;
-}
-
 export interface Experience {
   id: string;
   title: string;
@@ -54,23 +35,11 @@ export interface Experience {
   startDate: string;
   endDate?: string;
   current?: boolean;
+  /** One line shown on the home page in place of the full entry. The résumé keeps the full one. */
+  summary?: string;
   description: string[];
   technologies: string[];
   type: 'work' | 'education';
-}
-
-export interface PersonalInfo {
-  name: string;
-  fullName: string;
-  title: string;
-  description: string;
-  email: string;
-  location: string;
-  timezone: string;
-  englishLevel: string;
-  website: string;
-  linkedin: string;
-  github: string;
 }
 
 export interface ContactForm {
@@ -78,11 +47,4 @@ export interface ContactForm {
   email: string;
   message: string;
   projectType?: string;
-}
-
-export interface ApiResponse<T = unknown> {
-  success: boolean;
-  data?: T;
-  error?: string;
-  message?: string;
 }

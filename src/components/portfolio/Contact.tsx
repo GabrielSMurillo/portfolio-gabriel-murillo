@@ -1,22 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import * as m from 'motion/react-m';
+import { Github, Linkedin } from '@/components/icons';
+import { Reveal, SectionHeading } from '@/components/Reveal';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Button } from '../ui/button';
-import {
-  Mail,
-  Send,
-  Github,
-  Linkedin,
-  CheckCircle,
-  Clock,
-  Globe,
-} from 'lucide-react';
+import { Mail, Send, CheckCircle, Clock, Globe } from 'lucide-react';
 import { CONTACT_EMAIL, PROJECT_TYPES, SOCIAL_LINKS } from '@/utils/constants';
 import type { ContactForm } from '@/types';
 
-export const Contact: React.FC = () => {
+export function Contact() {
   const [formData, setFormData] = useState<ContactForm>({
     name: '',
     email: '',
@@ -56,7 +50,7 @@ export const Contact: React.FC = () => {
       }
     } catch (submitError) {
       console.error('Error submitting form:', submitError);
-      setError('Network error. Please try again.');
+      setError('Your message was not sent. Please use the email link on this page.');
     } finally {
       setIsSubmitting(false);
     }
@@ -98,78 +92,42 @@ export const Contact: React.FC = () => {
     },
   ];
 
-  const socialLinks = [
-    {
-      icon: Github,
-      label: 'GitHub',
-      href: SOCIAL_LINKS.github,
-      color: 'hover:text-gray-600',
-    },
-    {
-      icon: Linkedin,
-      label: 'LinkedIn',
-      href: SOCIAL_LINKS.linkedin,
-      color: 'hover:text-blue-600',
-    },
-    {
-      icon: Mail,
-      label: 'Email',
-      href: SOCIAL_LINKS.email,
-      color: 'hover:text-emerald-600',
-    },
-  ];
-
   const currentYear = new Date().getFullYear();
 
   return (
-    <section id="contact" className="py-20 bg-gradient-to-b from-muted/20 to-background">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl font-bold mb-4">Get In Touch</h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Let&apos;s connect on US remote AI / Data Engineering roles or Agent Production Readiness sprints
-          </p>
-        </motion.div>
+    <section id="contact" className="bg-linear-to-b from-muted/20 to-background py-20">
+      <div className="container mx-auto px-6">
+        <SectionHeading title="Get in touch">
+          Tell me about the role or the agent you want to put in production
+        </SectionHeading>
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
           {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
+          <Reveal x={-40} y={0} className="min-w-0">
             <Card className="p-6 lg:p-8">
               <CardHeader className="px-0 pt-0">
-                <CardTitle className="text-2xl">Send a Message</CardTitle>
+                <CardTitle className="text-2xl">Send a message</CardTitle>
               </CardHeader>
               <CardContent className="px-0 pb-0">
                 {isSubmitted ? (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-8"
+                    className="py-8 text-center"
                   >
-                    <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-                    <h3 className="text-xl font-semibold mb-2">Message Sent!</h3>
-                    <p className="text-muted-foreground mb-4">
+                    <CheckCircle className="mx-auto mb-4 h-16 w-16 text-green-500" />
+                    <h3 className="mb-2 text-xl font-semibold">Message sent</h3>
+                    <p className="mb-4 text-muted-foreground">
                       Thank you for reaching out. I&apos;ll respond shortly.
                     </p>
                     <Button onClick={() => setIsSubmitted(false)} variant="outline">
                       Send Another Message
                     </Button>
-                  </motion.div>
+                  </m.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
-                      <label htmlFor="name" className="block text-sm font-medium mb-2">
+                      <label htmlFor="name" className="mb-2 block text-sm font-medium">
                         Name
                       </label>
                       <input
@@ -181,14 +139,14 @@ export const Contact: React.FC = () => {
                         required
                         minLength={2}
                         maxLength={50}
-                        className="w-full px-4 py-3 border rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-transparent text-base"
+                        className="w-full rounded-lg border bg-background px-4 py-3 text-base focus:border-transparent focus:ring-2 focus:ring-primary"
                         placeholder="Your Name"
                         aria-required="true"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="email" className="block text-sm font-medium mb-2">
+                      <label htmlFor="email" className="mb-2 block text-sm font-medium">
                         Email
                       </label>
                       <input
@@ -198,22 +156,22 @@ export const Contact: React.FC = () => {
                         value={formData.email}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 border rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-transparent text-base"
+                        className="w-full rounded-lg border bg-background px-4 py-3 text-base focus:border-transparent focus:ring-2 focus:ring-primary"
                         placeholder="your.email@company.com"
                         aria-required="true"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="projectType" className="block text-sm font-medium mb-2">
-                        Inquiry Type
+                      <label htmlFor="projectType" className="mb-2 block text-sm font-medium">
+                        What is it about?
                       </label>
                       <select
                         id="projectType"
                         name="projectType"
                         value={formData.projectType}
                         onChange={handleInputChange}
-                        className="w-full px-4 py-3 border rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-transparent text-base"
+                        className="w-full rounded-lg border bg-background px-4 py-3 text-base focus:border-transparent focus:ring-2 focus:ring-primary"
                       >
                         {PROJECT_TYPES.map((type) => (
                           <option key={type} value={type}>
@@ -224,7 +182,7 @@ export const Contact: React.FC = () => {
                     </div>
 
                     <div>
-                      <label htmlFor="message" className="block text-sm font-medium mb-2">
+                      <label htmlFor="message" className="mb-2 block text-sm font-medium">
                         Message
                       </label>
                       <textarea
@@ -236,33 +194,31 @@ export const Contact: React.FC = () => {
                         minLength={10}
                         maxLength={1000}
                         rows={4}
-                        className="w-full px-4 py-3 border rounded-lg bg-background focus:ring-2 focus:ring-primary focus:border-transparent resize-none text-base"
+                        className="w-full resize-none rounded-lg border bg-background px-4 py-3 text-base focus:border-transparent focus:ring-2 focus:ring-primary"
                         placeholder="Share details about your role, team, or agentic engineering project..."
                         aria-required="true"
                       />
                     </div>
 
                     {error && (
-                      <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 rounded-lg text-red-600 dark:text-red-400 text-sm">
+                      <div
+                        role="alert"
+                        className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300"
+                      >
                         {error}
                       </div>
                     )}
 
-                    <Button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full"
-                      aria-label="Send message to Gabriel Murillo"
-                    >
+                    <Button type="submit" variant="glow" disabled={isSubmitting} className="w-full">
                       {isSubmitting ? (
                         <>
-                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                          <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
                           Sending...
                         </>
                       ) : (
                         <>
-                          <Send className="w-4 h-4 mr-2" />
-                          Send Message
+                          <Send className="mr-2 h-4 w-4" />
+                          Send message
                         </>
                       )}
                     </Button>
@@ -270,122 +226,80 @@ export const Contact: React.FC = () => {
                 )}
               </CardContent>
             </Card>
-          </motion.div>
+          </Reveal>
 
           {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
+          <Reveal x={40} y={0} className="min-w-0 space-y-8">
             {/* Contact Methods */}
             <div>
-              <h3 className="text-xl font-semibold mb-6">Connect Online</h3>
+              <h3 className="mb-6 text-xl font-semibold">Or reach me directly</h3>
               <div className="space-y-4">
                 {contactMethods.map((method) => (
-                  <motion.div
-                    key={method.label}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
+                  <m.div key={method.label} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                     <a
                       href={method.href}
                       target={method.external ? '_blank' : undefined}
                       rel={method.external ? 'noopener noreferrer' : undefined}
-                      className="block p-4 border rounded-lg hover:shadow-lg transition-all duration-300 group"
-                      aria-label={`Contact via ${method.label}: ${method.value}`}
+                      className="group block rounded-lg border p-4 transition-all duration-300 hover:shadow-lg"
                     >
                       <div className="flex items-center gap-4">
                         <div
-                          className={`w-12 h-12 bg-gradient-to-br ${method.color} rounded-lg flex items-center justify-center`}
+                          className={`h-12 w-12 bg-linear-to-br ${method.color} flex items-center justify-center rounded-lg`}
                         >
-                          <method.icon className="w-6 h-6 text-white" />
+                          <method.icon className="h-6 w-6 text-white" />
                         </div>
-                        <div className="flex-1 min-w-0">
+                        <div className="min-w-0 flex-1">
                           <div className="font-medium">{method.label}</div>
-                          <div className="text-sm text-muted-foreground truncate">
+                          <div className="truncate text-sm text-muted-foreground">
                             {method.value}
                           </div>
                         </div>
-                        <div className="text-muted-foreground group-hover:text-primary transition-colors">
+                        <div className="text-muted-foreground transition-colors group-hover:text-primary">
                           →
                         </div>
                       </div>
                     </a>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </div>
 
             {/* Availability */}
-            <Card className="p-6 bg-gradient-to-r from-primary/5 to-secondary/5 border-primary/20">
-              <CardContent className="p-0 space-y-4">
+            <Card className="border-primary/20 bg-linear-to-r from-primary/5 to-secondary/5 p-6">
+              <CardContent className="space-y-4 p-0">
                 <div className="flex items-center gap-4">
-                  <Clock className="w-8 h-8 text-primary shrink-0" />
+                  <Clock className="h-8 w-8 shrink-0 text-primary" />
                   <div>
-                    <h4 className="font-semibold">Bogotá, Colombia · UTC-5</h4>
+                    <h4 className="font-semibold">Bogotá, Colombia (UTC-5)</h4>
                     <p className="text-sm text-muted-foreground">
-                      Direct time zone overlap with US Eastern &amp; Central teams
+                      Same working day as US Eastern and Central teams
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <Globe className="w-8 h-8 text-primary shrink-0" />
+                  <Globe className="h-8 w-8 shrink-0 text-primary" />
                   <div>
-                    <h4 className="font-semibold">English C1 · US Remote Ready</h4>
+                    <h4 className="font-semibold">English C1, Spanish native</h4>
                     <p className="text-sm text-muted-foreground">
-                      Available for full-time US remote roles and Agent Production Readiness sprints
+                      Available for full-time remote roles and short contracts
                     </p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-
-            {/* Social Links */}
-            <div>
-              <h3 className="text-xl font-semibold mb-6">Profiles</h3>
-              <div className="flex gap-4">
-                {socialLinks.map((social) => (
-                  <Button
-                    key={social.label}
-                    variant="outline"
-                    size="icon"
-                    asChild
-                    className={social.color}
-                  >
-                    <a
-                      href={social.href}
-                      target={social.href.startsWith('http') ? '_blank' : undefined}
-                      rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      aria-label={social.label}
-                    >
-                      <social.icon className="w-5 h-5" />
-                    </a>
-                  </Button>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+          </Reveal>
         </div>
 
-        {/* Footer */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          viewport={{ once: true }}
-          className="text-center mt-16 pt-8 border-t"
-        >
-          <p className="text-muted-foreground mb-2">
-            Gabriel Santiago Murillo Barragán
-          </p>
-          <p className="text-sm text-muted-foreground">
-            © {currentYear} Gabriel Santiago Murillo Barragán. All rights reserved.
-          </p>
-        </motion.div>
+        <footer className="mt-16 flex flex-wrap justify-between gap-3 border-t pt-8 text-sm text-muted-foreground">
+          <p>© {currentYear} Gabriel Santiago Murillo Barragán</p>
+          <a
+            className="underline underline-offset-4 hover:text-foreground"
+            href="https://github.com/GabrielSMurillo/portfolio-gabriel-murillo"
+          >
+            Source code of this site
+          </a>
+        </footer>
       </div>
     </section>
   );
-};
+}
