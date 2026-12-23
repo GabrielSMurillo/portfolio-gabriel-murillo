@@ -1,265 +1,185 @@
 'use client';
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
-import { Badge } from '../ui/badge';
-import { Button } from '../ui/button';
-import { ExternalLink, Github, Filter, ChevronRight, Sparkles } from 'lucide-react';
+import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
+import { Check, ExternalLink } from 'lucide-react';
+import { Github } from '@/components/icons';
+import { Reveal, SectionHeading, followPointer } from '@/components/Reveal';
 import { projects } from '@/data/projects';
 import { SOCIAL_LINKS } from '@/utils/constants';
+import { Badge } from '../ui/badge';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import { ProjectCover } from './ProjectCover';
 
-const FLAGSHIP_ID = 'clinical-trial-evidence-agent';
+const [flagship, ...others] = projects;
+const categories = ['All', ...new Set(others.map((p) => p.category))];
 
-export const Projects: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-
-  const categories = [
-    'All',
-    'Agentic AI',
-    'Data Engineering',
-    'Healthcare AI',
-    'Epidemiological Modeling',
-    'Web & Systems',
-  ];
-
-  // The flagship already has its own banner above the grid.
-  const filteredProjects = projects.filter((project) =>
-    selectedCategory === 'All' ? project.id !== FLAGSHIP_ID : project.category === selectedCategory
-  );
+export function Projects() {
+  const [category, setCategory] = useState('All');
+  const shown = others.filter((p) => category === 'All' || p.category === category);
 
   return (
-    <section id="projects" className="py-20 bg-muted/20">
-      <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-4xl font-bold mb-4">Featured Projects</h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Public GitHub repositories with verified CI evals, model metrics, reproducible pipelines, and full-stack engineering
-          </p>
-        </motion.div>
+    <section id="projects" className="bg-background py-20">
+      <div className="container mx-auto px-6">
+        <SectionHeading title="Featured projects">
+          Public code you can read, with results you can check
+        </SectionHeading>
 
-        {/* Live Flagship Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="max-w-5xl mx-auto mb-10"
-        >
-          <Card className="border-primary/30 bg-gradient-to-r from-primary/5 via-background to-cyan-500/5">
-            <CardContent className="p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30">
-                    <Sparkles className="w-3.5 h-3.5 mr-1" />
-                    Flagship Project — Live
-                  </Badge>
-                  <span className="text-xs text-muted-foreground">
-                    13/13 CI Agent Evals · 50+ Pytest tests
-                  </span>
-                </div>
-                <h3 className="text-xl font-bold">
-                  Clinical Trial Eligibility &amp; Evidence Triage Agent
-                </h3>
-                <p className="text-sm text-muted-foreground max-w-3xl">
-                  Matches synthetic patients to recruiting trials and cites PubMed evidence. Rules decide
-                  eligibility, the model explains it, and any answer that cites a source it did not retrieve
-                  is discarded.
-                </p>
+        <Reveal className="mx-auto mb-14 max-w-6xl">
+          <Card
+            onPointerMove={followPointer}
+            className="spotlight group grid overflow-hidden border-cyan-500/30 bg-linear-to-br from-blue-500/10 via-card to-cyan-500/10 shadow-xl shadow-cyan-500/5 lg:grid-cols-2"
+          >
+            <div className="flex flex-col justify-center gap-4 p-6 sm:p-9">
+              <p className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+                Main project, live now
+              </p>
+              <h3 className="text-2xl font-bold tracking-tight md:text-3xl">{flagship.title}</h3>
+              <p className="text-muted-foreground">{flagship.description}</p>
+              <p className="text-muted-foreground">
+                All 13 eval cases and more than 50 tests pass in CI. The case study also covers what
+                those tests do not prove.
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {['Google ADK', 'MCP', 'FastAPI', 'Next.js', 'Cloud Run'].map((tech) => (
+                  <li key={tech}>
+                    <Badge variant="outline">{tech}</Badge>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-1 flex flex-wrap gap-3">
+                <Button variant="glow" asChild>
+                  <Link href={flagship.caseStudyUrl!}>Read the case study</Link>
+                </Button>
+                <Button variant="secondary" asChild>
+                  <a href={flagship.demoUrl}>
+                    Live demo
+                    <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button variant="outline" asChild>
+                  <a href={flagship.githubUrl}>
+                    <Github className="mr-2 h-4 w-4" />
+                    Code
+                  </a>
+                </Button>
               </div>
-              <div className="flex flex-col items-start md:items-end gap-3 shrink-0">
-                <div className="flex flex-wrap gap-1.5 md:max-w-xs md:justify-end">
-                  {['Google ADK', 'MCP', 'FastAPI', 'Cloud Run', 'CI Agent Evals', 'LLM FinOps'].map(
-                    (tag) => (
-                      <Badge key={tag} variant="outline" className="text-xs">
-                        {tag}
-                      </Badge>
-                    )
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button size="sm" asChild>
-                    <Link href="/projects/clinical-trial-evidence-agent">Read Case Study</Link>
-                  </Button>
-                  <Button size="sm" variant="secondary" asChild>
-                    <a
-                      href="https://clinical-trial-evidence-agent.vercel.app"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Live Demo
-                      <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
-                    </a>
-                  </Button>
-                  <Button size="sm" variant="outline" asChild>
-                    <a
-                      href="https://github.com/GabrielSMurillo/clinical-trial-evidence-agent"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Github className="w-4 h-4 mr-2" />
-                      View Repo
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </CardContent>
+            </div>
+            <div className="relative min-h-60 overflow-hidden bg-slate-950 lg:min-h-96">
+              <Image
+                src={flagship.imageUrl!}
+                alt="The agent’s screen: patient settings, checks passed and a cited summary"
+                fill
+                sizes="(max-width: 1024px) 100vw, 580px"
+                className="object-cover object-left-top transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
           </Card>
-        </motion.div>
+        </Reveal>
 
-        {/* Category Filter */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          viewport={{ once: true }}
-          className="flex justify-center mb-12"
-        >
-          <div className="flex flex-wrap justify-center gap-2 p-1 bg-background rounded-lg border">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                variant={selectedCategory === category ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setSelectedCategory(category)}
-                className="rounded-md"
+        <Reveal className="mb-10 flex justify-center">
+          <div
+            role="group"
+            aria-label="Filter projects"
+            className="flex flex-wrap justify-center gap-1 rounded-xl border bg-card p-1.5"
+          >
+            {categories.map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={category === name}
+                onClick={() => setCategory(name)}
+                className="relative min-h-10 rounded-lg px-4 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:text-white"
               >
-                <Filter className="w-4 h-4 mr-2" />
-                {category}
-              </Button>
+                {category === name && (
+                  <m.span
+                    layoutId="filter"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-lg bg-blue-600"
+                  />
+                )}
+                <span className="relative">{name}</span>
+              </button>
             ))}
           </div>
-        </motion.div>
+        </Reveal>
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="h-full flex flex-col group hover:shadow-xl transition-all duration-300 overflow-hidden">
-                {/* Project Image */}
-                <div className="relative h-52 bg-gradient-to-br from-primary/20 to-secondary/20 overflow-hidden">
-                  <div className="absolute top-4 left-4 z-10 flex gap-2">
-                    <Badge className="bg-primary text-primary-foreground">
-                      {project.category}
-                    </Badge>
+        <m.ul layout className="mx-auto flex max-w-6xl flex-wrap justify-center gap-7">
+          <AnimatePresence mode="popLayout">
+            {shown.map((project) => (
+              <m.li
+                key={project.id}
+                layout
+                initial={{ opacity: 0, scale: 0.94 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.35 }}
+                className="w-full sm:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.2rem)]"
+              >
+                <Card
+                  onPointerMove={followPointer}
+                  className="spotlight group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10"
+                >
+                  <div className="relative h-44 overflow-hidden bg-slate-950">
+                    {project.imageUrl ? (
+                      <Image
+                        src={project.imageUrl}
+                        alt=""
+                        fill
+                        sizes="(max-width: 640px) 100vw, 400px"
+                        className={`${project.id === 'portfolio-gabriel-murillo' ? 'object-contain p-6' : 'object-cover'} transition-transform duration-500 group-hover:scale-105`}
+                      />
+                    ) : (
+                      <ProjectCover id={project.id} />
+                    )}
                   </div>
-                  {project.imageUrl && (
-                    <Image
-                      src={project.imageUrl}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-
-                <CardHeader>
-                  <CardTitle className="text-xl">{project.title}</CardTitle>
-                </CardHeader>
-
-                <CardContent className="space-y-4 flex-1 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    <p className="text-sm text-muted-foreground">{project.description}</p>
-
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.map((tech) => (
-                        <Badge key={tech} variant="outline" className="text-xs">
-                          {tech}
-                        </Badge>
-                      ))}
+                  <div className="flex flex-1 flex-col gap-4 p-5">
+                    <div>
+                      <h3 className="text-lg font-semibold">{project.title}</h3>
+                      <p className="mt-2 text-sm text-muted-foreground">{project.description}</p>
                     </div>
-
-                    {/* Verified Metrics */}
-                    <div className="space-y-1.5">
+                    <ul className="space-y-1.5 text-sm font-medium">
                       {project.metrics.map((metric) => (
-                        <div key={metric} className="flex items-center gap-2 text-sm">
-                          <div className="w-2 h-2 bg-green-500 rounded-full shrink-0" />
-                          <span className="text-green-600 dark:text-green-400 font-medium">
-                            {metric}
-                          </span>
-                        </div>
+                        <li key={metric} className="flex gap-2">
+                          <Check
+                            aria-hidden="true"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
+                          />
+                          {metric}
+                        </li>
                       ))}
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    <Button variant="outline" size="sm" className="flex-1 group" asChild>
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                        <Github className="w-4 h-4 mr-2" />
-                        View on GitHub
-                        <ChevronRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
+                    </ul>
+                    <p className="mt-auto text-sm text-muted-foreground">
+                      {project.techStack.join(', ')}
+                    </p>
+                    <Button variant="outline" size="sm" className="relative z-10" asChild>
+                      <a href={project.githubUrl}>
+                        <Github className="mr-2 h-4 w-4" />
+                        View code<span className="sr-only"> of {project.title}</span>
                       </a>
                     </Button>
-                    {project.caseStudyUrl && (
-                      <Button size="sm" asChild>
-                        <Link href={project.caseStudyUrl}>Case Study</Link>
-                      </Button>
-                    )}
-                    {project.demoUrl && (
-                      <Button size="sm" variant="secondary" asChild>
-                        <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                          {project.id === 'portfolio-gabriel-murillo' ? 'Live Site' : 'Live Demo'}
-                          <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
-                        </a>
-                      </Button>
-                    )}
                   </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
+                </Card>
+              </m.li>
+            ))}
+          </AnimatePresence>
+        </m.ul>
 
-        {/* Empty State */}
-        {filteredProjects.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-12"
-          >
-            <p className="text-muted-foreground mb-4">
-              No projects found in {selectedCategory} category.
-            </p>
-            <Button onClick={() => setSelectedCategory('All')}>View All Projects</Button>
-          </motion.div>
-        )}
-
-        {/* View More */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          viewport={{ once: true }}
-          className="text-center mt-12"
-        >
+        <p className="mt-12 text-center">
           <Button variant="outline" size="lg" asChild>
-            <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">
-              <Github className="w-5 h-5 mr-2" />
-              View More on GitHub
-              <ExternalLink className="w-4 h-4 ml-2" />
+            <a href={SOCIAL_LINKS.github}>
+              <Github className="mr-2 h-5 w-5" />
+              More on GitHub
             </a>
           </Button>
-        </motion.div>
+        </p>
       </div>
     </section>
   );
-};
+}

@@ -33,7 +33,7 @@ describe('Validation Utils', () => {
         name: 'John Doe',
         email: 'john@example.com',
         message: 'This is a test message with enough characters.',
-        projectType: 'Consultation'
+        projectType: 'Consultation',
       };
 
       expect(() => validateContactForm(validData)).not.toThrow();

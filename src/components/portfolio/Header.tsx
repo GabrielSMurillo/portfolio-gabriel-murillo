@@ -1,215 +1,169 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { AnimatePresence, useScroll } from 'motion/react';
+import * as m from 'motion/react-m';
+import { Mail, Menu, Moon, Sun, X } from 'lucide-react';
+import { Github } from '@/components/icons';
 import { Button } from '@/components/ui/button';
-import { Moon, Sun, Menu, X, Mail, Github, Linkedin } from 'lucide-react';
-import { useTheme, useScroll, useSmoothScroll, usePerformanceMonitoring } from '@/hooks';
-import { NAVIGATION_ITEMS, SOCIAL_LINKS } from '@/utils';
+import { useTheme } from '@/hooks/useTheme';
+import { SOCIAL_LINKS } from '@/utils/constants';
 
-const Header: React.FC = React.memo(() => {
-  const { toggleTheme, isDark } = useTheme();
-  const { isScrolled } = useScroll(20);
-  const { scrollToSection } = useSmoothScroll();
-  const { shouldUseReducedAnimations } = usePerformanceMonitoring();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const sections = ['about', 'projects', 'skills', 'experience'];
+const linkClass =
+  'relative py-2 text-sm font-medium text-white/75 transition-colors hover:text-white aria-[current]:text-white';
 
-  const handleNavClick = (href: string) => {
-    scrollToSection(href);
-    setIsMobileMenuOpen(false);
-  };
+function ThemeButton() {
+  const { isDark, toggleTheme } = useTheme();
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggleTheme}
+      aria-label="Switch between light and dark mode"
+      className="text-white hover:bg-white/10 hover:text-white"
+    >
+      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+    </Button>
+  );
+}
+
+/** Pass `home` on the home page, where the header sits over the hero and tracks sections. */
+export default function Header({ home = false }: { home?: boolean }) {
+  const { scrollYProgress } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+
+  useEffect(() => {
+    if (!home) return;
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(e.target.id);
+          else setActive((current) => (current === e.target.id ? '' : current));
+        }
+      },
+      { rootMargin: '-45% 0px -50%' }
+    );
+    for (const id of sections) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
+    };
+  }, [home]);
+
+  const solid = !home || scrolled || open;
 
   return (
-    <motion.header
-      initial={shouldUseReducedAnimations() ? {} : { y: -100 }}
-      animate={shouldUseReducedAnimations() ? {} : { y: 0 }}
-      transition={shouldUseReducedAnimations() ? {} : { duration: 0.5 }}
-      className={`fixed top-0 w-full z-50 transition-all duration-300 gpu-accelerated smooth-gpu-transition ${
-        isScrolled
-          ? 'bg-background/95 backdrop-blur-md border-b border-border shadow-lg'
-          : 'bg-background/80 backdrop-blur-sm'
+    <header
+      className={`${home ? 'fixed' : 'sticky'} top-0 z-50 w-full text-white transition-colors duration-300 print:hidden ${
+        solid ? 'bg-slate-950/90 shadow-lg shadow-slate-950/20 backdrop-blur-md' : ''
       }`}
     >
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <motion.a
-            href="#"
-            aria-label="Home - Gabriel Murillo"
-            className="flex items-center gap-2 group gpu-accelerated"
-            whileHover={shouldUseReducedAnimations() ? {} : { scale: 1.02 }}
+      <div className="container mx-auto flex h-16 items-center justify-between gap-4 px-6">
+        <Link
+          href="/"
+          className="bg-linear-to-r from-cyan-300 to-blue-400 bg-clip-text text-xl font-bold text-transparent"
+        >
+          Gabriel Murillo
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+          {sections.map((id) => (
+            <Link
+              key={id}
+              href={`/#${id}`}
+              className={`${linkClass} capitalize`}
+              aria-current={active === id ? 'location' : undefined}
+            >
+              {id}
+              {active === id && (
+                <m.span
+                  layoutId="active-section"
+                  className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-cyan-400"
+                />
+              )}
+            </Link>
+          ))}
+          <Link href="/resume" className={linkClass}>
+            Résumé
+          </Link>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <ThemeButton />
+          <Button variant="glass" size="sm" className="hidden lg:inline-flex" asChild>
+            <a href={SOCIAL_LINKS.github}>
+              <Github className="mr-2 h-3.5 w-3.5" />
+              GitHub
+            </a>
+          </Button>
+          <Button
+            variant="success"
+            size="sm"
+            className="hidden animate-glow md:inline-flex"
+            asChild
           >
-            <span className="font-bold text-xl bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              Gabriel Murillo
-            </span>
-          </motion.a>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            {NAVIGATION_ITEMS.map((item) => (
-              <button
-                key={item.href}
-                onClick={() => handleNavClick(item.href)}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors font-medium relative group"
-                aria-label={`Navigate to ${item.label} section`}
-              >
-                {item.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
-              </button>
-            ))}
-          </nav>
-
-          {/* Actions */}
-          <div className="flex items-center gap-3">
-            {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              className="hidden md:flex"
-              aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </Button>
-
-            {/* CTA Buttons */}
-            <div className="hidden md:flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                className="border-cyan-500/50 text-cyan-400 hover:border-cyan-400 hover:bg-cyan-500/10 hover:text-cyan-300 transition-all duration-300 shadow-sm hover:shadow-cyan-500/20"
-                asChild
-              >
-                <a
-                  href={SOCIAL_LINKS.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Gabriel Murillo on GitHub"
-                >
-                  <Github className="h-3.5 w-3.5 mr-2" />
-                  GitHub
-                </a>
-              </Button>
-              <Button
-                size="sm"
-                className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold shadow-lg shadow-green-500/25 animate-pulse-glow relative"
-                asChild
-              >
-                <a href="#contact" aria-label="Contact Gabriel Murillo" className="flex items-center">
-                  <Mail className="h-3.5 w-3.5 mr-2 relative z-10" />
-                  <span className="relative z-10">Contact Me</span>
-                </a>
-              </Button>
-            </div>
-
-            {/* Mobile Menu Toggle */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label={`${isMobileMenuOpen ? 'Close' : 'Open'} mobile menu`}
-            >
-              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
-          </div>
+            <Link href="/#contact">
+              <Mail className="mr-2 h-3.5 w-3.5" />
+              Contact me
+            </Link>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-white hover:bg-white/10 hover:text-white md:hidden"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
         </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={shouldUseReducedAnimations() ? {} : { opacity: 0, y: -20 }}
-              animate={shouldUseReducedAnimations() ? {} : { opacity: 1, y: 0 }}
-              exit={shouldUseReducedAnimations() ? {} : { opacity: 0, y: -20 }}
-              transition={shouldUseReducedAnimations() ? {} : { duration: 0.3 }}
-              className="md:hidden mt-4 p-4 bg-background border rounded-lg gpu-accelerated"
-            >
-              <nav className="flex flex-col gap-4">
-                {NAVIGATION_ITEMS.map((item) => (
-                  <button
-                    key={item.href}
-                    onClick={() => handleNavClick(item.href)}
-                    className="text-left text-foreground hover:text-primary transition-colors font-medium py-2"
-                    aria-label={`Navigate to ${item.label} section`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-
-                <div className="flex flex-col gap-2 pt-4 border-t">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="border-cyan-500/50 text-cyan-400 hover:border-cyan-400 hover:bg-cyan-500/10 hover:text-cyan-300 transition-all duration-300 shadow-sm hover:shadow-cyan-500/20"
-                    asChild
-                  >
-                    <a
-                      href={SOCIAL_LINKS.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Gabriel Murillo on GitHub"
-                    >
-                      <Github className="h-4 w-4 mr-2" />
-                      GitHub Profile
-                    </a>
-                  </Button>
-                  <Button
-                    size="sm"
-                    className="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-semibold shadow-lg shadow-green-500/25 animate-pulse-glow relative w-full"
-                    asChild
-                  >
-                    <a
-                      href="#contact"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      aria-label="Contact Gabriel Murillo"
-                      className="flex items-center justify-center"
-                    >
-                      <Mail className="h-4 w-4 mr-2 relative z-10" />
-                      <span className="relative z-10">Contact Me</span>
-                    </a>
-                  </Button>
-                </div>
-
-                <div className="flex gap-4 pt-4 border-t">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={toggleTheme}
-                    aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-                  >
-                    {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-                  </Button>
-                  <Button variant="ghost" size="icon" asChild>
-                    <a
-                      href={SOCIAL_LINKS.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="GitHub Profile"
-                    >
-                      <Github className="h-5 w-5" />
-                    </a>
-                  </Button>
-                  <Button variant="ghost" size="icon" asChild>
-                    <a
-                      href={SOCIAL_LINKS.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="LinkedIn Profile"
-                    >
-                      <Linkedin className="h-5 w-5" />
-                    </a>
-                  </Button>
-                </div>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
-    </motion.header>
+
+      <AnimatePresence>
+        {open && (
+          <m.nav
+            aria-label="Main"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-t border-white/10 px-6 md:hidden"
+            onClick={() => setOpen(false)}
+          >
+            <div className="flex flex-col py-3">
+              {sections.map((id) => (
+                <Link key={id} href={`/#${id}`} className="py-3 font-medium capitalize">
+                  {id}
+                </Link>
+              ))}
+              <Link href="/resume" className="py-3 font-medium">
+                Résumé
+              </Link>
+              <Link href="/#contact" className="py-3 font-medium text-emerald-300">
+                Contact me
+              </Link>
+            </div>
+          </m.nav>
+        )}
+      </AnimatePresence>
+
+      <m.div
+        aria-hidden="true"
+        className="h-0.5 origin-left bg-linear-to-r from-cyan-400 via-blue-500 to-emerald-400"
+        style={{ scaleX: scrollYProgress }}
+      />
+    </header>
   );
-});
-
-Header.displayName = 'Header';
-
-export default Header;
+}

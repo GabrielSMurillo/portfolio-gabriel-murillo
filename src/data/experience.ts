@@ -71,6 +71,7 @@ export const experiences: Experience[] = [
     startDate: 'Sep 2024',
     endDate: 'Mar 2025',
     type: 'work',
+    summary: 'Taught Python, SQL, and applied data analysis to 100+ students and professionals',
     description: [
       'Taught Python, SQL, and applied data analysis to 100+ students and professionals',
       'Designed hands-on curricula and practical workshops focused on reproducible analytical workflows',
@@ -86,12 +87,19 @@ export const experiences: Experience[] = [
     startDate: 'Jan 2023',
     endDate: 'Sep 2023',
     type: 'work',
+    summary:
+      'Supervised operations teams with KPI tracking, SLA monitoring, and automated reporting',
     description: [
       'Supervised operations teams using quantitative KPI tracking and structured SLA monitoring',
       'Built automated operational reporting workflows to surface bottlenecks and service quality trends',
       'Guided team coaching and day-to-day execution through clear analytical metrics',
     ],
-    technologies: ['Operational Analytics', 'KPI Tracking', 'Automated Reporting', 'Operations Leadership'],
+    technologies: [
+      'Operational Analytics',
+      'KPI Tracking',
+      'Automated Reporting',
+      'Operations Leadership',
+    ],
   },
   {
     id: 'teleperformance-customer-service',
@@ -101,7 +109,10 @@ export const experiences: Experience[] = [
     startDate: 'Jun 2022',
     endDate: 'Dec 2022',
     type: 'work',
-    description: ['Worked in customer service before moving to the supervisor role in January 2023'],
+    summary: 'Worked in customer service before moving to the supervisor role in January 2023',
+    description: [
+      'Worked in customer service before moving to the supervisor role in January 2023',
+    ],
     technologies: ['Customer Service'],
   },
   {
@@ -112,7 +123,9 @@ export const experiences: Experience[] = [
     startDate: '2022',
     endDate: '2025',
     type: 'education',
-    description: ['Clinical foundations that now inform my HealthTech and clinical-evidence projects'],
+    description: [
+      'Clinical foundations that now inform my HealthTech and clinical-evidence projects',
+    ],
     technologies: ['Medical Foundations'],
   },
   {

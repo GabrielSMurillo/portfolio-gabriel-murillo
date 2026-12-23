@@ -1,10 +1,10 @@
-import type { ProfileHighlight, SkillBlock } from '@/types';
+import type { SkillBlock } from '@/types';
 
 export const skillBlocks: SkillBlock[] = [
   {
     id: 'ai-agents',
     title: 'AI & Agentic Systems',
-    subtitle: 'Production agent orchestration, reliability evals, cost governance, and safety boundaries',
+    subtitle: 'Building agents, testing them, and limiting what they can do and spend',
     badge: 'Production',
     color: 'from-violet-500 to-indigo-600',
     skills: [
@@ -23,7 +23,7 @@ export const skillBlocks: SkillBlock[] = [
   {
     id: 'data-cloud',
     title: 'Data & Cloud (GCP)',
-    subtitle: 'Analytical warehousing, transformation pipelines, serverless serving, and BI observability',
+    subtitle: 'Warehouses, pipelines, serverless services and dashboards',
     badge: 'GCP Core',
     color: 'from-blue-500 to-cyan-500',
     skills: [
@@ -40,7 +40,7 @@ export const skillBlocks: SkillBlock[] = [
   {
     id: 'software-api',
     title: 'Software & API Engineering',
-    subtitle: 'Typed services, full-stack interfaces, containerization, and CI automation',
+    subtitle: 'Services, interfaces, containers and automated delivery',
     badge: 'Full-Stack',
     color: 'from-emerald-500 to-teal-600',
     skills: [
@@ -57,7 +57,7 @@ export const skillBlocks: SkillBlock[] = [
   {
     id: 'ml-clinical',
     title: 'Applied ML & Clinical Domain',
-    subtitle: 'Medical imaging, respiratory audio, epidemiological modeling, and clinical foundations',
+    subtitle: 'Medical images, lung audio, disease modeling and clinical training',
     badge: 'HealthTech',
     color: 'from-rose-500 to-orange-500',
     skills: [
@@ -72,34 +72,3 @@ export const skillBlocks: SkillBlock[] = [
     ],
   },
 ];
-
-export const profileHighlights: ProfileHighlight[] = [
-  {
-    value: 'ADK · MCP',
-    label: 'Production Agent Systems',
-    detail: 'CI Evals, LLM FinOps & Guardrails',
-  },
-  {
-    value: 'GCP Stack',
-    label: 'Cloud Data Engineering',
-    detail: 'BigQuery · Dataform · Cloud Run · Pub/Sub',
-  },
-  {
-    value: '100+ Students',
-    label: 'Technical Teaching',
-    detail: 'FESNA Python & Data Lecturer',
-  },
-  {
-    value: 'UTC-5 · C1',
-    label: 'US Remote Overlap',
-    detail: 'Bogotá, Colombia · English C1',
-  },
-];
-
-export const getSkillsByCategory = (categoryId: SkillBlock['id']) => {
-  return skillBlocks.find((block) => block.id === categoryId)?.skills || [];
-};
-
-export const getAllSkills = () => {
-  return skillBlocks.flatMap((block) => block.skills);
-};

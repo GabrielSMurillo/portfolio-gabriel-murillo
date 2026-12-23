@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom';
 
 // Mock next/router
 jest.mock('next/router', () => ({
@@ -19,9 +19,9 @@ jest.mock('next/router', () => ({
         off: jest.fn(),
         emit: jest.fn(),
       },
-    }
+    };
   },
-}))
+}));
 
 // Mock next/navigation
 jest.mock('next/navigation', () => ({
@@ -33,18 +33,18 @@ jest.mock('next/navigation', () => ({
       back: jest.fn(),
       prefetch: jest.fn(),
       forward: jest.fn(),
-    }
+    };
   },
   useSearchParams() {
-    return new URLSearchParams()
+    return new URLSearchParams();
   },
   usePathname() {
-    return '/'
+    return '/';
   },
-}))
+}));
 
-// Mock framer-motion
-jest.mock('framer-motion', () => ({
+// Mock motion
+jest.mock('motion/react', () => ({
   motion: {
     div: ({ children, ...props }) => <div {...props}>{children}</div>,
     span: ({ children, ...props }) => <span {...props}>{children}</span>,
@@ -54,4 +54,4 @@ jest.mock('framer-motion', () => ({
     a: ({ children, ...props }) => <a {...props}>{children}</a>,
   },
   AnimatePresence: ({ children }) => <>{children}</>,
-}))
+}));
