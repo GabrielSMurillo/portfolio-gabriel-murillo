@@ -6,7 +6,7 @@ import { Magnetic } from '@/components/animations/Magnetic';
 import { SpaceBackground } from '@/components/animations/SpaceBackground';
 import { Github, Linkedin } from '@/components/icons';
 import { Button } from '@/components/ui/button';
-import { SOCIAL_LINKS } from '@/utils/constants';
+import { SOCIAL_LINKS, TAGLINE } from '@/utils/constants';
 
 const social = [
   {
@@ -62,7 +62,7 @@ export function Hero() {
               className="mb-5 animate-rise text-2xl font-bold text-balance text-emerald-400 md:text-4xl"
               style={delay(0.16)}
             >
-              LLM agents that hold up in production
+              {TAGLINE}
             </p>
 
             <p

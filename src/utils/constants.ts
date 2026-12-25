@@ -1,4 +1,5 @@
 export const SITE_URL = 'https://gabrielmurillo.dev';
+export const TAGLINE = 'Production-ready AI agents and data pipelines';
 export const CONTACT_EMAIL = 'santiagomurillob@gmail.com';
 
 export const NAVIGATION_ITEMS = [

@@ -96,8 +96,31 @@ test('résumé prints on one page', async ({ page }) => {
   expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
 });
 
+test('the header fits every screen width', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [320, 640, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const right = await page
+      .locator('header > div')
+      .first()
+      .evaluate((row) =>
+        Math.max(
+          ...[...row.querySelectorAll('a, button')].map((e) => e.getBoundingClientRect().right)
+        )
+      );
+    expect(right, `${width}px`).toBeLessThanOrEqual(width);
+  }
+});
+
 test('metadata files and share image are served', async ({ request }) => {
-  for (const path of ['/sitemap.xml', '/robots.txt', '/opengraph-image', '/favicon.ico']) {
+  for (const path of [
+    '/sitemap.xml',
+    '/robots.txt',
+    '/opengraph-image',
+    '/favicon.ico',
+    '/favicon.svg',
+    '/img/logo.svg',
+  ]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
 });
