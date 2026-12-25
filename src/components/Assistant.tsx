@@ -126,6 +126,16 @@ export function Assistant() {
                     {s}
                   </button>
                 ))}
+                <p className="pt-2 text-slate-300">
+                  Hiring for a role?{' '}
+                  <Link
+                    href="/fit"
+                    onClick={() => setOpen(false)}
+                    className="text-cyan-200 underline underline-offset-4 hover:no-underline"
+                  >
+                    Compare a job description
+                  </Link>
+                </p>
               </div>
             )}
             {messages.map((message, i) =>

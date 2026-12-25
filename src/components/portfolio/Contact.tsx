@@ -1,12 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import * as m from 'motion/react-m';
 import { Github, Linkedin } from '@/components/icons';
 import { Reveal, SectionHeading } from '@/components/Reveal';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Button } from '../ui/button';
-import { Mail, Send, CheckCircle, Clock, Globe } from 'lucide-react';
+import { Mail, Send, CheckCircle, Clock, Globe, ListChecks } from 'lucide-react';
 import { CONTACT_EMAIL, PROJECT_TYPES, SOCIAL_LINKS } from '@/utils/constants';
 import type { ContactForm } from '@/types';
 
@@ -283,6 +284,18 @@ export function Contact() {
                     <p className="text-sm text-muted-foreground">
                       Available for full-time remote roles and short contracts
                     </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <ListChecks className="h-8 w-8 shrink-0 text-primary" />
+                  <div>
+                    <h4 className="font-semibold">Hiring for a role?</h4>
+                    <Link
+                      href="/fit"
+                      className="text-sm text-primary underline underline-offset-4 hover:no-underline"
+                    >
+                      Compare a job description with my profile
+                    </Link>
                   </div>
                 </div>
               </CardContent>
