@@ -124,7 +124,7 @@ export const projects: Project[] = [
       'Tested with Jest and Playwright',
     ],
     githubUrl: 'https://github.com/GabrielSMurillo/portfolio-gabriel-murillo',
-    imageUrl: '/img/logo.webp',
+    imageUrl: '/img/logo.svg',
     category: 'Web & Systems',
   },
 ];

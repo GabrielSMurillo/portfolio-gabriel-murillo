@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, useScroll } from 'motion/react';
 import * as m from 'motion/react-m';
@@ -72,12 +73,20 @@ export default function Header({ home = false }: { home?: boolean }) {
       <div className="container mx-auto flex h-16 items-center justify-between gap-4 px-6">
         <Link
           href="/"
-          className="bg-linear-to-r from-cyan-300 to-blue-400 bg-clip-text text-xl font-bold text-transparent"
+          className="flex shrink-0 items-center gap-2 text-xl font-bold whitespace-nowrap lg:gap-2.5"
         >
+          <Image
+            src="/img/logo.svg"
+            alt=""
+            width={40}
+            height={40}
+            preload
+            className="size-8 lg:size-10"
+          />
           Gabriel Murillo
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-3 md:flex lg:gap-7">
           {sections.map((id) => (
             <Link
               key={id}
