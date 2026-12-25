@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/GabrielSMurillo/portfolio-gabriel-murillo/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielSMurillo/portfolio-gabriel-murillo/actions/workflows/ci.yml)
 
-Personal engineering portfolio built with **Next.js 16** (App Router), **React 19**, **TypeScript**, and **Tailwind CSS 4**, deployed at [portfolio-gabriel-murillo.vercel.app](https://portfolio-gabriel-murillo.vercel.app).
+Personal engineering portfolio built with **Next.js 16** (App Router), **React 19**, **TypeScript**, and **Tailwind CSS 4**, deployed at [gabrielmurillo.dev](https://gabrielmurillo.dev).
 
 ## Focus
 
@@ -82,7 +82,7 @@ Set `RESEND_API_KEY` and `CONTACT_EMAIL` in the hosting settings. If either is m
 ## Contact
 
 **Gabriel Santiago Murillo Barragán** · AI & Data Engineer  
-- Portfolio: [portfolio-gabriel-murillo.vercel.app](https://portfolio-gabriel-murillo.vercel.app)
+- Portfolio: [gabrielmurillo.dev](https://gabrielmurillo.dev)
 - LinkedIn: [linkedin.com/in/gabriel-santiago-murillo01](https://www.linkedin.com/in/gabriel-santiago-murillo01/)
 - GitHub: [github.com/GabrielSMurillo](https://github.com/GabrielSMurillo)
 - Email: [santiagomurillob@gmail.com](mailto:santiagomurillob@gmail.com)
