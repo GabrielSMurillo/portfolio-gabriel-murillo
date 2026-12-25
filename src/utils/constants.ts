@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://portfolio-gabriel-murillo.vercel.app';
+export const SITE_URL = 'https://gabrielmurillo.dev';
 export const CONTACT_EMAIL = 'santiagomurillob@gmail.com';
 
 export const NAVIGATION_ITEMS = [
