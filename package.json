@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "type-check": "next typegen && tsc --noEmit",
     "test": "jest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "eval:assistant": "node scripts/eval-assistant.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.4",
