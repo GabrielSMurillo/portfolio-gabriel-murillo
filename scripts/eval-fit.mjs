@@ -71,7 +71,7 @@ You have:
       [/looker/i, [S]],
       [/degree/i, [P, S]],
       [/kubernetes/i, [N, P]],
-      [/terraform/i, [N]],
+      [/terraform/i, [S, P]],
       [/authorization|visa/i, [N]],
     ],
   },
