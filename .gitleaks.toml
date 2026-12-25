@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Example Resend key from a 2025 deployment guide, still in git history"
+regexes = ['''^re_123456789\.*$''']
