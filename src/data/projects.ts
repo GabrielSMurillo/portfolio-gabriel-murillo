@@ -43,6 +43,22 @@ export const projects: Project[] = [
     category: 'Data Engineering',
   },
   {
+    id: 'client-file-onboarding',
+    title: 'Client File Onboarding',
+    description:
+      'Every client sends the same data in a different shape. This demo maps each file to one format, asks a person only about unclear columns, and loads it once or not at all.',
+    techStack: ['Python', 'FastAPI', 'PostgreSQL', 'Pub/Sub', 'Cloud Run', 'Terraform'],
+    metrics: [
+      '60 of 86 test columns mapped without review, none wrong',
+      'Repeated messages never load a file twice',
+      'Failed files are set aside and replayed in one click',
+    ],
+    githubUrl: 'https://github.com/GabrielSMurillo/client-file-onboarding',
+    demoUrl: 'https://client-file-onboarding-73e3x5mexq-uc.a.run.app',
+    imageUrl: '/img/client-file-onboarding.webp',
+    category: 'Data Engineering',
+  },
+  {
     id: 'agent-release-check',
     title: 'Agent Release Check',
     description:
