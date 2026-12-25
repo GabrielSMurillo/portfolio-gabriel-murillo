@@ -1,132 +1,69 @@
-import type { Experience } from '@/types';
+export type Job = {
+  title: string;
+  org: string;
+  dates: string;
+  points: string[];
+};
 
-export const experiences: Experience[] = [
+export const jobs: Job[] = [
   {
-    id: 'production-ai-data',
-    title: 'Data & AI Engineer (Production)',
-    company: 'Tech & Analytics Company (name shared in interviews)',
-    location: 'Remote (US Time Zone)',
-    startDate: 'Feb 2026',
-    endDate: 'Present',
-    current: true,
-    type: 'work',
-    description: [
-      'Co-develop an internal multi-agent platform (Google ADK, with Claude and Gemini on Vertex AI) that IT and business teams use for support, knowledge search, and data questions',
-      'Built its natural-language-to-SQL agent for BigQuery: schema retrieval with embeddings and pgvector, a semantic layer, and SQL validation before any query runs',
-      'Write LLM evals from real production failures, because a change that passes on mocked data can still fail on live data',
-      'Red-teamed the data agent with adversarial prompts, then built the guardrail that keeps personal data out of its answers',
-      'Shipped an internal support console (React, TypeScript, FastAPI, PostgreSQL, Cloud Run) with role-based access and CI/CD',
-      'Co-built event-driven pipelines (Python, Cloud Run, Pub/Sub) that load client files from email and SFTP into BigQuery',
-    ],
-    technologies: [
-      'Google ADK',
-      'Claude',
-      'Gemini',
-      'MCP',
-      'RAG',
-      'pgvector',
-      'Python',
-      'FastAPI',
-      'TypeScript',
-      'BigQuery',
-      'Dataform',
-      'Cloud Run',
-      'Pub/Sub',
-      'Vertex AI',
+    title: 'Data and AI Engineer',
+    org: 'Technology and analytics company (name shared in interviews)',
+    dates: 'Feb 2026 to present',
+    points: [
+      'Co-develop an internal multi-agent platform (Google ADK, with Claude and Gemini on Vertex AI) that IT and business teams use for support, knowledge search and data questions.',
+      'Built its SQL agent for BigQuery: it finds the right tables with embeddings and pgvector, uses a semantic layer, and validates every query before it runs.',
+      'Write evals from real production failures, because a change that passes on mocked data can still fail on live data.',
+      'Attacked the data agent with adversarial prompts, then built the guardrail that keeps personal data out of its answers.',
+      'Shipped an internal support console (React, TypeScript, FastAPI, PostgreSQL, Cloud Run) with role-based access and CI/CD.',
+      'Co-built event-driven pipelines (Python, Cloud Run, Pub/Sub) that load client files from email and SFTP into BigQuery.',
     ],
   },
   {
-    id: 'regional-analytics-lead',
-    title: 'Regional Data Analytics & Workforce Lead',
-    company: 'Tech & Analytics Company (same employer)',
-    location: 'Bogotá, Colombia',
-    startDate: 'Oct 2025',
-    endDate: 'Feb 2026',
-    type: 'work',
-    description: [
-      'Led a team of three across Colombia and Costa Rica',
-      'Built the client executive dashboard in Looker and automated daily reporting in Python',
+    title: 'Regional Data Analytics and Workforce Lead',
+    org: 'Same company',
+    dates: 'Oct 2025 to Feb 2026',
+    points: [
+      'Led a team of three across Colombia and Costa Rica.',
+      'Built the client executive dashboard in Looker and automated daily reporting in Python.',
     ],
-    technologies: ['Looker', 'Python', 'SQL', 'Team Leadership'],
   },
   {
-    id: 'freelance-consultant',
-    title: 'Data & AI Consultant',
-    company: 'Freelance',
-    location: 'Remote',
-    startDate: 'Mar 2025',
-    endDate: 'Feb 2026',
-    type: 'work',
-    description: [
-      'Built a RAG application (LangChain, Supabase) that reviews legal documents',
-      'Built a FastAPI application for clinical data',
+    title: 'Data and AI Consultant',
+    org: 'Freelance',
+    dates: 'Mar 2025 to Feb 2026',
+    points: [
+      'Built a RAG application (LangChain, Supabase) that reviews legal documents, and a FastAPI application for clinical data.',
     ],
-    technologies: ['RAG', 'LangChain', 'Supabase', 'FastAPI', 'Python'],
   },
   {
-    id: 'fesna',
     title: 'Adjunct Lecturer',
-    company: 'FESNA (La Nueva América)',
-    location: 'Bogotá, Colombia',
-    startDate: 'Sep 2024',
-    endDate: 'Mar 2025',
-    type: 'work',
-    description: [
-      'Taught Python, SQL, and applied data analysis to 100+ students and professionals',
-      'Designed hands-on curricula and practical workshops focused on reproducible analytical workflows',
-      'Mentored learners on debugging, structured problem-solving, and technical portfolio projects',
-    ],
-    technologies: ['Python', 'SQL', 'Pandas', 'Data Analysis', 'Curriculum Design'],
+    org: 'FESNA (La Nueva América)',
+    dates: 'Sep 2024 to Mar 2025',
+    points: ['Taught Python, SQL and data analysis to more than 100 students and professionals.'],
   },
   {
-    id: 'teleperformance',
     title: 'Operations Supervisor',
-    company: 'Teleperformance',
-    location: 'Bogotá, Colombia',
-    startDate: 'Jan 2023',
-    endDate: 'Sep 2023',
-    type: 'work',
-    description: [
-      'Supervised operations teams using quantitative KPI tracking and structured SLA monitoring',
-      'Built automated operational reporting workflows to surface bottlenecks and service quality trends',
-      'Guided team coaching and day-to-day execution through clear analytical metrics',
+    org: 'Teleperformance',
+    dates: 'Jun 2022 to Sep 2023',
+    points: [
+      'Started as a customer service representative and was promoted in January 2023 to lead a team of agents against client targets.',
     ],
-    technologies: ['Operational Analytics', 'KPI Tracking', 'Automated Reporting', 'Operations Leadership'],
-  },
-  {
-    id: 'teleperformance-customer-service',
-    title: 'Customer Service Representative',
-    company: 'Teleperformance',
-    location: 'Bogotá, Colombia',
-    startDate: 'Jun 2022',
-    endDate: 'Dec 2022',
-    type: 'work',
-    description: ['Worked in customer service before moving to the supervisor role in January 2023'],
-    technologies: ['Customer Service'],
-  },
-  {
-    id: 'medical-studies',
-    title: 'Medical Studies (3 Years Completed)',
-    company: 'Universidad Nacional de Colombia',
-    location: 'Bogotá, Colombia',
-    startDate: '2022',
-    endDate: '2025',
-    type: 'education',
-    description: ['Clinical foundations that now inform my HealthTech and clinical-evidence projects'],
-    technologies: ['Medical Foundations'],
-  },
-  {
-    id: 'uniandes',
-    title: 'B.Sc. Biomedical Engineering',
-    company: 'Universidad de los Andes',
-    location: 'Bogotá, Colombia',
-    startDate: '2017',
-    endDate: '2022',
-    type: 'education',
-    description: [
-      'Biomedical signal processing, medical imaging, and statistical modeling',
-      'Applied ML and ODE modeling across respiratory audio, retinal images, and malaria epidemiology',
-    ],
-    technologies: ['Biomedical Engineering', 'Signal Processing', 'Medical Imaging', 'Applied ML'],
   },
 ];
+
+export const education = [
+  {
+    title: 'Biomedical Engineering, B.Sc.',
+    org: 'Universidad de los Andes',
+    dates: '2017 to 2022',
+  },
+  {
+    title: 'Medicine, three years completed',
+    org: 'Universidad Nacional de Colombia',
+    dates: '2022 to 2025',
+  },
+];
+
+export const certifications =
+  'DataCamp AI Engineer for Developers Associate and Data Engineer Associate (2026), GitHub Foundations (2026)';

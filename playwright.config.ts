@@ -27,7 +27,7 @@ export default defineConfig({
     ? undefined
     : {
         command: `npx next start -H 127.0.0.1 -p ${PORT}`,
-        url: `${BASE_URL}/api/health`,
+        url: BASE_URL,
         reuseExistingServer: !process.env.CI,
         timeout: 60_000,
       },

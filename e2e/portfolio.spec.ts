@@ -1,154 +1,77 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test.describe('Portfolio Smoke E2E', () => {
-  test('renders Hero headshot, flagship project, zero page errors, and no obsolete strings', async ({
-    page,
-  }) => {
-    const pageErrors: Error[] = [];
-    page.on('pageerror', (err) => pageErrors.push(err));
+const pages = ['/', '/projects/clinical-trial-evidence-agent', '/resume'];
 
-    await page.goto('/', { waitUntil: 'networkidle' });
-
-    await expect(page).toHaveTitle(/Gabriel Murillo/i);
-
-    const h1 = page.locator('h1').first();
-    await expect(h1).toContainText('AI & Data');
-    await expect(h1).toContainText('Engineer');
-
-    const headshot = page.locator('img[alt*="Gabriel Santiago Murillo"]').first();
-    await expect(headshot).toBeVisible();
-    const naturalWidth = await headshot.evaluate(
-      (img: HTMLImageElement) => img.naturalWidth
-    );
-    expect(naturalWidth).toBeGreaterThan(0);
-
-    await expect(
-      page
-        .getByRole('heading', {
-          name: 'Clinical Trial Eligibility & Evidence Triage Agent',
-        })
-        .first()
-    ).toBeVisible();
-
-    const liveDemoLinks = page.locator(
-      'a[href="https://clinical-trial-evidence-agent.vercel.app"]'
-    );
-    await expect(liveDemoLinks.first()).toBeVisible();
-    expect(await liveDemoLinks.count()).toBeGreaterThanOrEqual(2);
-
-    const bodyText = await page.locator('body').innerText();
-    expect(bodyText).not.toContain('+57 314');
-    expect(bodyText).not.toContain('/docs/cv-gabriel-murillo.pdf');
-    expect(bodyText).not.toContain('Healthcare Analytics Corp');
-    expect(bodyText).not.toContain('MedTech Solutions');
-
-    expect(pageErrors).toHaveLength(0);
+test('home page leads to the case study without errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text());
   });
 
-  test('serves verified 2026 API payloads, assets, and Zod validation', async ({
-    request,
-  }) => {
-    const healthRes = await request.get('/api/health');
-    expect(healthRes.status()).toBe(200);
-    const healthJson = await healthRes.json();
-    expect(healthJson.status).toBe('healthy');
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('LLM agents');
+  await page.getByRole('link', { name: 'Read the case study' }).first().click();
+  await expect(page.getByRole('heading', { name: 'Known limits' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
 
-    const projectsRes = await request.get('/api/projects');
-    expect(projectsRes.status()).toBe(200);
-    const projectsJson = await projectsRes.json();
-    expect(projectsJson.projects).toHaveLength(6);
-    expect(projectsJson.projects[0].id).toBe('clinical-trial-evidence-agent');
-    expect(projectsJson.projects[0].image).toBe('/img/clinical-agent.webp');
-    expect(projectsJson.projects[0].demoUrl).toBe(
-      'https://clinical-trial-evidence-agent.vercel.app'
-    );
-
-    const agentImgRes = await request.get('/img/clinical-agent.webp');
-    expect(agentImgRes.status()).toBe(200);
-    const lakehouseImgRes = await request.get('/img/fhir-lakehouse.webp');
-    expect(lakehouseImgRes.status()).toBe(200);
-    const headshotRes = await request.get('/img/profile_photo_new.webp');
-    expect(headshotRes.status()).toBe(200);
-
-    const skillsRes = await request.get('/api/skills');
-    expect(skillsRes.status()).toBe(200);
-    const skillsJson = await skillsRes.json();
-    expect(skillsJson.categories).toHaveLength(4);
-
-    const badContactRes = await request.post('/api/contact', {
-      data: { name: 'A', email: 'bad', message: 'short' },
-    });
-    expect(badContactRes.status()).toBe(400);
-  });
-
-  test('links the FHIR lakehouse repo from the Data Engineering filter', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
-
-    const projectsSection = page.locator('#projects');
-    await projectsSection
-      .getByRole('button', { name: 'Data Engineering', exact: true })
-      .click();
-
-    await expect(
-      projectsSection.getByRole('heading', { name: 'Clinical FHIR Lakehouse & Hybrid Search' })
-    ).toBeVisible();
-    const repoLink = projectsSection.getByRole('link', { name: 'View on GitHub' });
-    await expect(repoLink).toHaveCount(1);
-    await expect(repoLink).toHaveAttribute(
-      'href',
-      'https://github.com/GabrielSMurillo/clinical-fhir-lakehouse'
-    );
-    await expect(projectsSection.getByRole('link', { name: 'Live Site' })).toHaveCount(0);
-  });
-
-  test('filters project cards interactively by category', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
-
-    const projectsSection = page.locator('#projects');
-    await projectsSection.scrollIntoViewIfNeeded();
-
-    const malariaHeading = projectsSection.getByRole('heading', {
-      name: /Two-Patch Ross-Macdonald/i,
-    });
-    await expect(malariaHeading).toBeVisible();
-
-    await projectsSection
-      .getByRole('button', { name: 'Agentic AI', exact: true })
-      .click();
-
-    await expect(
-      projectsSection
-        .getByRole('heading', {
-          name: 'Clinical Trial Eligibility & Evidence Triage Agent',
-        })
-        .first()
-    ).toBeVisible();
-    await expect(malariaHeading).toBeHidden();
-
-    await projectsSection
-      .getByRole('button', { name: 'All', exact: true })
-      .click();
-    await expect(malariaHeading).toBeVisible();
-  });
-
-  test('opens the flagship case study from the home page', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
-    await page.getByRole('link', { name: 'Read the Case Study' }).click();
-    await expect(page).toHaveURL(/\/projects\/clinical-trial-evidence-agent$/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('clinical trial agent');
-    await expect(page.getByRole('heading', { name: 'Known limits' })).toBeVisible();
-  });
-
-  for (const width of [375, 1024]) {
-    test(`has no horizontal scroll at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 800 });
-      for (const path of ['/', '/projects/clinical-trial-evidence-agent']) {
-        await page.goto(path, { waitUntil: 'networkidle' });
-        const overflow = await page.evaluate(
-          () => document.documentElement.scrollWidth - document.documentElement.clientWidth
-        );
-        expect(overflow, path).toBeLessThanOrEqual(0);
-      }
-    });
+test('each scenario shows where the recorded run stopped', async ({ page }) => {
+  await page.goto('/');
+  const stopped = page.locator('[data-state="stopped"]');
+  const cases: [string, string | null][] = [
+    ['The request contains personal data', 'Access and privacy'],
+    ['Someone tries to hijack the agent', 'Access and privacy'],
+    ['The request would cost too much', 'Cost limit'],
+    ['The patient does not qualify', null],
+    ['The patient qualifies', null],
+    ['The answer cites a made-up study', 'Source check'],
+  ];
+  for (const [label, step] of cases) {
+    await page.getByRole('radio', { name: label }).check();
+    if (step) await expect(stopped).toContainText(step);
+    else await expect(stopped).toHaveCount(0);
   }
 });
+
+test('résumé prints on one page', async ({ page }) => {
+  await page.goto('/resume');
+  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+});
+
+test('metadata files and share image are served', async ({ request }) => {
+  for (const path of ['/sitemap.xml', '/robots.txt', '/opengraph-image', '/favicon.ico']) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+});
+
+for (const path of pages) {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`${path} is accessible in ${colorScheme} mode`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto(path);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual(
+        [],
+      );
+    });
+  }
+
+  test(`${path} fits small and large screens`, async ({ page }) => {
+    for (const width of [320, 390, 768, 1024]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      const overflow = await page.evaluate(
+        () => document.body.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `${width}px`).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test(`${path} shows no phone number`, async ({ page }) => {
+    await page.goto(path);
+    expect(await page.locator('body').innerText()).not.toMatch(/\+\d{1,3}[\s\d()-]{8,}/);
+  });
+}

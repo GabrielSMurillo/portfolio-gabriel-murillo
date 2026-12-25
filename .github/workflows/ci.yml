@@ -8,14 +8,14 @@ on:
 
 jobs:
   ci:
-    name: Type-Check · Lint · Jest · Build · Playwright E2E
+    name: Type-check, lint, build and browser tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: '22'
           cache: npm
 
       - name: Install dependencies
@@ -27,16 +27,13 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Unit tests (Jest)
-        run: npm test -- --watchAll=false
-
       - name: Production build
         run: npm run build
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Run Playwright E2E smoke tests
+      - name: Run browser tests
         run: npm run test:e2e
 
       - name: Upload Playwright report on failure

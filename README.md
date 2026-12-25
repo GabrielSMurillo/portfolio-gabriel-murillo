@@ -1,55 +1,38 @@
-# Gabriel Murillo — AI & Data Engineer Portfolio
+# Gabriel Murillo: portfolio
 
 [![CI](https://github.com/GabrielSMurillo/portfolio-gabriel-murillo/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielSMurillo/portfolio-gabriel-murillo/actions/workflows/ci.yml)
 
-Personal engineering portfolio built with **Next.js 15** (App Router), **React 19**, **TypeScript**, and **Tailwind CSS**, deployed at [portfolio-gabriel-murillo.vercel.app](https://portfolio-gabriel-murillo.vercel.app).
+Source of [portfolio-gabriel-murillo.vercel.app](https://portfolio-gabriel-murillo.vercel.app). It has a home page, a case
+study of my [clinical trial evidence agent](https://github.com/GabrielSMurillo/clinical-trial-evidence-agent), and a
+one-page résumé that prints from the browser.
 
-## Focus
+## How it is built
 
-- **Positioning:** AI & Data Engineer (Production Agentic Systems · GCP · HealthTech)
-- **Domain:** Google ADK & MCP multi-agent systems, CI-gated Agent Evals, LLM FinOps, permissions/guardrails, and GCP data pipelines (`BigQuery`, `Dataform`, `Cloud Run`, `PostgreSQL`, `Pub/Sub`, `Vertex AI`, `Looker`)
-- **Projects Highlighted:** [`clinical-trial-evidence-agent`](https://github.com/GabrielSMurillo/clinical-trial-evidence-agent) ([Live Demo](https://clinical-trial-evidence-agent.vercel.app) — flagship HealthTech multi-agent workbench), [`clinical-fhir-lakehouse`](https://github.com/GabrielSMurillo/clinical-fhir-lakehouse) (synthetic FHIR data, dbt + DuckDB, hybrid search with CI evals), `proyecto-cero-epoc`, `diagnostico-oftalmico-cnn`, `malaria-epidemiological-model`, and `portfolio-gabriel-murillo`
+- **Next.js 16, React 19 and TypeScript.** Every page is static. There is no UI library, and the styles are one CSS file.
+- **The demo on the home page replays real runs.** [`scripts/record_agent_runs.py`](scripts/record_agent_runs.py) runs the
+  agent's own pipeline on its eval cases and writes [`src/data/agent-runs.json`](src/data/agent-runs.json). The runs use
+  synthetic patients and no language model, so they can be repeated.
+- **Light and dark themes** follow the system setting, and animation is off for people who ask for reduced motion.
 
-## Tech Stack
+## Run it
 
-- **Framework:** Next.js 15, React 19, TypeScript
-- **Styling & Motion:** Tailwind CSS, Radix UI, Framer Motion, Lucide React
-- **API & Validation:** Next.js Route Handlers (`/api/projects`, `/api/skills`, `/api/contact`, `/api/health`), Zod, Resend
-- **Quality & Testing:** ESLint, Prettier, Jest, React Testing Library, Playwright E2E, `next-sitemap`
-
-## Local Development
+Needs Node 22 or later.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/GabrielSMurillo/portfolio-gabriel-murillo.git
-cd portfolio-gabriel-murillo
-
-# 2. Install dependencies
-npm install
-
-# 3. Configure optional environment variables
-cp .env.example .env.local
-
-# 4. Run development server
+npm ci
 npm run dev
 ```
 
-## Available Scripts
+Set `CONTACT_EMAIL` to show an email address (see [`.env.example`](.env.example)). It is read at build time.
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start local development server |
-| `npm run build` | Build production bundle and regenerate `public/sitemap.xml` |
-| `npm run start` | Start production server |
-| `npm run type-check` | Run `tsc --noEmit` |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run Jest + React Testing Library suite |
-| `npm run test:e2e` | Run Playwright E2E smoke tests against production build |
+## Tests
 
-## Contact
+```bash
+npm run type-check
+npm run lint
+npm run build
+npm run test:e2e
+```
 
-**Gabriel Santiago Murillo Barragán** · AI & Data Engineer  
-- Portfolio: [portfolio-gabriel-murillo.vercel.app](https://portfolio-gabriel-murillo.vercel.app)
-- LinkedIn: [linkedin.com/in/gabriel-santiago-murillo01](https://www.linkedin.com/in/gabriel-santiago-murillo01/)
-- GitHub: [github.com/GabrielSMurillo](https://github.com/GabrielSMurillo)
-- Email: [santiagomurillob@gmail.com](mailto:santiagomurillob@gmail.com)
+The browser tests check every demo scenario, accessibility in both themes with axe, layout from 320 px wide, and that the
+résumé fits on one printed page.
