@@ -65,7 +65,7 @@ export const projects: Project[] = [
       'Compares three models on lung recordings turned into spectrograms, and serves the best one through an API.',
     techStack: ['Python', 'PyTorch', 'FastAPI', 'librosa', 'Docker', 'EfficientNet-B0'],
     metrics: [
-      '0.91 weighted F1 for the best model',
+      '0.91 weighted F1 for the best one, EfficientNet-B0',
       'Found only 66% of healthy and pneumonia cases',
       'Served with FastAPI and Docker',
     ],

@@ -14,7 +14,7 @@ const buttonVariants = cva(
         outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
-        glow: 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 hover:bg-blue-500 hover:shadow-blue-500/50',
+        glow: 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 hover:shadow-blue-500/50',
         glass:
           'border border-cyan-400/50 bg-cyan-400/5 text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white',
         success: 'bg-emerald-700 font-semibold text-white hover:bg-emerald-600',

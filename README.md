@@ -50,6 +50,18 @@ npm run dev
 
 The demo on the home page replays `src/data/agent-runs.json`. `scripts/record_agent_runs.py` creates that file by running the real pipeline of `clinical-trial-evidence-agent` on synthetic patients, without a language model. The answer with made-up citations is test input written by hand.
 
+## Assistant
+
+Visitors can ask an assistant about my work. `src/lib/assistant.ts` holds the rules:
+
+- It reads only the data behind the public pages (`src/data`), so new projects and roles reach it on their own.
+- The model must cite the facts it used. An answer is dropped if it cites nothing, cites an unknown fact, or contains a number that no fact contains. This does not prove that every sentence is right.
+- Each visitor gets 8 questions a minute per server instance. Questions are not logged.
+
+It uses the Gemini API and stays hidden until `GEMINI_API_KEY` is set. Use a key from a project without billing, so heavy use ends in an error message and not in a bill.
+
+`npm run eval:assistant -- http://localhost:3000` asks a running site real questions, including salary, visa and prompt-injection ones, and grades the replies with patterns. Read the answers too: patterns miss subtle mistakes. It needs a key, so it does not run in CI.
+
 ## Contact form
 
 Set `RESEND_API_KEY` and `CONTACT_EMAIL` in the hosting settings. If either is missing or the email service fails, the form says the message was not sent.

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import { Assistant } from '@/components/Assistant';
 import { MotionProvider } from '@/components/Reveal';
 import './global.css';
 import { SITE_URL, SOCIAL_LINKS } from '@/utils/constants';
@@ -145,6 +146,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <MotionProvider>{children}</MotionProvider>
+        <Assistant />
       </body>
     </html>
   );
