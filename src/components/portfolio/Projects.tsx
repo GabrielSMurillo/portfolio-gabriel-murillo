@@ -158,12 +158,22 @@ export function Projects() {
                     <p className="mt-auto text-sm text-muted-foreground">
                       {project.techStack.join(', ')}
                     </p>
-                    <Button variant="outline" size="sm" className="relative z-10" asChild>
-                      <a href={project.githubUrl}>
-                        <Github className="mr-2 h-4 w-4" />
-                        View code<span className="sr-only"> of {project.title}</span>
-                      </a>
-                    </Button>
+                    <div className="flex flex-wrap gap-2">
+                      {project.demoUrl && (
+                        <Button size="sm" className="relative z-10 flex-1" asChild>
+                          <a href={project.demoUrl}>
+                            Live demo<span className="sr-only"> of {project.title}</span>
+                            <ExternalLink className="ml-2 h-4 w-4" />
+                          </a>
+                        </Button>
+                      )}
+                      <Button variant="outline" size="sm" className="relative z-10 flex-1" asChild>
+                        <a href={project.githubUrl}>
+                          <Github className="mr-2 h-4 w-4" />
+                          View code<span className="sr-only"> of {project.title}</span>
+                        </a>
+                      </Button>
+                    </div>
                   </div>
                 </Card>
               </m.li>

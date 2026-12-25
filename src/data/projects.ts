@@ -43,6 +43,22 @@ export const projects: Project[] = [
     category: 'Data Engineering',
   },
   {
+    id: 'agent-release-check',
+    title: 'Agent Release Check',
+    description:
+      'An AI phone agent can say "you are booked" when nothing was saved. This demo tests a clinic agent against the clinic records and stops a change that breaks a call.',
+    techStack: ['TypeScript', 'React 19', 'Vite', 'Playwright', 'GitHub Actions'],
+    metrics: [
+      'Records showed 10 of 10 planted mistakes',
+      'Reading the conversation found 4 of 10',
+      '12 test calls with invented patients',
+    ],
+    githubUrl: 'https://github.com/GabrielSMurillo/agent-release-check',
+    demoUrl: 'https://gabrielsmurillo.github.io/agent-release-check/',
+    imageUrl: '/img/agent-release-check.webp',
+    category: 'Agentic AI',
+  },
+  {
     id: 'proyecto-cero-epoc',
     title: 'Lung Sound Classifier for COPD',
     description:
@@ -92,7 +108,6 @@ export const projects: Project[] = [
       'Tested with Jest and Playwright',
     ],
     githubUrl: 'https://github.com/GabrielSMurillo/portfolio-gabriel-murillo',
-    demoUrl: 'https://portfolio-gabriel-murillo.vercel.app',
     imageUrl: '/img/logo.webp',
     category: 'Web & Systems',
   },

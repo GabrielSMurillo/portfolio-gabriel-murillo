@@ -47,6 +47,13 @@ test('project filter hides the other categories', async ({ page }) => {
   await expect(malaria).toBeVisible();
 });
 
+test('a project with a demo links to it', async ({ page }) => {
+  await page.goto('/');
+  await expect(
+    page.getByRole('link', { name: 'Live demo of Agent Release Check' })
+  ).toHaveAttribute('href', 'https://gabrielsmurillo.github.io/agent-release-check/');
+});
+
 test('theme choice is kept after a reload', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
