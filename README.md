@@ -62,6 +62,19 @@ It uses the Gemini API and stays hidden until `GEMINI_API_KEY` is set. Use a key
 
 `npm run eval:assistant -- http://localhost:3000` asks a running site real questions, including salary, visa and prompt-injection ones, and grades the replies with patterns. Read the answers too: patterns miss subtle mistakes. It needs a key, so it does not run in CI.
 
+## Job description comparison
+
+On `/fit`, a recruiter pastes a job description and sees, requirement by requirement, what this site supports, with links to the evidence, and what it does not show. `src/lib/fit.ts` holds the rules. The model proposes a verdict and the code checks it:
+
+- Every requirement must be a quote from the pasted text. The page says how many were left out.
+- "Supported" and "partly" must cite real facts from `src/lib/assistant.ts`. A reason with a number that the cited facts do not contain, or a name that no fact contains, is shown as "not checked".
+- A number of years is never more than "partly", and the page lists the dates of the current and cited jobs. The same limit applies to an expert level and to a tool that the cited facts do not name. Work authorization is always "not shown".
+- The pasted text is sent as data, apart from the instructions, and it is not logged.
+
+These checks do not prove that every verdict is right. The comparison uses the same key and quota as the assistant, and allows 3 job posts a minute for each visitor and server instance.
+
+`npm run eval:fit -- http://localhost:3000` sends invented job posts to a running site: a good, a partial and a bad match, one with a prompt injection, one in Spanish and a text that is not a job post. Read the reasons too.
+
 ## Contact form
 
 Set `RESEND_API_KEY` and `CONTACT_EMAIL` in the hosting settings. If either is missing or the email service fails, the form says the message was not sent.

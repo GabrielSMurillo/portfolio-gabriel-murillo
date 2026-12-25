@@ -138,7 +138,7 @@ const modelReplySchema = z.object({
   sources: z.array(z.string()),
 });
 
-const numbersIn = (text: string) =>
+export const numbersIn = (text: string) =>
   (text.match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(',', '.'));
 const knownNumbers = new Set(facts.flatMap((f) => numbersIn(f.text)));
 
@@ -169,8 +169,12 @@ export function checkReply(raw: string): Reply {
     return language === 'es' ? NOT_COVERED_ES : NOT_COVERED;
   }
 
-  const unique = new Map((cited as Fact[]).map(({ title, href }) => [title, { title, href }]));
-  return { answer: answer.trim(), sources: [...unique.values()].slice(0, 4) };
+  return { answer: answer.trim(), sources: toSources(cited as Fact[]) };
+}
+
+export function toSources(cited: Fact[]): Source[] {
+  const unique = new Map(cited.map(({ title, href }) => [title, { title, href }]));
+  return [...unique.values()].slice(0, 4);
 }
 
 /** Allows `max` calls per key in each window. Kept in memory, so each server instance counts alone. */
