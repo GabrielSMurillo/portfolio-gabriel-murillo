@@ -1,5 +1,6 @@
 import {
   NOT_COVERED,
+  NOT_COVERED_ES,
   buildModelRequest,
   chatRequestSchema,
   checkReply,
@@ -8,7 +9,13 @@ import {
 } from '@/lib/assistant';
 
 const reply = (over = {}) =>
-  JSON.stringify({ answered: true, answer: 'He taught Python.', sources: ['fesna'], ...over });
+  JSON.stringify({
+    language: 'en',
+    answered: true,
+    answer: 'He taught Python.',
+    sources: ['fesna'],
+    ...over,
+  });
 
 describe('checkReply', () => {
   it('keeps an answer that cites a real fact and links to its section', () => {
@@ -26,6 +33,10 @@ describe('checkReply', () => {
     ['is empty', { answer: ' ' }],
   ])('drops an answer that %s', (_, over) => {
     expect(checkReply(reply(over))).toEqual(NOT_COVERED);
+  });
+
+  it('declines in Spanish when the question was in Spanish', () => {
+    expect(checkReply(reply({ language: 'es', answered: false }))).toEqual(NOT_COVERED_ES);
   });
 
   it('accepts a known number written with a decimal comma', () => {

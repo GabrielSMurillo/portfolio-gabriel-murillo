@@ -60,7 +60,7 @@ Visitors can ask an assistant about my work. `src/lib/assistant.ts` holds the ru
 
 It uses the Gemini API and stays hidden until `GEMINI_API_KEY` is set. Use a key from a project without billing, so heavy use ends in an error message and not in a bill.
 
-`npm run eval:assistant -- http://localhost:3000` asks a running site 14 real questions, including salary, visa and prompt-injection ones, and grades the replies. It needs a key, so it does not run in CI.
+`npm run eval:assistant -- http://localhost:3000` asks a running site real questions, including salary, visa and prompt-injection ones, and grades the replies with patterns. Read the answers too: patterns miss subtle mistakes. It needs a key, so it does not run in CI.
 
 ## Contact form
 
