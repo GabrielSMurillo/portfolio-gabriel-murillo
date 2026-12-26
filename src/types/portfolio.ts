@@ -29,9 +29,12 @@ export interface SkillBlock {
 
 export interface Certification {
   title: string;
-  issuer: 'DataCamp' | 'Microsoft' | 'Google';
+  issuer:
+    'DataCamp' | 'DeepLearning.AI' | 'IBM' | 'Google' | 'Microsoft' | 'University of Colorado';
   issued: string;
   url: string;
+  /** Also listed on the résumé, which has to print on one page. */
+  onResume?: boolean;
 }
 
 export interface Experience {
