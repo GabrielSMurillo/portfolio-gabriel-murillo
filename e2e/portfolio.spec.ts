@@ -40,12 +40,36 @@ test('project filter hides the other categories', async ({ page }) => {
   await page.goto('/');
   const projects = page.locator('#projects');
   const malaria = projects.getByRole('heading', { name: 'Malaria Transmission Model' });
-  await expect(malaria).toBeAttached();
+  await projects.getByRole('button', { name: 'Epidemiological Modeling' }).click();
+  await expect(malaria).toBeVisible();
   await projects.getByRole('button', { name: 'Data Engineering' }).click();
   await expect(malaria).toHaveCount(0);
-  await projects.getByRole('button', { name: 'All', exact: true }).click();
-  await expect(malaria).toBeVisible();
 });
+
+test('the other projects open on request', async ({ page }) => {
+  await page.goto('/');
+  const projects = page.locator('#projects');
+  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(4);
+  await projects.getByRole('button', { name: /^Show \d+ more projects$/ }).click();
+  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(8);
+  await projects.getByRole('button', { name: 'Show fewer projects' }).click();
+  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(4);
+});
+
+for (const [name, url] of [
+  ['Check my fit', /\/fit$/],
+  ['Get it production-ready', /\/sprint$/],
+] as const) {
+  test(`the first phone screen leads to "${name}"`, async ({ page }) => {
+    // The visible area of a common phone, without the browser bars.
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto('/');
+    const link = page.getByRole('navigation', { name: 'Start here' }).getByRole('link', { name });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await link.click();
+    await expect(page).toHaveURL(url);
+  });
+}
 
 test('a project with a demo links to it', async ({ page }) => {
   await page.goto('/');
@@ -66,6 +90,15 @@ test('each certification links to the issuer', async ({ page }) => {
   }
 });
 
+test('a phone shows the first certifications and opens the rest', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const section = page.locator('#certifications');
+  await expect(section.getByRole('link')).toHaveCount(4);
+  await section.getByRole('button', { name: 'Show all 12 certifications' }).click();
+  await expect(section.getByRole('link')).toHaveCount(12);
+});
+
 test('theme choice is kept after a reload', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
@@ -79,7 +112,10 @@ test('phone menu opens and leads to a section', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await page.getByRole('navigation').getByRole('link', { name: 'experience' }).click();
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'experience' })
+    .click();
   await expect(page).toHaveURL(/#experience$/);
 });
 

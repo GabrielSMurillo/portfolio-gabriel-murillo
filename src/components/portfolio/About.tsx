@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Reveal, SectionHeading, followPointer } from '@/components/Reveal';
+import { projects } from '@/data/projects';
 import { Card, CardContent } from '../ui/card';
 import {
   ShieldCheck,
@@ -47,13 +48,13 @@ export function About() {
 
   const achievements = [
     { icon: Users, value: '100+ students', label: 'Taught Python and data analysis' },
-    { icon: GitBranch, value: '6 public projects', label: 'AI, data and health' },
+    { icon: GitBranch, value: `${projects.length} public projects`, label: 'AI, data and health' },
     { icon: Globe, value: 'US hours', label: 'Bogotá (UTC-5), English C1' },
     { icon: GraduationCap, value: 'Uniandes', label: 'Biomedical Engineering, B.Sc.' },
   ];
 
   return (
-    <section id="about" className="bg-muted/40 py-20">
+    <section id="about" className="bg-background py-14 sm:py-20">
       <div className="container mx-auto px-6">
         <SectionHeading title="About me">
           Clinical training, operations experience and production engineering in one person
@@ -101,21 +102,23 @@ export function About() {
           </Reveal>
 
           {/* Values Grid */}
-          <Reveal x={40} y={0} className="grid gap-6 sm:grid-cols-2">
+          <Reveal x={40} y={0} className="grid gap-3 sm:grid-cols-2 sm:gap-6">
             {values.map((value, index) => (
               <Reveal key={value.title} delay={index * 0.08}>
                 <Card
                   onPointerMove={followPointer}
-                  className="spotlight h-full p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10"
+                  className="spotlight h-full p-4 transition duration-300 hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 sm:p-6"
                 >
-                  <CardContent className="p-0">
+                  <CardContent className="flex gap-4 p-0 sm:block">
                     <div
-                      className={`h-12 w-12 bg-linear-to-br ${value.color} mb-4 flex items-center justify-center rounded-lg`}
+                      className={`h-12 w-12 shrink-0 bg-linear-to-br ${value.color} flex items-center justify-center rounded-lg sm:mb-4`}
                     >
                       <value.icon className="h-6 w-6 text-white" />
                     </div>
-                    <h4 className="mb-2 font-semibold">{value.title}</h4>
-                    <p className="text-sm text-muted-foreground">{value.description}</p>
+                    <div>
+                      <h4 className="mb-1 font-semibold sm:mb-2">{value.title}</h4>
+                      <p className="text-sm text-muted-foreground">{value.description}</p>
+                    </div>
                   </CardContent>
                 </Card>
               </Reveal>

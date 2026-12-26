@@ -107,7 +107,7 @@ export function AgentDemo() {
   const last = run.stop ?? steps.length - 1;
 
   return (
-    <section id="demo" className="bg-background py-20">
+    <section id="demo" className="bg-background py-14 sm:py-20">
       <div className="container mx-auto px-6">
         <SectionHeading title="Watch a bad request get stopped">
           Recorded runs of my clinical trial agent. Pick a situation and follow it through each

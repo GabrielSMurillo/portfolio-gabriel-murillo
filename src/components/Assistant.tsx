@@ -222,17 +222,17 @@ export function Assistant() {
         aria-expanded={open}
         aria-controls={open ? 'assistant-panel' : undefined}
         onClick={() => (open ? close() : setOpen(true))}
-        className="rounded-full px-5"
+        className="h-14 w-14 rounded-full px-0 sm:h-12 sm:w-auto sm:px-5"
       >
         {open ? (
           <>
-            <X className="mr-2 h-5 w-5" />
-            Close
+            <X className="h-5 w-5 sm:mr-2" />
+            <span className="sr-only sm:not-sr-only">Close</span>
           </>
         ) : (
           <>
-            <MessageCircle className="mr-2 h-5 w-5" />
-            Ask about my work
+            <MessageCircle className="h-6 w-6 sm:mr-2 sm:h-5 sm:w-5" />
+            <span className="sr-only sm:not-sr-only">Ask about my work</span>
           </>
         )}
       </Button>

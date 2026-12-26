@@ -1,7 +1,9 @@
 'use client';
 
+import { useState } from 'react';
 import { Colorado, DataCamp, DeepLearningAi, Github, Google, Ibm } from '@/components/icons';
 import { Reveal, followPointer } from '@/components/Reveal';
+import { Button } from '@/components/ui/button';
 import { certifications } from '@/data/certifications';
 import type { Certification } from '@/types';
 import { ArrowUpRight } from 'lucide-react';
@@ -19,18 +21,26 @@ const logoByIssuer: Record<
   'University of Colorado': { Logo: Colorado, tile: 'bg-white' },
 };
 
+/** How many show on a phone before "Show all". Larger screens always show every one. */
+const FIRST = 4;
+
 export function Certifications() {
+  const [expanded, setExpanded] = useState(false);
+
   return (
-    <div id="certifications" className="mx-auto mt-16 max-w-5xl scroll-mt-24">
+    <div id="certifications" className="mx-auto mt-12 max-w-5xl scroll-mt-24 sm:mt-16">
       <Reveal className="mb-6 text-center">
         <h3 className="text-2xl font-bold tracking-tight">Certifications</h3>
         <p className="mt-2 text-muted-foreground">Each one opens on the issuer’s site</p>
       </Reveal>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {certifications.map((cert, index) => {
           const { Logo, tile } = logoByIssuer[cert.issuer];
           return (
-            <li key={cert.url}>
+            <li
+              key={cert.url}
+              className={!expanded && index >= FIRST ? 'hidden sm:block' : undefined}
+            >
               <Reveal delay={(index % 3) * 0.08} className="h-full">
                 <a
                   href={cert.url}
@@ -61,6 +71,17 @@ export function Certifications() {
           );
         })}
       </ul>
+      <Button
+        variant="secondary"
+        size="lg"
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+        className="mx-auto mt-6 flex sm:hidden"
+      >
+        {expanded
+          ? 'Show fewer certifications'
+          : `Show all ${certifications.length} certifications`}
+      </Button>
     </div>
   );
 }

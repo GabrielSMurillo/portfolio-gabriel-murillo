@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { useTheme } from '@/hooks/useTheme';
 import { SOCIAL_LINKS } from '@/utils/constants';
 
-const sections = ['about', 'projects', 'skills', 'experience'];
+const sections = ['projects', 'about', 'skills', 'experience'];
 const linkClass =
   'relative py-2 text-sm font-medium text-white/75 transition-colors hover:text-white aria-[current]:text-white';
 
