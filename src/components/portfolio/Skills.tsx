@@ -1,5 +1,6 @@
 'use client';
 
+import { Certifications } from '@/components/portfolio/Certifications';
 import { Reveal, SectionHeading, followPointer } from '@/components/Reveal';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Badge } from '../ui/badge';
@@ -61,6 +62,8 @@ export function Skills() {
             );
           })}
         </div>
+
+        <Certifications />
       </div>
     </section>
   );

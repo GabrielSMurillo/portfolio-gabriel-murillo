@@ -27,6 +27,13 @@ export interface SkillBlock {
   skills: string[];
 }
 
+export interface Certification {
+  title: string;
+  issuer: 'DataCamp' | 'Microsoft' | 'Google';
+  issued: string;
+  url: string;
+}
+
 export interface Experience {
   id: string;
   title: string;

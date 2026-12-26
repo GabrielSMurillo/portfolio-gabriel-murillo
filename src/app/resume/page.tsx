@@ -1,6 +1,8 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import Header from '@/components/portfolio/Header';
 import { PrintButton } from '@/components/PrintButton';
+import { certifications } from '@/data/certifications';
 import { experiences } from '@/data/experience';
 import { projects } from '@/data/projects';
 import { skillBlocks } from '@/data/skills';
@@ -99,8 +101,16 @@ export default function Resume() {
             </li>
           ))}
           <li>
-            DataCamp AI Engineer for Developers Associate and Data Engineer Associate (2026), GitHub
-            Foundations (2026)
+            <strong>Certifications:</strong>{' '}
+            {certifications.map((cert, index) => (
+              <Fragment key={cert.url}>
+                {index > 0 && ', '}
+                <a href={cert.url} className="underline">
+                  {cert.title}
+                </a>{' '}
+                ({cert.issuer}, {cert.issued.slice(-4)})
+              </Fragment>
+            ))}
           </li>
         </ul>
       </main>

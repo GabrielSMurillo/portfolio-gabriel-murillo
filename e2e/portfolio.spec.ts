@@ -54,6 +54,18 @@ test('a project with a demo links to it', async ({ page }) => {
   ).toHaveAttribute('href', 'https://gabrielsmurillo.github.io/agent-release-check/');
 });
 
+test('each certification links to the issuer', async ({ page }) => {
+  await page.goto('/');
+  const links = page.locator('#certifications').getByRole('link');
+  await expect(links).toHaveCount(6);
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute(
+      'href',
+      /^https:\/\/(www\.datacamp\.com|learn\.microsoft\.com|www\.coursera\.org)\//
+    );
+  }
+});
+
 test('theme choice is kept after a reload', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
