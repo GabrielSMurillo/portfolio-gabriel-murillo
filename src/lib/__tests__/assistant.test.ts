@@ -61,6 +61,14 @@ describe('facts', () => {
   });
 });
 
+it('can give the price of the sprint', () => {
+  const answer = 'The sprint costs US$1,200 and takes 3 weeks.';
+  expect(checkReply(reply({ answer, sources: ['sprint'] }))).toEqual({
+    answer,
+    sources: [{ title: 'Agent Production Readiness Sprint', href: '/sprint' }],
+  });
+});
+
 describe('chat request', () => {
   const user = (text: string) => ({ role: 'user', text });
 

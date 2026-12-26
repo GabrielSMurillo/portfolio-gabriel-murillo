@@ -1,6 +1,13 @@
 import { z } from 'zod';
 import { experiences } from '@/data/experience';
-import { facts, numbersIn, toSources, type Fact, type Source } from '@/lib/assistant';
+// A service on offer is not evidence of experience, so the comparison leaves it out.
+import {
+  profileFacts as facts,
+  numbersIn,
+  toSources,
+  type Fact,
+  type Source,
+} from '@/lib/assistant';
 
 export const MIN_POST = 80;
 export const MAX_POST = 10_000;

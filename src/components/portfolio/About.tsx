@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Reveal, SectionHeading, followPointer } from '@/components/Reveal';
 import { Card, CardContent } from '../ui/card';
 import {
@@ -88,7 +89,10 @@ export function About() {
                     <h4 className="font-semibold">Open to US remote roles and contracts</h4>
                     <p className="text-sm text-muted-foreground">
                       AI Engineer, Forward Deployed Engineer and Senior Data Engineer roles, plus
-                      short contracts to get an existing agent ready for production.
+                      short contracts to get an existing agent ready for production.{' '}
+                      <Link href="/sprint" className="text-primary underline underline-offset-4">
+                        See the sprint
+                      </Link>
                     </p>
                   </div>
                 </div>
