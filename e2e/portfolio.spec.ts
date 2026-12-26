@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/projects/clinical-trial-evidence-agent', '/fit', '/resume'];
+const pages = ['/', '/projects/clinical-trial-evidence-agent', '/fit', '/sprint', '/resume'];
 
 test('home page leads to the case study without errors', async ({ page }) => {
   const errors: string[] = [];

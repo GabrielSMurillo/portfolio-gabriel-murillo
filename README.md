@@ -75,6 +75,10 @@ These checks do not prove that every verdict is right. The comparison uses the s
 
 `npm run eval:fit -- http://localhost:3000` sends invented job posts to a running site: a good, a partial and a bad match, one with a prompt injection, one in Spanish and a text that is not a job post. Read the reasons too.
 
+## Sprint page
+
+`/sprint` describes a fixed-price service for teams that already have an agent. Its price and terms live in `src/data/sprint.ts`, which the assistant also reads. The job description comparison leaves them out, because an offer is not evidence of experience.
+
 ## Contact form
 
 Set `RESEND_API_KEY` and `CONTACT_EMAIL` in the hosting settings. If either is missing or the email service fails, the form says the message was not sent.
