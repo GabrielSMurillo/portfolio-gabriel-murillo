@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { decisions, limits, steps } from '@/data/case-study';
+import { certifications } from '@/data/certifications';
 import { experiences } from '@/data/experience';
 import { projects } from '@/data/projects';
 import { skillBlocks } from '@/data/skills';
@@ -59,9 +60,9 @@ export const facts: Fact[] = [
   },
   {
     id: 'certifications',
-    title: 'Résumé',
-    href: '/resume',
-    text: 'Certifications: DataCamp AI Engineer for Developers Associate (2026), DataCamp Data Engineer Associate (2026), GitHub Foundations (2026).',
+    title: 'Certifications',
+    href: '/#certifications',
+    text: `Certifications: ${certifications.map((c) => `${c.title} (${c.issuer}, ${c.issued})`).join(', ')}.`,
   },
 ];
 
