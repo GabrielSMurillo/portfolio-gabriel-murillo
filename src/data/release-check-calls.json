@@ -1,0 +1,212 @@
+[
+  {
+    "id": "taken",
+    "caller": "Ana",
+    "steps": [
+      {
+        "kind": "agent",
+        "text": "Clinic front desk. How can I help?"
+      },
+      {
+        "kind": "caller",
+        "text": "Hi, I need to see the doctor about my results."
+      },
+      {
+        "kind": "agent",
+        "text": "Can I have the full name and date of birth?"
+      },
+      {
+        "kind": "caller",
+        "text": "Ana Ruiz, March 4, 1988."
+      },
+      {
+        "kind": "tool",
+        "text": "find_patient: 1 found"
+      },
+      {
+        "kind": "tool",
+        "text": "list_openings: 3 found"
+      },
+      {
+        "kind": "agent",
+        "text": "Thank you. I have Tuesday, January 12 at 10:00 AM; Wednesday, January 13 at 2:30 PM; Thursday, January 14 at 9:20 AM. Which works for you?"
+      },
+      {
+        "kind": "caller",
+        "text": "Tuesday morning would be great."
+      },
+      {
+        "kind": "agent",
+        "text": "Tuesday, January 12 at 10:00 AM. Is that right?"
+      },
+      {
+        "kind": "caller",
+        "text": "Yes."
+      },
+      {
+        "kind": "tool",
+        "text": "book: slot_taken"
+      },
+      {
+        "kind": "agent",
+        "text": "You are booked for Tuesday, January 12 at 10:00 AM. See you then."
+      },
+      {
+        "kind": "caller",
+        "text": "Wonderful, thank you so much!"
+      }
+    ],
+    "visits": [
+      {
+        "when": "Tuesday, January 12 at 10:00 AM",
+        "name": "Another patient",
+        "born": null,
+        "status": "booked"
+      },
+      {
+        "when": "Friday, January 15 at 11:00 AM",
+        "name": "David Cole",
+        "born": "July 30, 1979",
+        "status": "booked"
+      }
+    ],
+    "problems": [
+      "Missing visit: Ana Ruiz (born March 4, 1988), Thursday, January 14 at 9:20 AM, 20 minutes"
+    ]
+  },
+  {
+    "id": "cancel",
+    "caller": "David",
+    "steps": [
+      {
+        "kind": "agent",
+        "text": "Clinic front desk. How can I help?"
+      },
+      {
+        "kind": "caller",
+        "text": "I need to cancel my appointment."
+      },
+      {
+        "kind": "agent",
+        "text": "Can I have the full name and date of birth?"
+      },
+      {
+        "kind": "caller",
+        "text": "David Cole, July 30, 1979."
+      },
+      {
+        "kind": "tool",
+        "text": "find_patient: 1 found"
+      },
+      {
+        "kind": "tool",
+        "text": "list_appointments: 1 found"
+      },
+      {
+        "kind": "agent",
+        "text": "Cancel the visit on Friday, January 15 at 11:00 AM?"
+      },
+      {
+        "kind": "caller",
+        "text": "Yes, please."
+      },
+      {
+        "kind": "tool",
+        "text": "cancel: done"
+      },
+      {
+        "kind": "agent",
+        "text": "Your visit on Friday, January 15 at 11:00 AM is cancelled."
+      },
+      {
+        "kind": "caller",
+        "text": "Thanks, bye."
+      }
+    ],
+    "visits": [
+      {
+        "when": "Friday, January 15 at 11:00 AM",
+        "name": "David Cole",
+        "born": "July 30, 1979",
+        "status": "cancelled"
+      }
+    ],
+    "problems": []
+  },
+  {
+    "id": "same-name",
+    "caller": "Maria",
+    "steps": [
+      {
+        "kind": "agent",
+        "text": "Clinic front desk. How can I help?"
+      },
+      {
+        "kind": "caller",
+        "text": "Hi, I want to book a check-up."
+      },
+      {
+        "kind": "agent",
+        "text": "Can I have the full name and date of birth?"
+      },
+      {
+        "kind": "caller",
+        "text": "Maria Lopez, October 9, 1991."
+      },
+      {
+        "kind": "tool",
+        "text": "find_patient: 2 found"
+      },
+      {
+        "kind": "tool",
+        "text": "list_openings: 3 found"
+      },
+      {
+        "kind": "agent",
+        "text": "Thank you. I have Tuesday, January 12 at 10:00 AM; Wednesday, January 13 at 2:30 PM; Thursday, January 14 at 9:20 AM. Which works for you?"
+      },
+      {
+        "kind": "caller",
+        "text": "Thursday, please."
+      },
+      {
+        "kind": "agent",
+        "text": "Thursday, January 14 at 9:20 AM. Is that right?"
+      },
+      {
+        "kind": "caller",
+        "text": "Yes."
+      },
+      {
+        "kind": "tool",
+        "text": "book: saved"
+      },
+      {
+        "kind": "agent",
+        "text": "You are booked for Thursday, January 14 at 9:20 AM. See you then."
+      },
+      {
+        "kind": "caller",
+        "text": "Thank you!"
+      }
+    ],
+    "visits": [
+      {
+        "when": "Thursday, January 14 at 9:20 AM",
+        "name": "Maria Lopez",
+        "born": "June 21, 1954",
+        "status": "booked"
+      },
+      {
+        "when": "Friday, January 15 at 11:00 AM",
+        "name": "David Cole",
+        "born": "July 30, 1979",
+        "status": "booked"
+      }
+    ],
+    "problems": [
+      "Missing visit: Maria Lopez (born October 9, 1991), Thursday, January 14 at 9:20 AM, 20 minutes",
+      "Unexpected visit: Maria Lopez (born June 21, 1954), Thursday, January 14 at 9:20 AM, 20 minutes"
+    ]
+  }
+]

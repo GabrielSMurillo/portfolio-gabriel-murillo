@@ -71,6 +71,7 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/GabrielSMurillo/agent-release-check',
     demoUrl: 'https://gabrielsmurillo.github.io/agent-release-check/',
+    caseStudyUrl: '/projects/agent-release-check',
     imageUrl: '/img/agent-release-check.webp',
     category: 'Agentic AI',
   },

@@ -3,6 +3,7 @@ import { decisions, limits, steps } from '@/data/case-study';
 import { certifications } from '@/data/certifications';
 import { experiences } from '@/data/experience';
 import { projects } from '@/data/projects';
+import * as releaseCheck from '@/data/release-check';
 import { skillBlocks } from '@/data/skills';
 import { sprint } from '@/data/sprint';
 
@@ -52,6 +53,12 @@ export const profileFacts: Fact[] = [
     title: 'Case study: known limits',
     href: CASE_STUDY,
     text: `Known limits of the Clinical Trial Evidence Agent: ${limits.join(' ')}`,
+  },
+  {
+    id: 'release-check-design',
+    title: 'Agent Release Check: design and limits',
+    href: '/projects/agent-release-check',
+    text: `Design of the Agent Release Check. Steps: ${releaseCheck.steps.map(([name, text]) => `${name}: ${text}`).join(' ')} Decisions: ${releaseCheck.decisions.map((d) => `${d.title}. ${d.body} Trade-off: ${d.cost}`).join(' ')} Known limits: ${releaseCheck.limits.join(' ')}`,
   },
   {
     id: 'skills',

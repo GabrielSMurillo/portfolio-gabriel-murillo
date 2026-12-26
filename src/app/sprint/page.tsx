@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Check, X } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SpaceBackground } from '@/components/animations/SpaceBackground';
 import { ContactForm } from '@/components/ContactForm';
+import { Found } from '@/components/Found';
 import Header from '@/components/portfolio/Header';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -25,23 +26,6 @@ const H2 = ({ children }: { children: React.ReactNode }) => (
 );
 
 const linkClass = 'text-primary underline underline-offset-4 hover:no-underline';
-
-function Found({ yes }: { yes: boolean }) {
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 font-medium ${
-        yes ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'
-      }`}
-    >
-      {yes ? (
-        <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-      ) : (
-        <X className="h-4 w-4 shrink-0" aria-hidden="true" />
-      )}
-      {yes ? 'Found' : 'Missed'}
-    </span>
-  );
-}
 
 export default function SprintPage() {
   return (
