@@ -164,8 +164,21 @@ export function Projects() {
                       {project.techStack.join(', ')}
                     </p>
                     <div className="flex flex-wrap gap-2">
+                      {project.caseStudyUrl && (
+                        <Button size="sm" className="relative z-10 basis-full" asChild>
+                          <Link href={project.caseStudyUrl}>
+                            Read the case study
+                            <span className="sr-only"> of {project.title}</span>
+                          </Link>
+                        </Button>
+                      )}
                       {project.demoUrl && (
-                        <Button size="sm" className="relative z-10 flex-1" asChild>
+                        <Button
+                          variant={project.caseStudyUrl ? 'secondary' : 'default'}
+                          size="sm"
+                          className="relative z-10 flex-1"
+                          asChild
+                        >
                           <a href={project.demoUrl}>
                             Live demo<span className="sr-only"> of {project.title}</span>
                             <ExternalLink className="ml-2 h-4 w-4" />

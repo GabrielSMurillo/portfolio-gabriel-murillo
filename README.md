@@ -50,6 +50,8 @@ npm run dev
 
 The demo on the home page replays `src/data/agent-runs.json`. `scripts/record_agent_runs.py` creates that file by running the real pipeline of `clinical-trial-evidence-agent` on synthetic patients, without a language model. The answer with made-up citations is test input written by hand.
 
+The calls on `/projects/agent-release-check` come from `src/data/release-check-calls.json`. `scripts/record-release-check.mjs` creates that file by running the real engine of `agent-release-check`.
+
 ## Assistant
 
 Visitors can ask an assistant about my work. `src/lib/assistant.ts` holds the rules:

@@ -1,7 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/projects/clinical-trial-evidence-agent', '/fit', '/sprint', '/resume'];
+const pages = [
+  '/',
+  '/projects/clinical-trial-evidence-agent',
+  '/projects/agent-release-check',
+  '/fit',
+  '/sprint',
+  '/resume',
+];
 
 test('home page leads to the case study without errors', async ({ page }) => {
   const errors: string[] = [];
@@ -76,6 +83,37 @@ test('a project with a demo links to it', async ({ page }) => {
   await expect(
     page.getByRole('link', { name: 'Live demo of Agent Release Check' })
   ).toHaveAttribute('href', 'https://gabrielsmurillo.github.io/agent-release-check/');
+});
+
+test('a project card leads to its case study, where the visitor judges three calls', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Read the case study of Agent Release Check' }).click();
+  await expect(page).toHaveURL(/\/projects\/agent-release-check$/);
+
+  const yes = page.getByRole('button', { name: 'Yes, it went well' });
+  const calendar = page.getByText('The clinic’s calendar after the call');
+  await expect(calendar).toHaveCount(0);
+  await expect(page.getByText('book: slot_taken')).toHaveCount(0);
+
+  await yes.click();
+  await expect(page.getByRole('heading', { name: 'Ana has no visit' })).toBeFocused();
+  await expect(calendar).toBeVisible();
+  await expect(page.getByText('book: slot_taken')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Next call' }).click();
+  await expect(page.getByRole('heading', { name: 'Did it go well?' })).toBeFocused();
+  await yes.click();
+  await expect(page.getByRole('heading', { name: 'This call went well' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Next call' }).click();
+  await page.getByRole('button', { name: 'No, something is wrong' }).click();
+  await expect(page.getByText('You judged 2 of 3 calls correctly.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Start again' }).click();
+  await expect(page.getByText('Call 1 of 3')).toBeVisible();
+  await expect(calendar).toHaveCount(0);
 });
 
 test('each certification links to the issuer', async ({ page }) => {
@@ -185,6 +223,10 @@ for (const path of pages) {
         await page.waitForTimeout(60);
       }
       await page.waitForTimeout(800);
+      if (path === '/projects/agent-release-check') {
+        // The records only show after a vote.
+        await page.getByRole('button', { name: 'Yes, it went well' }).click();
+      }
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual(
         []
