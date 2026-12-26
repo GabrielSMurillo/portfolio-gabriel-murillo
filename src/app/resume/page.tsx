@@ -101,14 +101,15 @@ export default function Resume() {
             </li>
           ))}
           <li>
-            <strong>Certifications:</strong>{' '}
             {certifications.map((cert, index) => (
               <Fragment key={cert.url}>
                 {index > 0 && ', '}
                 <a href={cert.url} className="underline">
                   {cert.title}
-                </a>{' '}
-                ({cert.issuer}, {cert.issued.slice(-4)})
+                </a>
+                {/* Named once per issuer, to keep the printed page short. */}
+                {cert.issuer !== certifications[index + 1]?.issuer &&
+                  ` (${cert.issuer}, ${cert.issued.slice(-4)})`}
               </Fragment>
             ))}
           </li>
