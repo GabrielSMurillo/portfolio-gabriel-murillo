@@ -1,6 +1,6 @@
 'use client';
 
-import { DataCamp, Github, Google } from '@/components/icons';
+import { Colorado, DataCamp, DeepLearningAi, Github, Google, Ibm } from '@/components/icons';
 import { Reveal, followPointer } from '@/components/Reveal';
 import { certifications } from '@/data/certifications';
 import type { Certification } from '@/types';
@@ -14,6 +14,9 @@ const logoByIssuer: Record<
   // Microsoft issues it, but the certification is GitHub's.
   Microsoft: { Logo: Github, tile: 'bg-[#24292f] text-white' },
   Google: { Logo: Google, tile: 'bg-white' },
+  'DeepLearning.AI': { Logo: DeepLearningAi, tile: 'bg-white text-[#ff4b61]' },
+  IBM: { Logo: Ibm, tile: 'bg-white text-[#0f62fe] [&>svg]:size-9' },
+  'University of Colorado': { Logo: Colorado, tile: 'bg-white' },
 };
 
 export function Certifications() {
@@ -44,7 +47,7 @@ export function Certifications() {
                   <span className="min-w-0 flex-1">
                     <span className="block leading-snug font-semibold">{cert.title}</span>
                     <span className="mt-1 block text-sm text-muted-foreground">
-                      {cert.issuer} · {cert.issued}
+                      {cert.issuer} · <span className="whitespace-nowrap">{cert.issued}</span>
                     </span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </span>

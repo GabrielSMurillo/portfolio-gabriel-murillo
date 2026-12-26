@@ -20,6 +20,7 @@ const links = [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github, SITE_URL];
 const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 const jobs = experiences.filter((e) => e.type === 'work');
+const certs = certifications.filter((c) => c.onResume);
 const studies = experiences.filter((e) => e.type === 'education');
 
 const h2 = 'mt-9 mb-3 border-b pb-1 text-xl font-bold print:mt-2 print:mb-1 print:text-[11.5pt]';
@@ -101,14 +102,14 @@ export default function Resume() {
             </li>
           ))}
           <li>
-            {certifications.map((cert, index) => (
+            {certs.map((cert, index) => (
               <Fragment key={cert.url}>
                 {index > 0 && ', '}
                 <a href={cert.url} className="underline">
                   {cert.title}
                 </a>
                 {/* Named once per issuer, to keep the printed page short. */}
-                {cert.issuer !== certifications[index + 1]?.issuer &&
+                {cert.issuer !== certs[index + 1]?.issuer &&
                   ` (${cert.issuer}, ${cert.issued.slice(-4)})`}
               </Fragment>
             ))}

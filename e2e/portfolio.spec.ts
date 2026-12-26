@@ -57,11 +57,11 @@ test('a project with a demo links to it', async ({ page }) => {
 test('each certification links to the issuer', async ({ page }) => {
   await page.goto('/');
   const links = page.locator('#certifications').getByRole('link');
-  await expect(links).toHaveCount(6);
+  await expect(links).toHaveCount(12);
   for (const link of await links.all()) {
     await expect(link).toHaveAttribute(
       'href',
-      /^https:\/\/(www\.datacamp\.com|learn\.microsoft\.com|www\.coursera\.org)\//
+      /^https:\/\/(www\.datacamp\.com|learn\.microsoft\.com|www\.coursera\.org|www\.credly\.com)\//
     );
   }
 });
