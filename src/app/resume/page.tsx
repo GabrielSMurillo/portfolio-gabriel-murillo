@@ -22,7 +22,7 @@ const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/
 const jobs = experiences.filter((e) => e.type === 'work');
 const studies = experiences.filter((e) => e.type === 'education');
 
-const h2 = 'mt-9 mb-3 border-b pb-1 text-xl font-bold print:mt-2.5 print:mb-1 print:text-[11.5pt]';
+const h2 = 'mt-9 mb-3 border-b pb-1 text-xl font-bold print:mt-2 print:mb-1 print:text-[11.5pt]';
 const list = 'list-disc space-y-1 pl-5 print:space-y-0';
 
 export default function Resume() {
@@ -31,7 +31,7 @@ export default function Resume() {
       <Header />
       <main
         id="main"
-        className="mx-auto max-w-4xl px-6 py-10 leading-relaxed print:max-w-none print:p-0 print:text-[9pt] print:leading-[1.33]"
+        className="mx-auto max-w-4xl px-6 py-10 leading-relaxed print:max-w-none print:p-0 print:text-[9pt] print:leading-[1.3]"
       >
         <PrintButton />
         <h1 className="mt-6 text-3xl font-bold md:text-4xl print:mt-0 print:text-[18pt]">
