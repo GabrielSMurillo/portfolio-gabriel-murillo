@@ -17,7 +17,7 @@ export function Experience() {
   });
 
   return (
-    <section id="experience" className="bg-background py-20">
+    <section id="experience" className="bg-background py-14 sm:py-20">
       <div className="container mx-auto px-6">
         <SectionHeading title="Experience and education">
           From biomedical engineering and medicine to agents in production
@@ -49,7 +49,7 @@ export function Experience() {
                   <Reveal>
                     <Card
                       onPointerMove={followPointer}
-                      className={`spotlight ${exp.summary ? 'px-6 py-4' : 'p-6'} transition duration-300 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10`}
+                      className={`spotlight ${exp.summary ? 'p-4 sm:px-6' : 'p-4 sm:p-6'} transition duration-300 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                         <h3 className={exp.summary ? 'text-lg font-semibold' : 'text-xl font-bold'}>
@@ -75,7 +75,7 @@ export function Experience() {
                             ))}
                           </ul>
                           {exp.technologies.length > 2 && (
-                            <ul className="mt-4 flex flex-wrap gap-2">
+                            <ul className="mt-4 hidden flex-wrap gap-2 sm:flex">
                               {exp.technologies.map((tech) => (
                                 <li key={tech}>
                                   <Badge variant="secondary">{tech}</Badge>

@@ -17,14 +17,14 @@ const iconByBlockId: Record<SkillBlock['id'], React.ComponentType<{ className?: 
 
 export function Skills() {
   return (
-    <section id="skills" className="bg-muted/40 py-20">
+    <section id="skills" className="bg-muted/40 py-14 sm:py-20">
       <div className="container mx-auto px-6">
         <SectionHeading title="Technical skills">
           The tools I use to build agents, move data and ship software
         </SectionHeading>
 
         {/* 4 Senior Capability Blocks */}
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+        <div className="mx-auto grid max-w-5xl gap-4 sm:gap-6 md:grid-cols-2">
           {skillBlocks.map((block, index) => {
             const BlockIcon = iconByBlockId[block.id];
 
@@ -35,7 +35,7 @@ export function Skills() {
                   className="spotlight h-full transition duration-300 hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10"
                 >
                   <CardHeader className="pb-3">
-                    <div className="mb-3 flex items-center justify-between">
+                    <div className="mb-3 hidden items-center justify-between sm:flex">
                       <div
                         className={`h-12 w-12 bg-linear-to-br ${block.color} flex items-center justify-center rounded-lg`}
                       >

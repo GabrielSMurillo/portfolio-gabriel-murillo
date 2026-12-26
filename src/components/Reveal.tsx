@@ -20,7 +20,7 @@ export function Reveal({ x = 0, y = 20, delay = 0, ...props }: RevealProps) {
 
 export function SectionHeading({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <Reveal className="mb-12 text-center">
+    <Reveal className="mb-8 text-center sm:mb-12">
       <h2 className="mb-4 text-3xl font-bold tracking-tight md:text-4xl">{title}</h2>
       <p className="mx-auto max-w-2xl text-lg text-balance text-muted-foreground">{children}</p>
     </Reveal>

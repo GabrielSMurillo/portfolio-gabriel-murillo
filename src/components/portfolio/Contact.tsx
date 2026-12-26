@@ -40,7 +40,7 @@ export function Contact() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <section id="contact" className="bg-linear-to-b from-muted/20 to-background py-20">
+    <section id="contact" className="bg-linear-to-b from-muted/20 to-background py-14 sm:py-20">
       <div className="container mx-auto px-6">
         <SectionHeading title="Get in touch">
           Tell me about the role or the agent you want to put in production

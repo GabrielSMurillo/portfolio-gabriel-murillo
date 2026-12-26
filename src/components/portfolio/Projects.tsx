@@ -16,20 +16,25 @@ import { Card } from '../ui/card';
 import { ProjectCover } from './ProjectCover';
 
 const [flagship, ...others] = projects;
+/** How many projects show below the main one before "Show more". */
+const FIRST = 3;
 const categories = ['All', ...new Set(others.map((p) => p.category))];
 
 export function Projects() {
   const [category, setCategory] = useState('All');
-  const shown = others.filter((p) => category === 'All' || p.category === category);
+  const [expanded, setExpanded] = useState(false);
+  const matching = others.filter((p) => category === 'All' || p.category === category);
+  const canExpand = category === 'All' && others.length > FIRST;
+  const shown = canExpand && !expanded ? matching.slice(0, FIRST) : matching;
 
   return (
-    <section id="projects" className="bg-background py-20">
+    <section id="projects" className="bg-muted/40 py-14 sm:py-20">
       <div className="container mx-auto px-6">
         <SectionHeading title="Featured projects">
           Public code you can read, with results you can check
         </SectionHeading>
 
-        <Reveal className="mx-auto mb-14 max-w-6xl">
+        <Reveal className="mx-auto mb-8 max-w-6xl sm:mb-14">
           <Card
             onPointerMove={followPointer}
             className="spotlight group grid overflow-hidden border-cyan-500/30 bg-linear-to-br from-blue-500/10 via-card to-cyan-500/10 shadow-xl shadow-cyan-500/5 lg:grid-cols-2"
@@ -82,7 +87,7 @@ export function Projects() {
           </Card>
         </Reveal>
 
-        <Reveal className="mb-10 flex justify-center">
+        <Reveal className="mb-10 hidden justify-center sm:flex">
           <div
             role="group"
             aria-label="Filter projects"
@@ -126,7 +131,7 @@ export function Projects() {
                   onPointerMove={followPointer}
                   className="spotlight group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10"
                 >
-                  <div className="relative h-44 overflow-hidden bg-slate-950">
+                  <div className="relative h-36 overflow-hidden bg-slate-950 sm:h-44">
                     {project.imageUrl ? (
                       <Image
                         src={project.imageUrl}
@@ -181,14 +186,24 @@ export function Projects() {
           </AnimatePresence>
         </m.ul>
 
-        <p className="mt-12 text-center">
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          {canExpand && (
+            <Button
+              variant="secondary"
+              size="lg"
+              aria-expanded={expanded}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? 'Show fewer projects' : `Show ${others.length - FIRST} more projects`}
+            </Button>
+          )}
           <Button variant="outline" size="lg" asChild>
             <a href={SOCIAL_LINKS.github}>
               <Github className="mr-2 h-5 w-5" />
               More on GitHub
             </a>
           </Button>
-        </p>
+        </div>
       </div>
     </section>
   );

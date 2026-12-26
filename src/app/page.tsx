@@ -14,8 +14,8 @@ export default function Home() {
       <main id="main" className="overflow-x-clip">
         <Hero />
         <AgentDemo />
-        <About />
         <Projects />
+        <About />
         <Skills />
         <Experience />
         <Contact />
