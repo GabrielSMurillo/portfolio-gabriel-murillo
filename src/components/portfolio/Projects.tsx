@@ -17,7 +17,7 @@ import { ProjectCover } from './ProjectCover';
 
 const [flagship, ...others] = projects;
 /** How many projects show below the main one before "Show more". */
-const FIRST = 3;
+const FIRST = 6;
 const categories = ['All', ...new Set(others.map((p) => p.category))];
 
 export function Projects() {
