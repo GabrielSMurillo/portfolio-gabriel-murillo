@@ -76,6 +76,22 @@ export const projects: Project[] = [
     category: 'Healthcare AI',
   },
   {
+    id: 'clinic-call-check',
+    title: 'Clinic Call Check',
+    description:
+      'A phone agent can sound right and still save the wrong drug. This test calls a Spanish-speaking clinic agent with real audio and compares six ways to check the data before saving it. The clinic, the patient and the voices are invented.',
+    techStack: ['Python', 'LiveKit', 'Whisper', 'Ollama', 'PostgreSQL', 'OpenTelemetry'],
+    metrics: [
+      'The best repair raised correct visits from 17 to 64 of 80',
+      'Reading the data back still saved a wrong drug name in 48 of 80',
+      '480 simulated calls, 72 of them to listen to in the demo',
+    ],
+    githubUrl: 'https://github.com/GabrielSMurillo/clinic-call-check',
+    demoUrl: 'https://gabrielsmurillo.github.io/clinic-call-check/',
+    imageUrl: '/img/clinic-call-check.webp',
+    category: 'Agentic AI',
+  },
+  {
     id: 'client-file-onboarding',
     title: 'Client File Onboarding',
     description:

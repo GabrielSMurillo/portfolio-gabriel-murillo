@@ -56,11 +56,11 @@ test('project filter hides the other categories', async ({ page }) => {
 test('the other projects open on request', async ({ page }) => {
   await page.goto('/');
   const projects = page.locator('#projects');
-  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(4);
+  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(7);
   await projects.getByRole('button', { name: /^Show \d+ more projects$/ }).click();
-  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(9);
+  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(10);
   await projects.getByRole('button', { name: 'Show fewer projects' }).click();
-  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(4);
+  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(7);
 });
 
 for (const [name, url] of [
@@ -86,6 +86,10 @@ test('a project with a demo links to it', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Live demo of PHI Screen Guard' })).toHaveAttribute(
     'href',
     'https://gabrielsmurillo.github.io/phi-screen-guard/'
+  );
+  await expect(page.getByRole('link', { name: 'Live demo of Clinic Call Check' })).toHaveAttribute(
+    'href',
+    'https://gabrielsmurillo.github.io/clinic-call-check/'
   );
 });
 
