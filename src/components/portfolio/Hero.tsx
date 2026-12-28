@@ -41,7 +41,7 @@ const paths = [
     href: '/sprint',
     question: 'Already have an AI agent?',
     action: 'Get it production-ready',
-    detail: 'A three-week, fixed-price sprint that finds where it fails and fixes the worst.',
+    detail: 'A three-week sprint that finds where it fails and fixes the worst.',
     color:
       'border-emerald-400/50 bg-emerald-400/10 hover:border-emerald-300 hover:bg-emerald-400/20',
   },

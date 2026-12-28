@@ -79,7 +79,7 @@ These checks do not prove that every verdict is right. The comparison uses the s
 
 ## Sprint page
 
-`/sprint` describes a fixed-price service for teams that already have an agent. Its price and terms live in `src/data/sprint.ts`, which the assistant also reads. The job description comparison leaves them out, because an offer is not evidence of experience.
+`/sprint` describes a service for teams that already have an agent. Its terms live in `src/data/sprint.ts`, which the assistant also reads. The site shows no price, because it is agreed with each client. The job description comparison leaves them out, because an offer is not evidence of experience.
 
 ## Contact form
 
