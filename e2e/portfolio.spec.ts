@@ -58,7 +58,7 @@ test('the other projects open on request', async ({ page }) => {
   const projects = page.locator('#projects');
   await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(4);
   await projects.getByRole('button', { name: /^Show \d+ more projects$/ }).click();
-  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(8);
+  await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(9);
   await projects.getByRole('button', { name: 'Show fewer projects' }).click();
   await expect(projects.getByRole('heading', { level: 3 })).toHaveCount(4);
 });
@@ -83,6 +83,10 @@ test('a project with a demo links to it', async ({ page }) => {
   await expect(
     page.getByRole('link', { name: 'Live demo of Agent Release Check' })
   ).toHaveAttribute('href', 'https://gabrielsmurillo.github.io/agent-release-check/');
+  await expect(page.getByRole('link', { name: 'Live demo of PHI Screen Guard' })).toHaveAttribute(
+    'href',
+    'https://gabrielsmurillo.github.io/phi-screen-guard/'
+  );
 });
 
 test('a project card leads to its case study, where the visitor judges three calls', async ({
