@@ -12,7 +12,7 @@ import { CONTACT_EMAIL, SOCIAL_LINKS } from '@/utils/constants';
 
 const TITLE = sprint.name;
 const DESCRIPTION =
-  'A fixed-price, three-week sprint for teams with an AI agent: find where it fails, fix the three worst problems, and add tests that run before each release.';
+  'A three-week sprint for teams with an AI agent: find where it fails, fix the three worst problems, and add tests that run before each release.';
 
 export const metadata: Metadata = {
   title: TITLE,

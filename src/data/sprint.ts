@@ -4,9 +4,9 @@ export const sprint = {
   promise:
     'In three weeks, you will know where it fails, have the worst failures fixed, and have tests that catch them if they come back.',
   terms: [
-    ['US$1,200', 'Fixed price, half to start'],
     ['3 weeks', 'From the day I have access'],
     ['1 agent, 1 workflow', 'Already built, in Python or TypeScript'],
+    ['Free first call', 'We agree on the scope and price before starting'],
   ],
   deliverables: [
     [
@@ -34,7 +34,7 @@ export const sprint = {
     ['Lock in', 'CI check, before-and-after results and handover.'],
   ],
   guarantee:
-    'If the week 1 report shows nothing worth fixing, we stop there and you do not pay the second half.',
+    'If the week 1 report shows nothing worth fixing, we stop there and you do not pay the rest.',
   updates: 'You get a written update twice a week and replies within one business day.',
   needs: [
     'Access to the repository and a test environment',

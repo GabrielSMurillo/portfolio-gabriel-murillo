@@ -61,11 +61,17 @@ describe('facts', () => {
   });
 });
 
-it('can give the price of the sprint', () => {
-  const answer = 'The sprint costs US$1,200 and takes 3 weeks.';
-  expect(checkReply(reply({ answer, sources: ['sprint'] }))).toEqual({
-    answer,
-    sources: [{ title: 'Agent Production Readiness Sprint', href: '/sprint' }],
+describe('the price of the sprint', () => {
+  it('is not in the facts', () => {
+    expect(facts.find((f) => f.id === 'sprint')?.text).not.toMatch(/\$|USD|fixed.price/i);
+  });
+
+  it('can be described as agreed with each client', () => {
+    const answer = 'The sprint takes 3 weeks. The price is agreed with each client on a free call.';
+    expect(checkReply(reply({ answer, sources: ['sprint'] }))).toEqual({
+      answer,
+      sources: [{ title: 'Agent Production Readiness Sprint', href: '/sprint' }],
+    });
   });
 });
 
