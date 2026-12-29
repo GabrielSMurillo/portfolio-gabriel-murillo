@@ -11,12 +11,14 @@ export const experiences: Experience[] = [
     current: true,
     type: 'work',
     description: [
+      'Work directly with business, IT and security teams, from defining the problem to supporting adoption',
       'Co-develop an internal multi-agent platform (Google ADK, with Claude and Gemini on Vertex AI) that IT and business teams use for support, knowledge search, and data questions',
       'Built its natural-language-to-SQL agent for BigQuery: schema retrieval with embeddings and pgvector, a semantic layer, and SQL validation before any query runs',
       'Write LLM evals from real production failures, because a change that passes on mocked data can still fail on live data',
       'Red-teamed the data agent with adversarial prompts, then built the guardrail that keeps personal data out of its answers',
       'Shipped an internal support console (React, TypeScript, FastAPI, PostgreSQL, Cloud Run) with role-based access and CI/CD',
-      'Co-built event-driven pipelines (Python, Cloud Run, Pub/Sub) that load client files from email and SFTP into BigQuery',
+      'Co-built event-driven pipelines (Python, Cloud Run, Pub/Sub) that load client files from email and SFTP into BigQuery, and onboarded client accounts in three countries',
+      'Connected ticketing, team chat and contact-center platforms through their APIs',
     ],
     technologies: [
       'Google ADK',
@@ -74,8 +76,6 @@ export const experiences: Experience[] = [
     summary: 'Taught Python, SQL, and applied data analysis to 100+ students and professionals',
     description: [
       'Taught Python, SQL, and applied data analysis to 100+ students and professionals',
-      'Designed hands-on curricula and practical workshops focused on reproducible analytical workflows',
-      'Mentored learners on debugging, structured problem-solving, and technical portfolio projects',
     ],
     technologies: ['Python', 'SQL', 'Pandas', 'Data Analysis', 'Curriculum Design'],
   },
@@ -92,7 +92,6 @@ export const experiences: Experience[] = [
     description: [
       'Supervised operations teams using quantitative KPI tracking and structured SLA monitoring',
       'Built automated operational reporting workflows to surface bottlenecks and service quality trends',
-      'Guided team coaching and day-to-day execution through clear analytical metrics',
     ],
     technologies: [
       'Operational Analytics',
