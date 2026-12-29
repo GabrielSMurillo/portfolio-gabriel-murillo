@@ -76,7 +76,6 @@ export const experiences: Experience[] = [
     summary: 'Taught Python, SQL, and applied data analysis to 100+ students and professionals',
     description: [
       'Taught Python, SQL, and applied data analysis to 100+ students and professionals',
-      'Designed hands-on curricula and practical workshops focused on reproducible analytical workflows',
     ],
     technologies: ['Python', 'SQL', 'Pandas', 'Data Analysis', 'Curriculum Design'],
   },
